@@ -32,7 +32,7 @@ export const BOSSOVE = [
   { id: 'B2', oblast: 2, po: '64', jmeno: 'Zámečník', namape: 'Hlídá bránu s obřím štítem ve tvaru zámku. Rozeber ho díl po dílu.', hloubka: 640, tahy: 22, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Štít kryje vždy jednu část stroje a přesouvá se. Projde jím jen power-up, vytažená věc a výbuch sudu. Pěst nechá na svítících polích železná vrata.', nahore: 'Zámečník sklopil štít a zámek za ním cvakl. Zespoda je slyšet voda.',
     mapa: ['.........', '.........', '.........', '.........', '.........', '.........', 'kk#kkk#kk', 'k11kkk22k', 'k11hkh22k'],
     veci: [V('retezove-kolo', 'řetězové kolo', 1, 7, 2, 2), V('kotva', 'kotva', 6, 7, 2, 2)], sudy: [{ x: 4, y: 3, naboj: 1 }],
-    boss: { klic: 'zamecnik', dily: { leva: 22, prilba: 30, srdce: 36, prava: 21 }, utoky: { prava: ['klice', 3] }, stit: 'leva' } },
+    boss: { klic: 'zamecnik', dily: { leva: 24, prilba: 34, srdce: 42, prava: 23 }, utoky: { prava: ['klice', 3] }, stit: 'leva' } },
 ];
 export const bossOblasti = (n) => BOSSOVE.find((b) => b.oblast === n) ?? null, jeBoss = (m) => !!m?.boss;
 
