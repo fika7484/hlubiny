@@ -1,0 +1,9 @@
+Hudba a zvuky ve hře Hlubiny vznikly modelem Stable Audio 3 Medium. Model sám ve hře není.
+Obrázky ve hře vznikly pomocí nástrojů OpenAI.
+
+Powered by Stability AI
+This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved
+Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms
+
+Písmo Cabin: SIL Open Font License 1.1, viz cabin-OFL.txt
+Verze pro Windows používá Microsoft Edge WebView2, viz webview2.txt

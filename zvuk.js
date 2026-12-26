@@ -2,14 +2,18 @@
 // Smyčka: [taktů, úderů za minutu]. V souboru je před ní a za ní půl vteřiny navíc, aby šev nebyl slyšet v žádném prohlížeči.
 export const SMYCKY = { hlavni: [64, 112], mise1: [64, 104], mise2: [56, 92], mise3: [64, 120], tezka: [64, 126], mestecko: [48, 88] }, OKRAJ = .5;
 export const ZNELKY = { vyhra: 6, prohra: 6 };
-export const VZORKY = { spoj: 1, spoj4: 1, spoj5: 1, skala: 3, kamen: 3, dopad: 3, med: 2, vrtak: 2, vybuch: 2, megavybuch: 1, bomba: 1, dynamit: 1, let: 2, klovnuti: 1, vec: 1, uder: 2, tram: 1, dvojice: 1, nic: 1, neplatny: 1, klik: 1, zpet: 1, prohoz: 2, tahNavic: 1, blesk: 2, krumpac: 2, sonar: 1, stroj: 1, bagr: 1, bagrVrta: 1, lampa: 1, stavba: 1, vytah: 1, lano: 1, mince: 1, maloTahu: 1, pecet: 1, odpocet: 2, zamichani: 1, odemceno: 1, bublina: 1, dvere: 1, kaskada: 1, vznikVrtak: 1, vznikKanarek: 1, vznikNaloz: 1, vznikSonar: 1 };
-const HLAS = { spoj: .5, spoj4: .55, spoj5: .6, skala: .4, kamen: .5, dopad: .22, med: .4, vrtak: .5, vybuch: .7, megavybuch: .85, bomba: .75, dynamit: .8, let: .4, klovnuti: .5, vec: .6, uder: .65, tram: .55, dvojice: .6, nic: .35, neplatny: .35, klik: .3, zpet: .3, prohoz: .25, tahNavic: .5, blesk: .5, krumpac: .6, sonar: .5, stroj: .6, bagr: .5, bagrVrta: .6, lampa: .5, stavba: .6, vytah: .4, lano: .55, mince: .5, maloTahu: .5, pecet: .6, odpocet: .45, zamichani: .45, odemceno: .7, bublina: .3, dvere: .4, kaskada: .5, vznikVrtak: .55, vznikKanarek: .55, vznikNaloz: .55, vznikSonar: .6 };
+export const VZORKY = { spoj: 1, spoj4: 1, spoj5: 1, skala: 3, kamen: 3, dopad: 3, med: 2, vrtak: 2, vybuch: 2, megavybuch: 1, bomba: 1, dynamit: 1, let: 2, klovnuti: 1, vec: 1, uder: 2, tram: 1, dvojice: 1, nic: 1, neplatny: 1, klik: 1, zpet: 1, prohoz: 2, tahNavic: 1, blesk: 2, krumpac: 2, sonar: 1, stroj: 1, bagr: 1, bagrVrta: 1, lampa: 1, stavba: 1, vytah: 1, lano: 1, mince: 1, maloTahu: 1, pecet: 1, odpocet: 2, zamichani: 1, odemceno: 1, bublina: 1, dvere: 1, kaskada: 1, vznikVrtak: 1, vznikKanarek: 1, vznikNaloz: 1, vznikSonar: 1, klepani: 2 };
+const HLAS = { spoj: .5, spoj4: .55, spoj5: .6, skala: .4, kamen: .5, dopad: .22, med: .4, vrtak: .5, vybuch: .7, megavybuch: .85, bomba: .75, dynamit: .8, let: .4, klovnuti: .5, vec: .6, uder: .65, tram: .55, dvojice: .6, nic: .35, neplatny: .35, klik: .3, zpet: .3, prohoz: .25, tahNavic: .5, blesk: .5, krumpac: .6, sonar: .5, stroj: .6, bagr: .5, bagrVrta: .6, lampa: .5, stavba: .6, vytah: .4, lano: .55, mince: .5, maloTahu: .5, pecet: .6, odpocet: .45, zamichani: .45, odemceno: .7, bublina: .3, dvere: .4, kaskada: .5, vznikVrtak: .55, vznikKanarek: .55, vznikNaloz: .55, vznikSonar: .6, klepani: .75 };
 // Druhá oblast, Rezavé chodby. Smyčky mají noty zvlášť, mimo skladatel.py, proto mají i vlastní seznam.
 export const SMYCKY2 = { rezave1: [48, 100], rezave2: [48, 112], mapa2: [48, 104] };
+export const DESKY = { deska1: [48, 88] }; // desky do gramofonu z tajných levelů
 const NAHRADA2 = { rezave1: 'mise1', rezave2: 'mise3', mapa2: 'hlavni' }; // hraje, dokud nahrávka druhé oblasti chybí nebo nejde načíst
 export const VZORKY2 = { sklouz: 3, vrata: 2, naboj: 2, knot: 2, sud: 2, vozik: 2, ventil: 2, sklad: 2, pojistka: 2, splneno: 2, otoceni: 2, olej: 2, kyselina: 2, cocka: 2, kara: 2, vraceni: 2 };
 Object.assign(VZORKY, VZORKY2); Object.assign(HLAS, { sklouz: .35, vrata: .65, naboj: .45, knot: .55, sud: .8, vozik: .45, ventil: .55, sklad: .5, pojistka: .5, splneno: .6, otoceni: .5, olej: .45, kyselina: .5, cocka: .5, kara: .5, vraceni: .5 });
-export const delkaSmycky = (n) => { const s = SMYCKY[n] ?? SMYCKY2[n]; return s[0] * 240 / s[1]; };
+// Souboje se strážními stroji. Nahrají se, až boj začne, aby se s každým dalším strojem neprodlužovalo spuštění hry. Který stroj co hraje, je v souboj.mjs.
+export const VZORKY_BOJE = { bossStrela: 3, bossZasah: 3, bossPad: 2, bossZhasne: 1, zavMach: 2, zavUder: 2, zavZpevni: 2, zamMach: 2, zamUder: 2, zamStit: 2, zamKryto: 2 };
+Object.assign(HLAS, { bossStrela: .3, bossZasah: .45, bossPad: .75, bossZhasne: .8, zavMach: .45, zavUder: .7, zavZpevni: .6, zamMach: .5, zamUder: .65, zamStit: .55, zamKryto: .5 });
+export const delkaSmycky = (n) => { const s = SMYCKY[n] ?? SMYCKY2[n] ?? DESKY[n]; return s[0] * 240 / s[1]; };
 // hlasitost hudby i zvuků je číslo od 0 do 1, ucho ji vnímá na druhou
 // nacti(jméno) vrátí zakódovaný soubor (ArrayBuffer), nebo null; stav() říká, co má hráč zapnuté
 export function vytvorZvuk({ nacti, stav }) {
@@ -20,6 +24,8 @@ export function vytvorZvuk({ nacti, stav }) {
       for (const [n, k] of Object.entries(VZORKY)) for (let i = 1; i <= k; i++) dekoduj(`${n}${i}`).then((b) => { if (b) (vzorky[n] ??= []).push(b); }).catch(() => {}); for (const n of Object.keys(ZNELKY)) dekoduj(n).then((b) => { if (b) vzorky[n] = [b]; }).catch(() => {});
       globalThis.document?.addEventListener?.('visibilitychange', () => { if (document.hidden) ac.suspend(); else ac.resume(); }); }
     if (!globalThis.document?.hidden) ac.resume?.(); return ac; }
+  // nahraje zvuky, které hra potřebuje jen někde; podruhé už nic nedělá
+  const chystano = new Set(); function priprav(jmena) { if (!ac) return; for (const n of jmena) { if (chystano.has(n) || !VZORKY_BOJE[n]) continue; chystano.add(n); for (let i = 1; i <= VZORKY_BOJE[n]; i++) dekoduj(`${n}${i}`).then((b) => { if (b) (vzorky[n] ??= []).push(b); }).catch(() => {}); } }
   // vrátí false, když nahrávka ještě není; hra pak zahraje náhradní tón
   function zvuk(n, { vyska = 1, hlas = 1, kdy = 0 } = {}) { const v = vzorky[n]; if (!ac || !stav().zvuk || !v?.length) return false; if (ac.currentTime - (posledni[n] ?? -9) < .035) return true; posledni[n] = ac.currentTime; const s = ac.createBufferSource(), a = ac.createGain(); s.buffer = v[Math.floor(Math.random() * v.length)]; s.playbackRate.value = vyska; a.gain.value = (HLAS[n] ?? .5) * hlas * hlasZvuku() * 1.4; s.connect(a).connect(efekty); s.start(ac.currentTime + kdy); return true; }
   function zastav(x, za = .9) { const t = ac.currentTime; kde[x.n] = (x.od + (t - x.start)) % delkaSmycky(x.n); x.a.gain.cancelScheduledValues(t); x.a.gain.setValueAtTime(x.a.gain.value, t); x.a.gain.linearRampToValueAtTime(0, t + za); x.s.stop(t + za + .05); }
@@ -32,5 +38,6 @@ export function vytvorZvuk({ nacti, stav }) {
   // skladba druhé oblasti podle místa: kde = 'mise' nebo 'mapa', poradi = pořadí mise. Když se nahrávka nenačetla, vrátí skladbu z první oblasti, aby nebylo ticho.
   function skladba2(kde, poradi = 0) { const n = kde === 'mapa' ? 'mapa2' : poradi % 2 ? 'rezave2' : 'rezave1'; return n in nejde ? NAHRADA2[n] : n; }
   function hlasitost() { if (!ac) return; const t = ac.currentTime; if (zni && t < zni.konec) { zni.a.gain.setTargetAtTime(hlasHudby(), t, .08); if (!stav().hudba) { zni.s.stop(t + .4); zni = null; } } hudba.gain.cancelScheduledValues(t); hudba.gain.setTargetAtTime(hlasHudby(), t, .1); if (stav().hudba && chce) { const n = chce; if (hraje?.n !== n) { chce = null; skladba(n); } } }
-  return { probud, zvuk, skladba, skladba2, znelka, hlasitost, kontext: () => ac, ladeni: () => ({ hraje: hraje?.n ?? null, chce, vzorku: Object.keys(vzorky).length }) };
+  const deska = (n) => DESKY[n] && !(n in nejde) ? n : null; // když se deska nenačte, hraje původní skladba
+  return { probud, zvuk, priprav, skladba, skladba2, deska, znelka, hlasitost, kontext: () => ac, ladeni: () => ({ hraje: hraje?.n ?? null, chce, vzorku: Object.keys(vzorky).length }) };
 }

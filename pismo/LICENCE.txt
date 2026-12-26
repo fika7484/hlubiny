@@ -1,4 +1,4 @@
 Písmo Cabin, řezy 600 a 700.
 Copyright 2018 The Cabin Project Authors (https://github.com/impallari/Cabin)
-Licence: SIL Open Font License 1.1, https://scripts.sil.org/OFL – smí se přibalit i do prodávané hry, nesmí se prodávat samotné.
+Licence: SIL Open Font License 1.1, https://scripts.sil.org/OFL, celý text je v ../licence/cabin-OFL.txt – smí se přibalit i do prodávané hry, nesmí se prodávat samotné.
 Zdroj: Google Fonts, staženo 23. 12. 2026.
