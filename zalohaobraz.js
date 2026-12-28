@@ -1,0 +1,58 @@
+// Obrazovky zálohy v menu: co s profilem jde, náhled před nahráním a políčko s textem. Pravidla a soubory jsou v zaloha.mjs, zápis do profilu v hra.mjs (K.zaloha).
+import { kopirujText, ulozSoubor, vlozText, vyberSoubor } from './zaloha.js';
+const CHYBY = { cizi: 'Tohle není záloha Hlubin. Nic se nezměnilo.', poskozeny: 'Záloha je poškozená. Nic se nezměnilo.', velky: 'Soubor je moc velký, záloha Hlubin to není.', prazdny: 'V téhle záloze žádný postup není.', nejde: 'Soubor se nepodařilo přečíst. Zkus vložit text.' };
+const chybaText = (r) => r.chyba === 'novejsi' ? `Záloha je z novější verze hry${r.verze ? ` ${r.verze}` : ''}. Nejdřív aktualizuj hru.` : CHYBY[r.chyba];
+const ULOZENI = { ulozeno: ['Záloha je uložená.', true], sdileno: ['Záloha je předaná.', true], stazeno: ['Soubor hledej ve stažených. Když tam není, zkopíruj text.', true], zruseno: ['Nic se neuložilo.', false], nejde: ['Soubor uložit nejde. Zkopíruj text.', false] };
+export const OBRAZOVKY = ['zaloha', 'nahrat', 'text'], RODIC = { zaloha: 'profily', nahrat: 'zaloha', text: 'zaloha' };
+// Vybrat soubor, sdílet a kopírovat dovolí prohlížeč jen ve chvíli skutečného ťuknutí, na iPhonu až s událostí click. Hra reaguje o chvilku dřív, proto se na ni počká.
+const poTuknuti = (f) => { let hotovo = false; const ted = () => { if (hotovo) return; hotovo = true; globalThis.removeEventListener?.('click', ted); f(); }; globalThis.addEventListener?.('click', ted); setTimeout(ted, 350); };
+
+// N = co si obrazovky půjčují z menu: { jdi, zkus, kde, od, hlavicka, panelVyska, popis, kdeJe }
+export function vytvorZalohu(K, N) { const { cx } = K; let n = 1, zprava = null, nahled = null, rucne = null, pole = null, beh = 0, odlozeny = null;
+  const profil = () => K.profily()[n - 1], rekni = (text, dobra = false) => { zprava = text ? { text, dobra } : null; };
+  // odpověď systému může přijít, až když je hráč dávno jinde; pak už nic neznamená
+  const pockej = async (co, f) => { const b = ++beh, r = await co(); if (b === beh && OBRAZOVKY.includes(N.kde())) f(r); };
+  const otevri = (k) => { n = k; rekni(null); odlozeny = K.zaloha.odlozeny(); N.jdi('zaloha'); };
+  function prijmi(text, odkud) { const r = K.zaloha.precti(text); if (r.chyba) { rekni(chybaText(r)); if (N.kde() !== 'text') N.jdi('zaloha'); return; } nahled = { ...r, odkud }; rekni(null); N.jdi('nahrat'); }
+  const uloz = () => poTuknuti(() => pockej(() => ulozSoubor(K.zaloha.jmeno(n), K.zaloha.text(n)), (r) => rekni(...(ULOZENI[r] ?? ULOZENI.nejde))));
+  const nahraj = () => poTuknuti(() => pockej(vyberSoubor, ([co, text]) => { if (co === 'vybrano') prijmi(text, 'V SOUBORU'); else if (co !== 'zruseno') rekni(CHYBY[co] ?? CHYBY.nejde); }));
+  const kopie = () => poTuknuti(() => { const text = K.zaloha.text(n); pockej(() => kopirujText(text), (ok) => { if (ok) rekni('Text je zkopírovaný. Vlož si ho třeba do poznámek.', true); else { rucne = { text }; rekni(null); N.jdi('text'); } }); });
+  const vloz = () => poTuknuti(() => pockej(vlozText, (r) => { if (r?.[0] === 'vybrano') prijmi(r[1], 'V TEXTU'); else if (r) rekni('Ve schránce žádný text není.'); else { rucne = {}; rekni(null); N.jdi('text'); } }));
+  const vrat = () => { odlozeny = K.zaloha.odlozeny(); if (!odlozeny) return rekni('Odložený postup už tu není.'); nahled = { ...odlozeny, odkud: 'ODLOŽENÝ' }; rekni(null); N.jdi('nahrat'); };
+  const prepis = () => N.zkus(() => K.zaloha.nahraj(n, nahled.postup), () => { odlozeny = K.zaloha.odlozeny(); nahled = null; rekni(`${profil().jmeno} je nahraný. Můžeš hrát.`, true); N.jdi('zaloha'); });
+
+  // políčko s textem je skutečné políčko prohlížeče položené přes plátno, jinak by do něj nešlo vložit
+  function kresliPole(x, y, w, h, v) { try { if (!pole) { pole = document.createElement('textarea'); pole.spellcheck = false; pole.setAttribute('inputmode', 'none'); pole.setAttribute('aria-label', 'Text zálohy'); pole.value = rucne.text ?? ''; pole.readOnly = !!rucne.text; Object.assign(pole.style, { position: 'fixed', boxSizing: 'border-box', resize: 'none', margin: 0, color: '#e9eef2', background: 'rgba(18,34,54,.95)', border: '1px solid rgba(205,160,95,.7)', borderRadius: '8px', padding: '8px', outline: 'none', fontFamily: 'Cabin, sans-serif', fontWeight: 600, wordBreak: 'break-all', zIndex: 5 }); document.body.append(pole); if (rucne.text) { pole.focus(); pole.select(); } }
+      const r = K.plocha(), m = r.width / K.W; Object.assign(pole.style, { left: `${r.left + x * m}px`, top: `${r.top + y * m}px`, width: `${w * m}px`, height: `${h * m}px`, fontSize: `${Math.max(16, v * m)}px` }); } catch { /* bez políčka se dá vrátit zpět */ } }
+  const zavri = () => { pole?.remove?.(); pole = null; };
+  const oznac = () => { try { pole.focus(); pole.select(); pole.setSelectionRange(0, pole.value.length); } catch { /* označí si ho hráč */ } }, zPole = () => prijmi(pole?.value ?? '', 'V TEXTU');
+
+  function ramecek(x, y, w, h, svit) { cx.save(); cx.fillStyle = svit ? 'rgba(20,84,90,.55)' : 'rgba(18,34,54,.8)'; cx.strokeStyle = svit ? '#5ffcf1' : 'rgba(205,160,95,.5)'; cx.lineWidth = K.naVysku ? 2.4 : 1.6; cx.beginPath(); cx.roundRect(x, y, w, h, 14); cx.fill(); cx.stroke(); cx.restore(); }
+  function pisZpravu(x, y, w, v, vychozi) { const s = zprava?.text ?? vychozi; if (s) K.radky(s, w, v).slice(0, 2).forEach((q, i) => K.text(q, x + w / 2, y + i * v * 1.3, v, { kam: 'center', barva: zprava ? zprava.dobra ? '#8ffcf4' : '#ffb27a' : '#c7d5df', max: w })); }
+  const RADA = 'Soubor si schovej. Nahraješ ho tady i na jiném zařízení.';
+  // co je v postupu: stejné čtyři řádky pro soubor i pro profil, aby šly porovnat
+  function karta(x, y, w, nadpis, p, v, svit) { const r = p.prazdny ? [] : [['Kde', N.kdeJe(p)], ['Hotovo', `${p.vseho} misí`], ['Pečeti', String(p.peceti)], ['Uloženo', p.kdy || 'neví se']], h = v * 7.6; ramecek(x, y, w, h, svit); K.text(nadpis, x + w / 2, y + v * 1.5, v * .92, { kam: 'center', mezery: 1.6, barva: '#7fdcd5', max: w - 40 }); if (p.prazdny) K.text('volné místo', x + w / 2, y + v * 4.4, v, { kam: 'center', barva: '#8fa5b5' });
+    r.forEach(([a, b], i) => { const Y = y + v * (3 + i * 1.32); K.text(a, x + 28, Y, v * .92, { barva: '#9fb2c2' }); K.text(b, x + w - 28, Y, v, { kam: 'right', barva: '#ffdba0', max: w - 56 - v * 4.4 }); }); return h; }
+
+  // ---------- na šířku ----------
+  const X = 316, S = 1040, V = 104, PUL = (S - 72 - 24) / 2, A = X + 36, B = A + PUL + 24;
+  function zalohaSirka() { const y = 40, p = profil(), T = (x, Y, s, f, o = {}) => K.tlacitko(x, Y, PUL, V, s, f, { v: 25, ...o }); N.hlavicka(`ZÁLOHA: ${p.jmeno.toUpperCase()}`, X, y, S, 860); K.text(N.popis(p), X + S / 2, y + 116, 21, { kam: 'center', barva: p.prazdny ? '#8fa5b5' : '#ffdba0', max: S - 90 }); if (p.kdy) K.text(`naposledy ${p.kdy}`, X + S / 2, y + 146, 17, { kam: 'center', barva: '#9fb2c2' });
+    pisZpravu(A, y + 188, S - 72, 23, RADA); if (!p.prazdny) T(A, y + 240, 'ULOŽIT DO SOUBORU', uloz); T(p.prazdny ? X + (S - PUL) / 2 : B, y + 240, 'NAHRÁT ZE SOUBORU', nahraj); K.text('Když to se souborem nejde:', X + S / 2, y + 390, 19, { kam: 'center', barva: '#c7d5df' }); if (!p.prazdny) T(A, y + 410, 'ZKOPÍROVAT TEXT', kopie); T(p.prazdny ? X + (S - PUL) / 2 : B, y + 410, 'VLOŽIT TEXT', vloz);
+    if (odlozeny) { K.text('Co jsi naposledy přepsal nebo smazal, je odložené:', X + S / 2, y + 560, 19, { kam: 'center', barva: '#c7d5df' }); K.tlacitko(X + (S - PUL) / 2, y + 580, PUL, V, 'VRÁTIT ODLOŽENÉ', vrat, { v: 25 }); } zpet(A, y + 860 - V - 26, 230); if (!p.prazdny) K.tlacitko(X + S - 36 - 230, y + 860 - V - 26, 230, V, 'HRÁT', hrat, { v: 27 }); }
+  const zpet = (x, y, w, h = V, v = 24) => K.tlacitko(x, y, w, h, '◀  ZPĚT', () => { K.klik('zpet'); N.jdi(RODIC[N.kde()]); }, { v }), hrat = () => N.zkus((bez) => K.prepni(n, bez), () => K.pokracuj());
+  const otazka = (p) => p.prazdny ? `${p.jmeno} je volný, nic se nepřepíše.` : `${p.jmeno} se přepíše. Dnešní postup se odloží a půjde vrátit.`, napis = (p) => p.prazdny ? 'NAHRÁT' : 'PŘEPSAT', smi = () => K.cas() - N.od() > .7; // chvilku počká, ať se nepotvrdí omylem dvojím ťuknutím
+  function nahratSirka() { const y = 130, p = profil(); N.hlavicka('NAHRÁT ZÁLOHU?', X, y, S, 620); karta(A, y + 110, PUL, nahled.odkud, nahled.popis, 28, true); karta(B, y + 110, PUL, `${p.jmeno.toUpperCase()} TEĎ`, p, 28); pisZpravu(A, y + 380, S - 72, 23, otazka(p)); K.tlacitko(A, y + 474, PUL, V, 'NECHAT TAK', () => N.jdi('zaloha'), { v: 25 }); if (smi()) K.tlacitko(B, y + 474, PUL, V, napis(p), prepis, { v: 27 }); }
+  function textSirka() { const y = 60; N.hlavicka(rucne.text ? 'ZKOPÍROVAT TEXT' : 'VLOŽIT TEXT', X, y, S, 800); pisZpravu(A, y + 124, S - 72, 23, rucne.text ? 'Celý text zkopíruj a schovej si ho.' : 'Vlož do políčka text zálohy.'); kresliPole(A, y + 186, S - 72, 460, 20); zpet(A, y + 670, 230); K.tlacitko(B, y + 670, PUL, V, rucne.text ? 'OZNAČIT VŠECHNO' : 'POKRAČOVAT', rucne.text ? oznac : zPole, { v: 25 }); }
+
+  // ---------- na výšku ----------
+  const VV = 118, XV = 60;
+  function zalohaVyska() { const w = K.W - 2 * XV, p = profil(), h = 96 + 116 + 92 + (p.prazdny ? 1 : 2) * (VV + 16) + 56 + VV + 16 + (odlozeny ? 56 + VV + 16 : 0) + 30 + VV + 26; let Y = N.panelVyska(`ZÁLOHA: ${p.jmeno.toUpperCase()}`, h); const T = (s, f, x = XV, q = w, v = 32) => K.tlacitko(x, Y, q, VV, s, f, { v }), pul = (w - 20) / 2, popisek = (s) => { K.text(s, K.W / 2, Y + 36, 26, { kam: 'center', barva: '#c7d5df', max: w }); Y += 56; };
+    K.text(N.popis(p), K.W / 2, Y + 52, 29, { kam: 'center', barva: p.prazdny ? '#8fa5b5' : '#ffdba0', max: w }); if (p.kdy) K.text(`naposledy ${p.kdy}`, K.W / 2, Y + 90, 24, { kam: 'center', barva: '#9fb2c2' }); Y += 116; pisZpravu(XV, Y + 34, w, 28, RADA); Y += 92;
+    if (!p.prazdny) { T('ULOŽIT DO SOUBORU', uloz); Y += VV + 16; } T('NAHRÁT ZE SOUBORU', nahraj); Y += VV + 16; popisek('Když to se souborem nejde:'); if (p.prazdny) T('VLOŽIT TEXT', vloz); else { T('ZKOPÍROVAT TEXT', kopie, XV, pul, 27); T('VLOŽIT TEXT', vloz, XV + pul + 20, pul, 27); } Y += VV + 16;
+    if (odlozeny) { popisek('Co jsi naposledy přepsal nebo smazal, je odložené:'); T('VRÁTIT ODLOŽENÉ', vrat, XV, w, 29); Y += VV + 16; } Y += 30; if (p.prazdny) zpet(XV, Y, w, VV, 30); else { zpet(XV, Y, pul, VV, 30); T('HRÁT', hrat, XV + pul + 20, pul); } }
+  function nahratVyska() { const w = K.W - 2 * XV, p = profil(), v = 32, kh = v * 7.6; let Y = N.panelVyska('NAHRÁT ZÁLOHU?', 96 + 30 + 2 * (kh + 20) + 110 + VV + 26) + 30; karta(XV, Y, w, nahled.odkud, nahled.popis, v, true); Y += kh + 20; karta(XV, Y, w, `${p.jmeno.toUpperCase()} TEĎ`, p, v); Y += kh + 20; pisZpravu(XV, Y + 34, w, 29, otazka(p)); Y += 110; const pul = (w - 20) / 2; K.tlacitko(XV, Y, pul, VV, 'NECHAT TAK', () => N.jdi('zaloha'), { v: 30 }); if (smi()) K.tlacitko(XV + pul + 20, Y, pul, VV, napis(p), prepis, { v: 32 }); }
+  function textVyska() { const w = K.W - 2 * XV, vys = 620; let Y = N.panelVyska(rucne.text ? 'ZKOPÍROVAT TEXT' : 'VLOŽIT TEXT', 96 + 100 + vys + 24 + VV + 26); pisZpravu(XV, Y + 48, w, 29, rucne.text ? 'Celý text zkopíruj a schovej si ho.' : 'Vlož do políčka text zálohy.'); Y += 100; kresliPole(XV, Y, w, vys, 24); Y += vys + 24; const pul = (w - 20) / 2; zpet(XV, Y, pul, VV, 30); K.tlacitko(XV + pul + 20, Y, pul, VV, rucne.text ? 'OZNAČIT VŠE' : 'POKRAČOVAT', rucne.text ? oznac : zPole, { v: 29 }); }
+
+  const kresleni = { zaloha: [zalohaSirka, zalohaVyska], nahrat: [nahratSirka, nahratVyska], text: [textSirka, textVyska] };
+  // uklid se volá v každém snímku menu: políčko nesmí zůstat viset nad jinou obrazovkou
+  return { otevri, uklid: (kde) => { if (pole && kde !== 'text') zavri(); }, kresli: (kde) => kresleni[kde][+!!K.naVysku]() }; }

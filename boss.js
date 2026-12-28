@@ -25,7 +25,7 @@ export const PRUBOJNE = 'power-up, vytažená věc a sud'; // co štítem projde
 const V = (typ, jmeno, x, y, w, h) => ({ typ, jmeno, x, y, w, h });
 // Souboj je mise s klíčem boss. Pořadí v seznamu = číslo oblasti. dily: výdrž; utoky: díl → [zvláštnost, po kolika tazích]; stit: díl, který štít drží.
 export const BOSSOVE = [
-  { id: 'B1', oblast: 1, po: '32', jmeno: 'Závorník', namape: 'Stojí před bránou a dál nikoho nepustí. Rozeber ho díl po dílu.', hloubka: 320, tahy: 22, barev: 5, uci: 'Každý spojený kámen vystřelí nahoru do dílu nad sebou, věc vytažená ze skály udeří mnohem víc. Svítící pole ukazují, kam udeří stroj, a číslo za kolik tahů.', nahore: 'Závorník zhasl a brána za ním povolila. Klepání té noci znělo jinak.',
+  { id: 'B1', oblast: 1, po: '32', jmeno: 'Závorník', namape: 'Stojí před bránou a dál nikoho nepustí. Rozeber ho díl po dílu.', hloubka: 320, tahy: 22, barev: 5, uci: 'Každý spojený kámen vystřelí nahoru do dílu nad sebou, věc vytažená ze skály udeří mnohem víc. Svítící pole ukazují, kam udeří stroj, a číslo, za kolik tahů.', nahore: 'Závorník zhasl a Krystalová brána za ním povolila. Klepání té noci znělo jinak.',
     bezVyrobku: true, mapa: ['.........', '.........', '.........', '.........', '.........', '.........', 'kkkkhkkkh', 'k11khk22k', 'h11hkh22k'],
     veci: [V('kotva', 'kotva', 1, 7, 2, 2), V('kladka', 'kladka', 6, 7, 2, 2)],
     boss: { klic: 'zavornik', dily: { leva: 26, prilba: 58, srdce: 80, prava: 26 }, utoky: { leva: ['zasyp', 3], prava: ['zpevni', 4], srdce: ['vyhoz', 3] } } },
@@ -49,9 +49,10 @@ export function dilNad(b, sloupec) { const t = Math.floor(sloupec / 3); return t
 export const kryty = (b, d) => !!b.stit && zije(b, b.stit.drzi) && cast(d) === b.stit.kryje;
 export const pristeKryje = (b) => STIT.poradi[(b.stit.krok + 1) % STIT.poradi.length];
 
-// n střel ze sloupce; prubojna projde štítem. Co díl nepotřebuje, letí dál na střed. Vrací, co se stalo, pro záznam: [{ dil, n, kryto?, padl? }]
-export function strela(g, sloupec, n, prubojna = false) { const b = g.boss, o = []; for (n = Math.min(n, STROP - b.strel); n > 0 && !porazen(b);) { const d = dilNad(b, sloupec), x = b.dily[d]; if (!prubojna && kryty(b, d)) { b.strel += n; o.push({ dil: d, n, kryto: true }); break; }
-    const k = Math.min(n, x.hp); x.hp -= k; b.strel += k; b.zraneni += k; n -= k; o.push({ dil: d, n: k, ...(x.hp <= 0 ? { padl: true } : {}) }); if (x.hp <= 0) padDilu(b, d); } return o; }
+// n střel ze sloupce; prubojna projde štítem. Co díl nepotřebuje, letí dál na střed. Vrací, co se stalo, pro záznam: [{ dil, n, kryto?, padl?, barvy? }]
+// barvy: ke každé střele barva kamene, ze kterého vznikla (null = z věci nebo sudu). Dnešním strojům je jedno, jakou barvou je hráč trefí.
+export function strela(g, sloupec, n, prubojna = false, barvy = null) { const b = g.boss, o = []; let od = 0; const jake = (k) => barvy ? { barvy: barvy.slice(od, od += k) } : {}; for (n = Math.min(n, STROP - b.strel); n > 0 && !porazen(b);) { const d = dilNad(b, sloupec), x = b.dily[d]; if (!prubojna && kryty(b, d)) { b.strel += n; o.push({ dil: d, n, kryto: true, ...jake(n) }); break; }
+    const k = Math.min(n, x.hp); x.hp -= k; b.strel += k; b.zraneni += k; n -= k; o.push({ dil: d, n: k, ...(x.hp <= 0 ? { padl: true } : {}), ...jake(k) }); if (x.hp <= 0) padDilu(b, d); } return o; }
 function padDilu(b, d) { b.padlo.push(d); delete b.utoky[d]; for (const u of Object.values(b.utoky)) { u.takt = Math.max(2, u.takt - 1); u.za = Math.min(u.za, u.takt); } } // zbylé díly zrychlí o tah
 export const zacatekTahu = (g) => { g.boss.strel = 0; };
 // Konec tahu, až všechno dopadlo: přesun štítu a údery, kterým došel odpočet. zaznam(typ, info) volá jádro po každé změně desky.

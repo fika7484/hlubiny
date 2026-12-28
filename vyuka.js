@@ -1,17 +1,17 @@
 // Výuka: bubliny, které představí jednu část hry po druhé. Každá část se přeskakuje zvlášť, přeskočení jedné nechá ostatní být.
-// Kroky: nadpis, text · kde: [x, y, š, v] zvýrazněné místo nebo funkce · klik: krok čeká, až hráč opravdu ťukne do zvýrazněného místa · hraje: hráč smí hrát, krok skončí podmínkou hotovo()
+// Kroky: nadpis, text · kde: [x, y, š, v] zvýrazněné místo nebo funkce · klik: krok čeká, až hráč opravdu ťukne do zvýrazněného místa · hraje: hráč smí hrát, krok skončí podmínkou hotovo() · uzka: bublina se na šířku vejde vedle desky
 // Na výšku leží všechno jinde: vyska je klíč místa, které dodá K.mista(klic), textVyska věta, která na šířku mluví o jiné straně
 export const CASTI = { mesto: 'VÝUKU MĚSTA', budova: 'VÝUKU BUDOVY', dul: 'VÝUKU DOLU', mise: 'VÝUKU MISE', odemceni: 'NÁVOD' };
 export function kroky(K) { const deska = [467, 69, 724, 681]; return {
   mesto: [
     { nadpis: 'TVOJE MĚSTEČKO', text: 'Kdysi tu žilo tři sta lidí. Teď svítí jen pár oken. Postavíš ho znovu z toho, co vytáhneš z dolu.' },
     { nadpis: 'DOMY', text: 'Rozbořené domy čekají na opravu. Na každý potřebuješ plánek z mise a měď. Opravený dům ti dá nářadí do dolu.', kde: [66, 524, 730, 306], vyska: 'domy' },
-    { nadpis: 'MĚĎ A DÍLY', text: 'Tady vidíš, kolik máš mědi. Dvanáct kusů se samo vytaví na jeden díl a díly platíš stavby.', kde: K.mistoMedi, vyska: 'med' },
-    { nadpis: 'STROJOVNA', text: 'Tvůj bagr zatím neumí skoro nic. Ve Strojovně ho budeš učit nové power-upy. Ťukni na ni.', kde: K.mistoStrojovny, klik: true },
+    { nadpis: 'MĚĎ A DÍLY', text: 'Tady vidíš, na kolik dílů máš měď. Dvanáct kusů je jeden díl a díly platíš stavby.', kde: K.mistoMedi, vyska: 'med' },
+    { nadpis: 'STROJOVNA', text: 'Tvůj bagr zatím neumí skoro nic. Ve Strojovně ho naučíš power-upy: pomocníky, kteří vzniknou spojením čtyř a víc kamenů. Ťukni na ni.', kde: K.mistoStrojovny, klik: true },
   ],
   budova: [
     { nadpis: 'UVNITŘ BUDOVY', text: 'Vlevo je ten, kdo tu pracuje. Vpravo je všechno, co pro tebe umí udělat.', textVyska: 'Nahoře je ten, kdo tu pracuje. Pod ním je všechno, co pro tebe umí udělat.', kde: K.mistoPanelu, bublina: [330, 610], spod: true },
-    { nadpis: 'VYLEPŠENÍ', text: 'Každý řádek je jedno vylepšení. Zamčené ti řekne, ve které misi leží plánek. Když máš plánek i díly, rozsvítí se tlačítko.', kde: K.mistoPanelu, bublina: [330, 610], spod: true },
+    { nadpis: 'VYLEPŠENÍ', text: 'Bagr se vylepšuje po částech. Zamčená část ti řekne, ve které misi leží plánek. Když máš plánek i díly, rozsvítí se.', kde: K.mistoPanelu, bublina: [330, 610], spod: true },
     { nadpis: 'POWER-UPY SE ODEMYKAJÍ', text: 'Čtyři kameny v řadě umí vyrobit vrták. Bagr to ale zatím nedovede. První plánek dostaneš hned za první misi.', kde: K.mistoRadku, bublina: [330, 610] },
     { nadpis: 'JDEME DOLŮ', text: 'Zatím nemáš plánek ani měď. Vrať se do městečka a sjeď do dolu.', kde: K.mistoZpet, klik: true },
   ],
@@ -27,10 +27,12 @@ export function kroky(K) { const deska = [467, 69, 724, 681]; return {
     { nadpis: 'TAHY', text: 'Máš jen tolik tahů. Když dojdou dřív, než posbíráš všechno, o náklad přijdeš a zkusíš to znovu.', kde: [50, 277, 314, 76], vyska: 'tahy' },
     { nadpis: 'TVŮJ BAGR', text: 'Tady uvidíš power-upy, které bagr už umí, a kolik rudy jsi vyrubal.', textVyska: 'Tady uvidíš power-upy, které bagr už umí. Kolik rudy jsi vyrubal, stojí o kousek níž vpravo.', kde: [1296, 524, 356, 218], vyska: 'bagr', odstup: 146 },
     { nadpis: 'NÁŘADÍ', text: 'Na liště bude nářadí z městečka. Nestojí tah, ale na jeden tah smíš jen jeden kus.', kde: [588, 818, 498, 106], vyska: 'naradi' },
+    { nadpis: 'CO JE CO', text: 'Podrž prst na čemkoli a ukáže se, co to je. Ťuknutí na panel s věcmi vypíše, co všechno v misi leží.', kde: deska, vyska: 'deska', uzka: true },
     { nadpis: 'ZKUS TO', text: 'Potáhni kámen, nebo ťukni na něj a pak na sousední. Když si nebudeš vědět rady, chvíli počkej a hra ti ukáže šipku.', kde: deska, vyska: 'deska', hraje: true, hotovo: K.udelalTah },
   ],
   odemceni: [
     { nadpis: 'MÁŠ PLÁNEK!', text: 'Za misi jsi dostal plánek na vrták. Ve Strojovně ho hned odemkneš. Ťukni na ni.', kde: K.mistoStrojovny, klik: true },
+    { nadpis: 'ČÁSTI BAGRU', text: 'Vrták svítí, máš na něj plánek i díly. Ťukni na něj.', kde: K.mistoRadku, klik: true, bublina: [330, 610] },
     { nadpis: 'ODEMKNI VRTÁK', text: 'Ťukni na tlačítko. Potom ti ukážu, jak vrták složit a co umí.', kde: K.mistoTlacitka, klik: true, bublina: [330, 610] },
   ],
 }; }
@@ -46,7 +48,7 @@ export function vytvorVyuku(K) { const { cx } = K, KROKY = kroky(K), hl = (t) =>
     if (m) { cx.save(); cx.globalAlpha = a * (.65 + .35 * Math.sin(K.cas() * 4)); cx.strokeStyle = '#ffd98a'; cx.shadowColor = '#ffb545'; cx.shadowBlur = 18; cx.lineWidth = 3.5; cx.beginPath(); cx.roundRect(m[0] - 8, m[1] - 8, m[2] + 16, m[3] + 16, 16); cx.stroke(); cx.restore(); }
     if (K.naVysku) return bublinaVyska(k, m, a, puvodni);
     // bublina vedle zvýrazněného místa: vejde se vpravo, vlevo, pod ním, nebo nad ním
-    const w = k.ukazka || k.hraje ? 430 : 500, r = K.radky(k.text, w - 56, 21), dem = k.ukazka ? 330 : 0, h = 74 + r.length * 28 + dem + 74, o = 26; let x = (W - w) / 2, y = (H - h) / 2, sm = null;
+    const w = k.ukazka || k.hraje || k.uzka ? 430 : 500, r = K.radky(k.text, w - 56, 21), dem = k.ukazka ? 330 : 0, h = 74 + r.length * 28 + dem + 74, o = 26; let x = (W - w) / 2, y = (H - h) / 2, sm = null;
     if (m) { const st = (v, a1, b) => Math.max(a1, Math.min(b, v)); if (m[0] + m[2] + o + w < W - 10) { x = m[0] + m[2] + o; y = st(m[1] + m[3] / 2 - h / 2, 14, H - h - 14); sm = 'l'; } else if (m[0] - o - w > 10) { x = m[0] - o - w; y = st(m[1] + m[3] / 2 - h / 2, 14, H - h - 14); sm = 'p'; } else if (m[1] - o - h > 10) { y = m[1] - o - h; x = st(m[0] + m[2] / 2 - w / 2, 14, W - w - 14); sm = 'd'; } else { y = Math.min(H - h - 14, m[1] + m[3] + o); x = st(m[0] + m[2] / 2 - w / 2, 14, W - w - 14); sm = 'n'; } }
     if (k.bublina) [x, y] = k.bublina; cx.save(); cx.globalAlpha = a; cx.translate(0, (1 - hl(a)) * 16); K.panel(x, y, w, h); if (m && sm) { const cy = Math.max(y + 30, Math.min(y + h - 30, m[1] + m[3] / 2)), cxx = Math.max(x + 40, Math.min(x + w - 40, m[0] + m[2] / 2)); cx.fillStyle = '#c99556'; cx.beginPath(); if (sm === 'l') { cx.moveTo(x + 2, cy - 13); cx.lineTo(x - 20, cy); cx.lineTo(x + 2, cy + 13); } else if (sm === 'p') { cx.moveTo(x + w - 2, cy - 13); cx.lineTo(x + w + 20, cy); cx.lineTo(x + w - 2, cy + 13); } else if (sm === 'd') { cx.moveTo(cxx - 13, y + h - 2); cx.lineTo(cxx, y + h + 20); cx.lineTo(cxx + 13, y + h - 2); } else { cx.moveTo(cxx - 13, y + 2); cx.lineTo(cxx, y - 20); cx.lineTo(cxx + 13, y + 2); } cx.fill(); }
     K.text(k.nadpis, x + 28, y + 42, 23, { tuk: 700, mezery: 1.4, barva: '#ffd98a' }); r.forEach((q, n) => K.text(q, x + 28, y + 76 + n * 28, 21)); if (k.ukazka) K.ukazka(k.ukazka, x + 28, y + 72 + r.length * 28, w - 56, dem - 20, K.cas());
