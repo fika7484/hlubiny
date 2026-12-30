@@ -1,10 +1,10 @@
 // Obrázek věci, kterou hráč v městečku kupuje: řádky v domech, seznam STAVĚT, karta věci na ulici i SKLAD ho berou odsud.
 // Každý nákup má svůj soubor hra/grafika/stavby/stavba-<klíč>.png (192 × 192, průhledný). Kdo dává věc, kterou hráč už zná odjinud, má místo toho v nákupu pole obrazek:
 // jméno jiného obrázku, nebo naradi-<druh> pro ikonu nářadí. Nové vyřízne z listu od Codexu nastroje/stavby.py.
-import * as M from './stavba.js';
-export const obrazekStavby = (klic) => M.kup(klic)?.obrazek ?? `stavba-${klic}`;
+import * as M from './stavba.js'; import { nahrada } from './nahrady3.js';
+export const obrazekStavby = (klic) => nahrada(M.kup(klic)?.obrazek ?? `stavba-${klic}`); // co ještě není nakreslené, má náhradu v nahrady3.mjs
 // Nakreslí obrázek do čtverce v kolem bodu x, y. Vrátí false, dokud není načtený nebo když neexistuje; volající pak nakreslí něco jiného.
-export function kresliObrazek(K, n, x, y, v) { if (!n) return false; if (n.startsWith('naradi-')) { const d = n.slice(7); K.ikonaNaradi(d, x, y, d === 'tram' ? v * .8 : v * .94); return true; } const o = K.OBR[n]; if (!o) { K.nactiObr?.(n); return false; } const m = v / Math.max(o.width, o.height); K.obr(n, x, y, o.width * m, o.height * m); return true; }
+export function kresliObrazek(K, n, x, y, v) { if (!n) return false; if (n.startsWith('naradi-')) { const d = n.slice(7); K.ikonaNaradi(d, x, y, d === 'tram' ? v * .8 : v * .94); return true; } const o = K.OBR[n]; if (!o || o.nahrada) K.nactiObr?.(n); /* i kreslenou náhradu vymění za hotový obrázek */ if (!o) return false; const m = v / Math.max(o.width, o.height); K.obr(n, x, y, o.width * m, o.height * m); return true; }
 // Portrét člověka v kruhu s bronzovým okrajem. Jméno je takové, jaké má v zakázce: Zvoník -> portret-zvonik. Nové vyřízne nastroje/portrety.py.
 export const portret = (kdo) => `portret-${kdo.normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase()}`;
 export function kresliPortret(K, kdo, x, y, v) { const { cx } = K; cx.save(); cx.beginPath(); cx.arc(x, y, v / 2, 0, 7); cx.fillStyle = '#12303a'; cx.fill(); cx.clip(); kresliObrazek(K, portret(kdo), x, y, v); cx.restore(); cx.save(); cx.strokeStyle = '#c99556'; cx.lineWidth = Math.max(2, v * .045); cx.beginPath(); cx.arc(x, y, v / 2, 0, 7); cx.stroke(); cx.restore(); }

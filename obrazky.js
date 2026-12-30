@@ -1,17 +1,25 @@
 // Kde leží který obrázek (hra/grafika). Obrázky, které přinesla oblast, má v tabulce oblastí (obrazky) a leží ve složce oblast<číslo>; ostatní pozná podle začátku jména.
 // V sestavené hře leží všechny vedle sebe, tam se tohle nepoužije.
-import { OBLASTI, cisloOblasti } from './oblasti.js'; import { BOSSOVE } from './boss.js'; import { SUROVINY } from './suroviny.js'; import { CASTI_MESTA } from './mestocasti.js'; import { PREKAZKY, obrazkyPrekazek, rudyMise } from './prekazky.js'; import { SKALA, obrazkyRudy, obrazkySkaly } from './skala.js'; import { VYROBKY, surovinyOblasti } from './stavba.js';
-const SLOZKY = [[/^(mesto|detail-)/, 'mestecko'], [/^dul-/, 'dul'], [/^menu-/, 'menu'], [/^boss-/, 'bossove'], [/^(bagr|bez-bagru)-/, 'bagr'], [/^r-/, 'rozhrani'], [/^(npc|portret)-/, 'postavy'], [/^stavba-/, 'stavby'], [/^tajn/, 'tajne'], [/^ruda-/, 'ruda']];
+import { OBLASTI, cisloOblasti } from './oblasti.js'; import { BOSSOVE } from './boss.js'; import { SUROVINY } from './suroviny.js'; import { CASTI_MESTA } from './mestocasti.js'; import { PREKAZKY, obrazkyPrekazek, rudyMise } from './prekazky.js'; import { SKALA, obrazkyRudy, obrazkySkaly } from './skala.js'; import { VYROBKY, kup, surovinyOblasti } from './stavba.js'; import { S_OBRAZKEM } from './powerupy.js';
+const SLOZKY = [[/^(mesto|detail-|ozdoba-|vitrina-)/, 'mestecko'], [/^dul-/, 'dul'], [/^menu-/, 'menu'], [/^(boss|brani|schopnost)-/, 'bossove'], [/^(bagr|bez-bagru)-/, 'bagr'], [/^r-/, 'rozhrani'], [/^(npc|portret)-/, 'postavy'], [/^stavba-/, 'stavby'], [/^tajn/, 'tajne'], [/^ruda-/, 'ruda'], [/^skala[345]-/, 'oblast4'], [/^(vlacek-|ikona-vlacek$)/, 'oblast12'] /* díly vláčku potřebuje i Rýsovna a pozdější zóny */];
 const KDE = new Map([...CASTI_MESTA.filter((c) => c.od > 1).flatMap((c) => Object.values(c.obraz).map((n) => [n, c.od])), ...OBLASTI.flatMap((o) => (o.obrazky ?? []).map((n) => [n, o.cislo]))]); // malba další části města patří oblasti, se kterou přijde
 export const oblastObrazku = (n) => KDE.get(n) ?? null; // která oblast obrázek přinesla; null = patří celé hře
 export function cestaObrazku(n) { const o = oblastObrazku(n), s = o ? `oblast${o}` : SLOZKY.find(([r]) => r.test(n))?.[1]; return `grafika/${s ? `${s}/` : ''}${n}.png`; }
 
+// ---------- náhrady za obrázky, které ještě nejsou nakreslené ----------
+// Jediné místo, kde se nahrazují: jméno, které hra chce → hotový obrázek, který se zatím ukáže. Až relace Obrázky dodá skutečný, smaže se jeho řádek a jméno přijde do pole obrazky v řádku oblasti (oblasti.mjs). Prázdná tabulka = nic nechybí, hlídá to test.
+// Krystaly drúz tu nejsou, ty si náhradu kreslí v druza.mjs.
+export const NAHRADY = {}; // zapisuje se jako 'jmeno-ktere-chybi': 'jmeno-hotoveho'
+export const skutecny = (n) => NAHRADY[n] ?? n;
+
 // ---------- co je kdy v paměti ----------
 // Co ke které misi patří, se čte z její desky, takže nová mise nikam nic dopisovat nemusí. Obrázek, na který se tu zapomene, si hra řekne sama, až ho má nakreslit (obr v hra.mjs).
 export function obrazkyMise(m) { const z = m.mapa.join(''), utoky = Object.values(m.boss?.utoky ?? {}).map((u) => u[0]); return [...m.veci.map((v) => v.typ), ...obrazkyPrekazek(m), ...(utoky.includes('klice') ? PREKAZKY.vrata.obrazky : []), ...[...new Set(Object.entries(rudyMise(m)).filter(([q]) => z.includes(q)).map(([, r]) => r.kov))].flatMap((k) => obrazkyRudy(k))]; }
+// Bez čeho se deska nespustí: kameny, skála, power-upy, co na ní leží, a pozadí. Všechno ostatní se smí doplnit až za hry.
+export const bezCeho = (m, o, kameny) => [...new Set([...kameny, ...S_OBRAZKEM, ...obrazkySkaly(o.vzhled.skala), ...(m.mapa && m.veci ? obrazkyMise(m) : []), ...vzhledOblasti(o)])];
 export const vzhledOblasti = (o) => [o.vzhled.sirka, o.vzhled.vyska];
 // všechno, co oblast potřebuje: pozadí, skálu, desky svých misí a strážního stroje, suroviny, výrobky do mise a co přinesla do městečka
-export const obrazkyOblasti = (o) => [...new Set([...vzhledOblasti(o), ...(o.vzhled.skala === SKALA ? [] : obrazkySkaly(o.vzhled.skala)), ...[...o.mise, ...BOSSOVE.filter((b) => b.oblast === o.cislo)].flatMap(obrazkyMise), ...surovinyOblasti(o.cislo).map((k) => SUROVINY[k].obr), ...(o.cislo > 1 ? Object.values(VYROBKY).map((v) => v.obr) : []), ...(o.obrazky ?? [])])];
+export const obrazkyOblasti = (o) => [...new Set([...vzhledOblasti(o), ...(o.vzhled.skala === SKALA ? [] : obrazkySkaly(o.vzhled.skala)), ...[...o.mise, ...BOSSOVE.filter((b) => b.oblast === o.cislo)].flatMap(obrazkyMise), ...surovinyOblasti(o.cislo).map((k) => SUROVINY[k].obr), ...(o.cislo > 1 ? Object.values(VYROBKY).filter((v) => (!v.stoji || kup(v.stoji)) && cisloOblasti({ id: `${v.od}` }) <= o.cislo).map((v) => v.obr) : []), ...(o.obrazky ?? [])])];
 // Ze kterých oblastí je v misi něco vidět: vlastní, a každá, jejíž obrázek na desce leží. Podle toho se připraví i jejich zvuky.
 export const oblastiMise = (m, navic = []) => [...new Set([cisloOblasti(m), ...[...(m.mapa && m.veci ? obrazkyMise(m) : []), ...navic].map(oblastObrazku)])].filter(Boolean);
 export const pobliz = (c) => OBLASTI.filter((o) => Math.abs(o.cislo - c) <= 1); // v paměti je oblast, kde hráč je, a dvě sousední

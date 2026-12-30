@@ -52,3 +52,27 @@ globalThis.hostitel = {};
     document.body.append(r);
   });
 })();
+
+// Web na ploše telefonu: když se hra nemá odkud načíst, pomůže jedině internet. Sestavení to přidá za obal.js, do hry samotné se nesahá (nastroje/apple.mjs). Tentýž kód má v sobě i náhradní stránka pracovníka (sw-postup.js).
+// Hláška platí i uprostřed hry, když chybí obrázek mise. Jakmile je hra zase dosažitelná, otevře se sama; nejvýš třikrát, aby se při rozbitém serveru netočila dokola.
+// Když server mezitím vydal jinou verzi, chybějící kus staré už neexistuje: stáhne se celá nová a hra se otevře v ní. Postup zůstává, je uložený mimo soubory hry.
+(() => {
+  const VETY = { chybi: 'Hře chybí kousek. Připoj se na chvíli k internetu, doplní si ho a spustí se sama.', stahuje: 'Stahuje se nová verze hry. Nech ji otevřenou, spustí se sama.', okno: 'Nová verze hry je stažená. Zavři hru ve všech oknech a otevři ji znovu.' }, KLIC = 'hlubiny-apple-znovu', sw = globalThis.navigator?.serviceWorker;
+  let stav = 'chybi', jina = false, psala = 0, dotek = 0, bezi = false, priste = 0; const rekni = (s) => { stav = s; const e = globalThis.nenacteno && document.getElementById('nahravam'); if (e) e.textContent = VETY[s]; };
+  Object.defineProperty(globalThis, 'hraSeOdpojila', { configurable: true, get: () => () => { psala = Date.now(); return VETY[stav]; }, set() { /* úvodní stránka si sem dává větu pro Android a Windows */ } });
+  const kolik = () => { try { return Number(sessionStorage.getItem(KLIC)) || 0; } catch { return 3; } }, zapis = (n) => { try { n ? sessionStorage.setItem(KLIC, n) : sessionStorage.removeItem(KLIC); } catch { /* bez počítadla se nezkouší */ } };
+  // uvázla = nenačetla se vůbec, nebo jí chybí obrázek, který už server nemá, hláška je na obrazovce a nikdo zrovna nehraje
+  const uvazla = () => globalThis.nenacteno || (jina && Date.now() - psala < 3000 && Date.now() - dotek > 4000);
+  const zkus = async () => { if (bezi || !uvazla()) return; bezi = true; try {
+    const r = await sw?.getRegistration?.(), ceka = () => r?.active && (r.waiting || r.installing);
+    if (!ceka()) { if (Date.now() < priste) { bezi = false; return; } if (kolik() >= 3) priste = Date.now() + 60000; if (!(await fetch(`sw.js?over=${Date.now()}`, { cache: 'no-store' })).ok) throw new Error('server neodpovídá'); if (r?.active) await r.update(); }
+    if (ceka()) { if (r.waiting) r.waiting.postMessage('nastup'); /* o otevření se postará controllerchange */ else rekni('stahuje'); }
+    else if (globalThis.nenacteno && kolik() < 3) { zapis(kolik() + 1); location.reload(); return; }
+  } catch { rekni('chybi'); /* pořád bez internetu */ } bezi = false; };
+  // nová verze převzala otevřenou stránku: musí se hned otevřít celá znovu, aby v ní nezbylo nic ze staré
+  let rizena = !!sw?.controller; sw?.addEventListener?.('controllerchange', () => { if (rizena) location.reload(); rizena = true; });
+  sw?.addEventListener?.('message', (e) => { if (e.data === 'jine-okno') rekni('okno'); if (e.data === 'jina-verze') { jina = globalThis.hraChybiKus = true; /* mise, která na obrázek čeká, to hned napíše (hra.mjs, kresliCekani) */ zkus(); } });
+  addEventListener('pointerdown', () => { dotek = Date.now(); }, true);
+  addEventListener('online', zkus); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') zkus(); }); setInterval(zkus, 5000);
+  addEventListener('load', () => { setTimeout(() => { if (!globalThis.nenacteno) zapis(0); }, 3000); });
+})();

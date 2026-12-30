@@ -5,8 +5,8 @@ export const CASTI = { mesto: 'VÝUKU MĚSTA', budova: 'VÝUKU BUDOVY', dul: 'V�
 export function kroky(K) { const deska = [467, 69, 724, 681]; return {
   mesto: [
     { nadpis: 'TVOJE MĚSTEČKO', text: 'Kdysi tu žilo tři sta lidí. Teď svítí jen pár oken. Postavíš ho znovu z toho, co vytáhneš z dolu.' },
-    { nadpis: 'DOMY', text: 'Rozbořené domy čekají na opravu. Na každý potřebuješ plánek z mise a měď. Opravený dům ti dá nářadí do dolu.', kde: [66, 524, 730, 306], vyska: 'domy' },
-    { nadpis: 'MĚĎ A DÍLY', text: 'Tady vidíš, na kolik dílů máš měď. Dvanáct kusů je jeden díl a díly platíš stavby.', kde: K.mistoMedi, vyska: 'med' },
+    { nadpis: 'DOMY', text: 'Rozbořené domy čekají na opravu. Na každý potřebuješ plánek z mise a díly z mědi. Některé ti dají nářadí do dolu.', kde: [66, 524, 730, 306], vyska: 'domy' },
+    { nadpis: 'MĚĎ A DÍLY', text: 'Tady vidíš, na kolik dílů máš měď. Dvanáct kusů mědi je jeden díl a díly platíš stavby.', kde: K.mistoMedi, vyska: 'med' },
     { nadpis: 'STROJOVNA', text: 'Tvůj bagr zatím neumí skoro nic. Ve Strojovně ho naučíš power-upy: pomocníky, kteří vzniknou spojením čtyř a víc kamenů. Ťukni na ni.', kde: K.mistoStrojovny, klik: true },
   ],
   budova: [
@@ -17,16 +17,16 @@ export function kroky(K) { const deska = [467, 69, 724, 681]; return {
   ],
   dul: [
     { nadpis: 'MAPA DOLU', text: 'Každá jeskyně je jedna mise. Jdeš shora dolů, mapu posouváš tažením.' },
-    { nadpis: 'KDE JSI', text: 'Svítící jeskyně je na řadě. Se zámkem se otevře, až projdeš ty před ní. Fialové jsou odbočky s něčím navíc.', kde: K.mistoMise },
+    { nadpis: 'KDE JSI', text: 'Svítící jeskyně je na řadě. Zamčená se otevře, až projdeš všechny před ní. Fialové jsou odbočky s něčím navíc.', kde: K.mistoMise },
     { nadpis: 'CO TĚ ČEKÁ', text: 'Tady stojí, co v misi hledáš, jak na to a co za ni dostaneš.', kde: [344, 798, 760, 132], vyska: 'kartaDolu' },
     { nadpis: 'DO DOLU', text: 'Ťukni a sjedeme do první mise.', kde: [1100, 822, 224, 84], vyska: 'doDolu', klik: true },
   ],
   mise: [
-    { nadpis: 'DESKA', text: 'Potáhni kámen na sousední pole, aby vznikla řada tří stejných. Spojení vedle skály ji rozdrtí.', kde: deska, vyska: 'deska', ukazka: 'sebrani' },
+    { nadpis: 'DESKA', text: 'Potáhni kámen na sousední pole a spoj tři stejné vedle sebe nebo nad sebou. Skálu hned vedle nich rozdrtí.', kde: deska, vyska: 'deska', ukazka: 'sebrani' },
     { nadpis: 'CO HLEDÁŠ', text: 'Ve skále vězí věci. Rozbij skálu nad věcí a po jejích stranách, a věc se sebere sama. Když je máš všechny, mise je hotová.', kde: [50, 550, 314, 136], vyska: 'cil' },
-    { nadpis: 'TAHY', text: 'Máš jen tolik tahů. Když dojdou dřív, než posbíráš všechno, o náklad přijdeš a zkusíš to znovu.', kde: [50, 277, 314, 76], vyska: 'tahy' },
-    { nadpis: 'TVŮJ BAGR', text: 'Tady uvidíš power-upy, které bagr už umí, a kolik rudy jsi vyrubal.', textVyska: 'Tady uvidíš power-upy, které bagr už umí. Kolik rudy jsi vyrubal, stojí o kousek níž vpravo.', kde: [1296, 524, 356, 218], vyska: 'bagr', odstup: 146 },
-    { nadpis: 'NÁŘADÍ', text: 'Na liště bude nářadí z městečka. Nestojí tah, ale na jeden tah smíš jen jeden kus.', kde: [588, 818, 498, 106], vyska: 'naradi' },
+    { nadpis: 'TAHY', text: 'Máš jen tolik tahů. Když dojdou dřív, než posbíráš všechno, přijdeš o náklad z téhle mise a zkusíš to znovu.', kde: [50, 277, 314, 76], vyska: 'tahy' },
+    { nadpis: 'TVŮJ BAGR', text: 'Tady uvidíš power-upy, které bagr už umí, a kolik měděné rudy jsi vyrubal.', textVyska: 'Tady uvidíš power-upy, které bagr už umí. Kolik měděné rudy jsi vyrubal, stojí o kousek níž vpravo.', kde: [1296, 524, 356, 218], vyska: 'bagr', odstup: 146 },
+    { nadpis: 'NÁŘADÍ', text: 'Na liště bude nářadí z městečka. Nestojí tah, ale než použiješ další kus, musíš zahrát tah.', kde: [588, 818, 498, 106], vyska: 'naradi' },
     { nadpis: 'CO JE CO', text: 'Podrž prst na čemkoli a ukáže se, co to je. Ťuknutí na panel s věcmi vypíše, co všechno v misi leží.', kde: deska, vyska: 'deska', uzka: true },
     { nadpis: 'ZKUS TO', text: 'Potáhni kámen, nebo ťukni na něj a pak na sousední. Když si nebudeš vědět rady, chvíli počkej a hra ti ukáže šipku.', kde: deska, vyska: 'deska', hraje: true, hotovo: K.udelalTah },
   ],

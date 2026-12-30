@@ -1,0 +1,7 @@
+// Pomalejší rozjezd (29. 12. 2026) posunul nákupy do pozdějších misí a zón. Kdo je měl koupené dřív, o nic nepřijde: tady je, co mu dál dávají, i když jejich nová zóna ve hře ještě není. Pravidla jsou ve stavba.mjs.
+import { NAKUPY4 } from './nakupy4.js'; import { NAKUPY5 } from './nakupy5.js'; import { NAKUPY7 } from './nakupy7.js'; import { NAKUPY10 } from './nakupy10.js'; import { NAKUPY11 } from './nakupy11.js';
+// Nákupy, které byly ve verzi 0.8 v prvních třech zónách a teď jsou až za nimi. Hra je zná, i když jejich zóna zapnutá není: komu stojí, tomu dál pracují a vidí je ve svém domě. Koupit je tam nejde, plánek na ně žádná mise nedá.
+const ZA = [[4, NAKUPY4, ['klec2', 'korunka2']], [5, NAKUPY5, ['prach', 'klec3', 'tesarna2', 'brasnarstvi']], [7, NAKUPY7, ['dilna2']], [10, NAKUPY10, ['lafeta']], [11, NAKUPY11, ['brasnarstvi2', 'lafeta2']]];
+export const PUVODNI = Object.fromEntries(ZA.flatMap(([oblast, N, klice]) => klice.map((k) => [k, { oblast, ...N[k] }])));
+// Po které misi se odemykalo, co bylo v první zóně. Nejstarší uložené hry městečko nemají a výbava se jim z toho dopočítá.
+export const PUVODNI_PLAN = { vrtak1: '1', kanarek1: '2', naloz1: '3', dvojice1: '4', hostinec1: '4', tyc: '5', kovarna1: '7A', kridla: '8', pracharna1: '10', tesarna1: '10', prach: '11', sonar: '12', kovarna2: '14', vez2: '14', klec: '15', kanarek2: '15', dvojice2: '17', vrtak2: '19A', korunka: '23', podvozek: '23', dilna1: '26', proud: '29' };

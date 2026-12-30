@@ -1,0 +1,15 @@
+// Jak vypadají zóny, které se teprve vyrábějí: mapa, pozadí, závěr a seznam obrázků. Mise, nákupy a výnos mají v priprava.mjs. Zóna bez řádku si vzhled půjčuje od třetí.
+// Texty závěrů jsou z docs/navrh/pribeh.md. Mapy vyrábí nastroje/mapy-zon.py, seznam obrázků nastroje/obrazky-zon.py.
+import { OBRAZKY_ZON } from './obrazkyzon.js'; import { VETY } from './reci.js'; import { MAPA4 } from './mapa4.js'; import { MAPA5 } from './mapa5.js'; import { MAPA6 } from './mapa6.js'; import { MAPA7 } from './mapa7.js'; import { MAPA8 } from './mapa8.js'; import { MAPA9 } from './mapa9.js'; import { MAPA10 } from './mapa10.js';
+const radek = (klic, svetlo, mapa, text, slovo, nadpis) => ({ mapa, vzhled: { sirka: `scena-${klic}`, vyska: `mise-vyska-${klic}`, svetlo }, konec: { motiv: `konec-${klic}`, text, slovo, nadpis } });
+export const OBRAZ_ZON = {
+  4: radek('sloj', '#ffe9b8', MAPA4, 'Někdo tu počítal zámky. Všechny si odškrtl.', 'je', 'UHELNÁ SLOJ JE TVOJE'),
+  5: radek('zatopene', '#dfe0c0', MAPA5, 'Pod vodou stojí ulice. Na žádné mapě není.', 'voda,', 'ZATOPENÉ SLOJE JSOU TVOJE'),
+  6: radek('led', '#e8edf2', MAPA6, 'V ledu vězí zvon. Zvoník tvrdí, že mu žádný nechybí.', 'tma', 'LEDOVÁ STŘÍBRNICE JE TVOJE'),
+  7: radek('plyn', '#ffe0b0', MAPA7, 'Kanárek je pryč. Dvířka mu někdo otevřel.', 'a', 'PLYNOVÉ KAPSY JSOU TVOJE'),
+  8: radek('houby', '#a8c4ff', MAPA8, 'Prostřeno pro dva. Druhý hrnek nikdo nepoužil.', 'něco,', 'HOUBOVÁ JESKYNĚ JE TVOJE'),
+  9: radek('zlato', '#ffdf9a', MAPA9, 'Kdo tudy utíkal, neměl čas se pro zlato shýbnout.', 'co', 'ZLATÁ ŽÍLA JE TVOJE'),
+  10: radek('les', '#e6dcb0', MAPA10, 'Do kmene jsou vyřezaná jména. Jedno někdo vyškrábal.', 'klepe.', 'ZKAMENĚLÝ LES JE TVŮJ'),
+};
+// co z toho patří do řádku zóny v oblasti.mjs; věty Zvoníka a mapy jsou v reci.mjs
+export const obrazZony = (z) => { const o = OBRAZ_ZON[z.cislo], v = VETY[z.cislo]; return { obrazky: OBRAZKY_ZON[z.cislo], ...(o && { ...o, mapa: o.mapa(z.mise), konec: { ...o.konec, ...(v && { cela: v.cela }) } }), ...(v && { zvonik: { uBrany: v.uBrany, potom: v.potom } }) }; };

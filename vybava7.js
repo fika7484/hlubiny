@@ -1,0 +1,18 @@
+// Výbava sedmé oblasti, Plynové kapsy: ukázky ke kartám nákupů (nakupy7.mjs založí Městečko, texty jsou v docs/navrh/texty-nakupy-7.md) a karty jejích výrobků. Co věci dělají, je v jadro.mjs, náhradní kresba v nahrady4.mjs.
+export const KARTY_VYBAVY7 = {
+  'vyrobek-lahev': { ikona: 'plynova-lahev', titul: 'PLYNOVÁ LAHEV', jak: 'Ťukni na lahev a pak dvakrát na barevný kámen. Tah to nestojí.', co: 'Lahev sama nebouchne. Musí ji zasáhnout jiný výbuch, třeba od nálože nebo bomby. Pak zasáhne celý čtverec 5 × 5 polí.', ukazky: ['lahev'], popisky: ['ZAPÁLÍ JI JINÝ VÝBUCH'] },
+  'vyrobek-zapalka': { ikona: 'zapalka', titul: 'SIRNÁ ZÁPALKA', jak: 'Ťukni na zápalku a pak dvakrát na power-up.', co: 'Power-up se hned odpálí tam, kde leží, a tah ti zůstane. Jedna zápalka vydrží na jeden power-up.', ukazky: ['zapalka'], popisky: ['ODPÁLÍ HO BEZ TAHU'] },
+};
+export const OBRAZKY_VYBAVY7 = ['rucni-zvon', 'plynova-lahev', 'zapalka']; // zatím je kreslí nahrady4.mjs
+export const UKAZKY_VYBAVY7 = {
+  zvon1: { dosyp: 328, okno: [1, 1, 7, 8], stroj: { prach: 1, zvon: 1 }, kroky: [['tah', [3, 3], [3, 4]], ['nastroj', 'zvon', [3, 4]]], mapa: ['mfczccmcz', 'yzfcycmcy', 'ccymzfcfz', 'ymzbvzfyc', 'zzmzcyyfy', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'zffmzyycc'] },
+  naloz3: { dosyp: 154, okno: [1, 2, 7, 6], stroj: { naloz: 3 }, kroky: [['odpal', [4, 4]]], mapa: ['yyfczfmcc', 'fzcymmzzf', 'zycyccycz', 'zcymmcyfm', 'fczzbmzmy', 'kkkkkkkkk', 'kkkkkkkkk', 'zmyyfccfz', 'mzcffcfyf'] },
+  podvozek5: { dosyp: 276, okno: [2, 2, 5, 6], stroj: { podvozek: 5 }, veci: [['lucerna', 4, 4, 1, 1]], kroky: [['tah', [3, 4], [3, 5]]], mapa: ['mmzmzzmyz', 'zffzfccmz', 'zmyfczffy', 'fcymmymmc', 'ycmc1hyzz', 'zyzzmmcmm', 'zykkkkkyf', 'kkkkkkkkk', 'zycfmfzzf'] },
+  bomba4: { dosyp: 691, okno: [2, 2, 5, 6], stroj: { bomba: 4 }, kroky: [['nastroj', 'bomba', [5, 4], {barva: 0}]], mapa: ['fcyfymfyc', 'yzmymccfz', 'fcfmczmff', 'cyffmyycy', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'mfzcmyzcz'] },
+  dynamit3: { dosyp: 330, okno: [2, 2, 5, 6], rychle: true, stroj: { dilna: 3 }, veci: [['lucerna', 4, 4, 1, 1]], kroky: [['nastroj', 'dynamit', [4, 4]], ['tah', [2, 4], [3, 4]]], mapa: ['fzfycfmff', 'yzycmyfyc', 'fyfzmyzcz', 'zfyfymmfc', 'yfyz1hzfy', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'yyfmymzfc'] },
+  lahev: { dosyp: 858, okno: [1, 1, 7, 8], vyrobek: 'lahev', stroj: { prach: 1 }, kroky: [['vyrobek', {i: [4, 4]}], ['odpal', [4, 3]]], mapa: ['fymzccmcy', 'fmfcffcff', 'cyzfcyzcm', 'fyzzyzmcz', 'ycybcfymc', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'mcfyyffyy'] },
+  filtr: { dosyp: 538, okno: [2, 2, 5, 5], stroj: { filtr: 1, prach: 1 }, pruduchy: [[4, 4, 2]], plyn: [[3, 4], [4, 4], [5, 4], [3, 3], [4, 3]], kroky: [['odpal', [3, 4]]], mapa: ['zfczfmzmz', 'mccmmcycm', 'fzfmcfmmz', 'cycfvyymy', 'fzfqyfcfc', 'kkkkkkkkk', 'kkkkkkkkk', 'ymmyfmyfy', 'cfyzfcfcc'] },
+  rozbuska: { dosyp: 572, okno: [1, 1, 7, 8], nastavec: 'rozbuska', tvrda: [[2, 5, 3], [4, 6, 3], [6, 5, 3], [4, 7, 3]], stroj: { prach: 1 }, kroky: [['tah', [3, 3], [3, 4]], ['odpal', [5, 2]]], mapa: ['cyfmyzfyz', 'mmyfycfmf', 'zymmzfzmm', 'czmblzczz', 'myzczcyyz', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'zfczzcfyz'] },
+  zvon2: { dosyp: 877, okno: [1, 1, 7, 8], stroj: { prach: 1, zvon: 2 }, kroky: [['tah', [3, 2], [3, 3]], ['nastroj', 'zvon', [3, 6]]], mapa: ['fzmyczyfy', 'mzzcmzfmz', 'zcfymfcfy', 'ccbvyfmym', 'zyyzzcmyf', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'fymfzyzmm'] },
+  zapalka: { dosyp: 157, okno: [2, 2, 5, 5], pruh: 'tahy', vyrobek: 'zapalka', stroj: { prach: 1 }, kroky: [['vyrobek', {i: [4, 4]}]], mapa: ['yczymmfzz', 'zczffcmcc', 'zzcmyzccm', 'ycczmzymz', 'yzmzbfmzm', 'kkhhhhhkk', 'kkkkkkkkk', 'ccfmzcmcm', 'zmyyzyycc'] },
+};
