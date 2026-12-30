@@ -21,7 +21,10 @@ export const vzhledOblasti = (o) => [o.vzhled.sirka, o.vzhled.vyska];
 // všechno, co oblast potřebuje: pozadí, skálu, desky svých misí a strážního stroje, suroviny, výrobky do mise a co přinesla do městečka
 export const obrazkyOblasti = (o) => [...new Set([...vzhledOblasti(o), ...(o.vzhled.skala === SKALA ? [] : obrazkySkaly(o.vzhled.skala)), ...[...o.mise, ...BOSSOVE.filter((b) => b.oblast === o.cislo)].flatMap(obrazkyMise), ...surovinyOblasti(o.cislo).map((k) => SUROVINY[k].obr), ...(o.cislo > 1 ? Object.values(VYROBKY).filter((v) => (!v.stoji || kup(v.stoji)) && cisloOblasti({ id: `${v.od}` }) <= o.cislo).map((v) => v.obr) : []), ...(o.obrazky ?? [])])];
 // Ze kterých oblastí je v misi něco vidět: vlastní, a každá, jejíž obrázek na desce leží. Podle toho se připraví i jejich zvuky.
-export const oblastiMise = (m, navic = []) => [...new Set([cisloOblasti(m), ...[...(m.mapa && m.veci ? obrazkyMise(m) : []), ...navic].map(oblastObrazku)])].filter(Boolean);
+// Překážka, kterou zatím kreslí jen kód (kvádr, znělec, kapky kovu, kelímek), obrázek nemá, patří proto oblasti, ve které se objevila poprvé. Bez toho by v pozdější misi napoprvé zazněl náhradní tón.
+const prekazkyMise = (m) => { const z = m.mapa.join(''); return Object.entries(PREKAZKY).filter(([, p]) => p.mise?.(m, z)).map(([k]) => k); }; let prvni = null;
+const oblastPrekazky = (k) => (prvni ??= new Map([...OBLASTI].sort((a, b) => b.cislo - a.cislo).flatMap((o) => o.mise.flatMap((m) => prekazkyMise(m).map((q) => [q, o.cislo > 1 ? o.cislo : null /* co je už v první, patří celé hře */]))))).get(k);
+export const oblastiMise = (m, navic = []) => [...new Set([cisloOblasti(m), ...[...(m.mapa && m.veci ? obrazkyMise(m) : []), ...navic].map(oblastObrazku), ...(m.mapa && m.veci ? prekazkyMise(m).map(oblastPrekazky) : [])])].filter(Boolean);
 export const pobliz = (c) => OBLASTI.filter((o) => Math.abs(o.cislo - c) <= 1); // v paměti je oblast, kde hráč je, a dvě sousední
 // Velké malby vzdálených oblastí se pouští, jedna zabere asi 6 MB. Drobné obrázky do desky zůstávají, celá oblast jich má pár MB.
 export const VELKE = new Set(OBLASTI.flatMap((o) => [...vzhledOblasti(o), ...(o.obrazky ?? []).filter((n) => n.startsWith('detail-'))]));

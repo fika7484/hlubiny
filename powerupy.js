@@ -10,7 +10,7 @@ export const POWERUPY = {
   sonar: { jm: 'sonar', koho: 'sonar', cim: 'sonarem', slozeno: 'PĚT V ŘADĚ!', modul: 2, ikona: 'r-sonar', obr: [76, 76], zvuk: 'vznikSonar', znacka: '#7f8bff', sila: [0, 1, 1, 2, 2, 4, 4], cena: 3.5, vzdy: true },
   blesk: { jm: 'blesk', koho: 'Blesk', cim: 'Bleskem', modul: 5, obr: [74, 78], zvuk: 'vznikBlesk', sila: [1, 1, 2, 3, 3, 4, 4], cena: 3 },
   kotel: { jm: 'kotel', koho: 'kotel', cim: 'kotlem', obr: [78, 80], zvuk: 'vznikBlesk', sila: [1, 1], cena: 3, barvu: true, bezObrazku: true },
-  jadro: { jm: 'tavicí jádro', koho: 'tavicí jádro', cim: 'tavicím jádrem', modul: 6, obr: [80, 80], zvuk: 'vznikSonar', sila: [0, 0], cena: 3.5, bezObrazku: true }, // od patnácté zóny: ze sedmi a více kamenů, jen když ho stroj má (druhPowerupu); přebarví jednu barvu na jinou, skále nic neudělá
+  jadro: { jm: 'tavicí jádro', koho: 'tavicí jádro', cim: 'tavicím jádrem', modul: 6, obr: [80, 80], zvuk: 'vznikJadro', sila: [0, 0], cena: 3.5, bezObrazku: true }, // od patnácté zóny: ze sedmi a více kamenů, jen když ho stroj má (druhPowerupu); přebarví jednu barvu na jinou, skále nic neudělá
   // kotel od osmé zóny: nevzniká spojením, plní se odpálenými power-upy (KOTEL v jadro.mjs)
 };
 //   rada: co má hráč po výběru udělat, radaPodle: { stupeň: jiná věta } · kusu: kolik kusů do mise dostane podle stupně · misto: okénko na liště

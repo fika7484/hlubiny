@@ -20,7 +20,7 @@ import { SAFIR1 } from './mise17.js'; import { SAFIR2 } from './mise17b.js'; imp
 import { NAKUPY12, ZAKAZKY12 } from './nakupy12.js'; import { PLATINA1 } from './mise12.js'; import { PLATINA2 } from './mise12b.js';
 export const SE_ZONAMI = !!globalThis.process?.env?.HLUBINY_ZONY;
 // Poslední zóna zapnutá pro hráče. Zapíná se jen celá zóna a odspodu, bez mezery; vypnout ji jde snížením čísla.
-export const ZAPNUTO_DO = +(globalThis.process?.env?.HLUBINY_DO ?? 8), jeZapnuta = (z) => SE_ZONAMI || z.cislo <= ZAPNUTO_DO;
+export const ZAPNUTO_DO = +(globalThis.process?.env?.HLUBINY_DO ?? 9), jeZapnuta = (z) => SE_ZONAMI || z.cislo <= ZAPNUTO_DO;
 const cislo = (id) => parseInt(id) + (/A$/.test(id) ? .5 : 0), sloz = (...d) => { const vse = d.flat(); return vse.filter((m) => !m.stola || vse.some((x) => `${x.id}A` === m.id)).sort((a, b) => cislo(a.id) - cislo(b.id)); }; // štola čeká na svou hlavní misi
 export const MISE4 = sloz(UHLI1, UHLI2, UHLI3, UHLI4), MISE5 = sloz(VODA1, VODA2, VODA3, VODA4), MISE6 = sloz(LED1, LED2, LED3, LED4), MISE7 = sloz(PLYN1, PLYN2, PLYN3, PLYN4), MISE8 = sloz(HOUBY1, HOUBY2, HOUBY3, HOUBY4), MISE9 = sloz(ZLATO1, ZLATO2, ZLATO3, ZLATO4), MISE10 = sloz(JANTAR1, JANTAR2, JANTAR3, JANTAR4), MISE11 = sloz(TITAN1, TITAN2, TITAN3, TITAN4), MISE12 = sloz(PLATINA1, PLATINA2), MISE13 = sloz(RUBIN1, RUBIN2, RUBIN3, RUBIN4), MISE14 = sloz(MAGNET1, MAGNET2, MAGNET3, MAGNET4), MISE15 = sloz(WOLFRAM1, WOLFRAM2, WOLFRAM3, WOLFRAM4), MISE16 = sloz(SKLO1, SKLO2, SKLO3, SKLO4), MISE17 = sloz(SAFIR1, SAFIR2, SAFIR3, SAFIR4); // na pravidla vláčku čeká dvacet misí zóny 12 a 387, 406 a 467
 export const ZONY_NAVIC = [

@@ -133,7 +133,7 @@ const DALSI = [
     mapa: Array(9).fill('.........'), veci: [],
     boss: { klic: 'drevorubec', duel: { strazce: [66, 79, 66], brani: [30, 30, 30], sila: { rez: 3, velkyRez: 8 }, kazda: 3, novaHned: true, pozornost: .5, nahrada: .5, schopnosti: ['rez', 'dvojtah', 'velkyRez'] } } },
 ];
-export const NEHOTOVI = ['B9', 'B10']; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá; čekají na kresbu schopností
+export const NEHOTOVI = ['B10']; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá; čekají na kresbu schopností
 export const zonaCela = (b, oblasti = OBLASTI) => { const o = oblasti.find((x) => x.cislo === b.oblast); return !!o && posledniMise(o) === b.po; };
 const smi = (b) => !NEHOTOVI.includes(b.id) && zonaCela(b); BOSSOVE.push(...DALSI.filter(smi));
 export const CHYSTANI = DALSI.filter((b) => !smi(b));
