@@ -5,6 +5,7 @@ import { MESTECKO7, OBRAZKY_MESTA7 } from './mestecko7.js'; import { MESTECKO8, 
 import { UHLI1 } from './mise4.js'; import { UHLI2 } from './mise4b.js'; import { UHLI3 } from './mise4c.js'; import { UHLI4 } from './mise4d.js';
 import { VODA1 } from './mise5.js'; import { VODA2 } from './mise5b.js'; import { VODA3 } from './mise5c.js'; import { VODA4 } from './mise5d.js';
 import { LED1 } from './mise6.js'; import { LED2 } from './mise6b.js'; import { LED3 } from './mise6c.js'; import { LED4 } from './mise6d.js';
+import { TAJNE4 } from './tajne4.js'; import { TAJNE5 } from './tajne5.js'; import { TAJNE6 } from './tajne6.js'; import { TAJNE7 } from './tajne7.js'; import { TAJNE8 } from './tajne8.js'; import { TAJNE9 } from './tajne9.js'; import { TAJNE10 } from './tajne10.js';
 import { NAKUPY4, ZAKAZKY4 } from './nakupy4.js'; import { NAKUPY5, ZAKAZKY5 } from './nakupy5.js'; import { NAKUPY6, ZAKAZKY6 } from './nakupy6.js';
 import { NAKUPY7, ZAKAZKY7 } from './nakupy7.js'; import { PLYN1 } from './mise7.js'; import { PLYN2 } from './mise7b.js'; import { PLYN3 } from './mise7c.js'; import { PLYN4 } from './mise7d.js';
 import { NAKUPY8, ZAKAZKY8 } from './nakupy8.js'; import { HOUBY1 } from './mise8.js'; import { HOUBY2 } from './mise8b.js'; import { HOUBY3 } from './mise8c.js'; import { HOUBY4 } from './mise8d.js';
@@ -20,17 +21,17 @@ import { SAFIR1 } from './mise17.js'; import { SAFIR2 } from './mise17b.js'; imp
 import { NAKUPY12, ZAKAZKY12 } from './nakupy12.js'; import { PLATINA1 } from './mise12.js'; import { PLATINA2 } from './mise12b.js';
 export const SE_ZONAMI = !!globalThis.process?.env?.HLUBINY_ZONY;
 // Poslední zóna zapnutá pro hráče. Zapíná se jen celá zóna a odspodu, bez mezery; vypnout ji jde snížením čísla.
-export const ZAPNUTO_DO = +(globalThis.process?.env?.HLUBINY_DO ?? 9), jeZapnuta = (z) => SE_ZONAMI || z.cislo <= ZAPNUTO_DO;
+export const ZAPNUTO_DO = +(globalThis.process?.env?.HLUBINY_DO ?? 10), jeZapnuta = (z) => SE_ZONAMI || z.cislo <= ZAPNUTO_DO;
 const cislo = (id) => parseInt(id) + (/A$/.test(id) ? .5 : 0), sloz = (...d) => { const vse = d.flat(); return vse.filter((m) => !m.stola || vse.some((x) => `${x.id}A` === m.id)).sort((a, b) => cislo(a.id) - cislo(b.id)); }; // štola čeká na svou hlavní misi
 export const MISE4 = sloz(UHLI1, UHLI2, UHLI3, UHLI4), MISE5 = sloz(VODA1, VODA2, VODA3, VODA4), MISE6 = sloz(LED1, LED2, LED3, LED4), MISE7 = sloz(PLYN1, PLYN2, PLYN3, PLYN4), MISE8 = sloz(HOUBY1, HOUBY2, HOUBY3, HOUBY4), MISE9 = sloz(ZLATO1, ZLATO2, ZLATO3, ZLATO4), MISE10 = sloz(JANTAR1, JANTAR2, JANTAR3, JANTAR4), MISE11 = sloz(TITAN1, TITAN2, TITAN3, TITAN4), MISE12 = sloz(PLATINA1, PLATINA2), MISE13 = sloz(RUBIN1, RUBIN2, RUBIN3, RUBIN4), MISE14 = sloz(MAGNET1, MAGNET2, MAGNET3, MAGNET4), MISE15 = sloz(WOLFRAM1, WOLFRAM2, WOLFRAM3, WOLFRAM4), MISE16 = sloz(SKLO1, SKLO2, SKLO3, SKLO4), MISE17 = sloz(SAFIR1, SAFIR2, SAFIR3, SAFIR4); // na pravidla vláčku čeká dvacet misí zóny 12 a 387, 406 a 467
 export const ZONY_NAVIC = [
-  { cislo: 4, jmeno: 'Uhelná sloj', mise: MISE4, mestecko: MESTECKO4, obrazkyMesta: OBRAZKY_MESTA4, lampy: { kolik: 10, kov: 'uhli' }, nakupy: NAKUPY4, zakazky: ZAKAZKY4, vynos: { uhli: 8, zelezo: 4 }, nabijeni: 6 },
-  { cislo: 5, jmeno: 'Zatopené sloje', mise: MISE5, mestecko: MESTECKO5, obrazkyMesta: OBRAZKY_MESTA5, nakupy: NAKUPY5, zakazky: ZAKAZKY5, vynos: { cin: 8, med: 4 }, nabijeni: 6 },
-  { cislo: 6, jmeno: 'Ledová stříbrnice', mise: MISE6, mestecko: MESTECKO6, obrazkyMesta: OBRAZKY_MESTA6, nakupy: NAKUPY6, zakazky: ZAKAZKY6, vynos: { stribro: 8, krystal: 4 }, nabijeni: 6 },
-  { cislo: 7, jmeno: 'Plynové kapsy', mise: MISE7, mestecko: MESTECKO7, obrazkyMesta: OBRAZKY_MESTA7, nakupy: NAKUPY7, zakazky: ZAKAZKY7, vynos: { sira: 8, uhli: 4 }, nabijeni: 6 },
-  { cislo: 8, jmeno: 'Houbová jeskyně', mise: MISE8, mestecko: MESTECKO8, obrazkyMesta: OBRAZKY_MESTA8, nakupy: NAKUPY8, zakazky: ZAKAZKY8, vynos: { kobalt: 8, cin: 4 }, nabijeni: 6 },
-  { cislo: 9, jmeno: 'Zlatá žíla', mise: MISE9, mestecko: MESTECKO9, obrazkyMesta: OBRAZKY_MESTA9, nakupy: NAKUPY9, zakazky: ZAKAZKY9, vynos: { zlato: 8, stribro: 4 }, nabijeni: 6 },
-  { cislo: 10, jmeno: 'Zkamenělý les', mise: MISE10, mestecko: MESTECKO10, obrazkyMesta: OBRAZKY_MESTA10, nakupy: NAKUPY10, zakazky: ZAKAZKY10, vynos: { jantar: 8, med: 4 }, nabijeni: 6 },
+  { cislo: 4, jmeno: 'Uhelná sloj', mise: MISE4, mestecko: MESTECKO4, obrazkyMesta: OBRAZKY_MESTA4, lampy: { kolik: 10, kov: 'uhli' }, nakupy: NAKUPY4, zakazky: ZAKAZKY4, tajne: TAJNE4, vynos: { uhli: 8, zelezo: 4 }, nabijeni: 6 },
+  { cislo: 5, jmeno: 'Zatopené sloje', mise: MISE5, mestecko: MESTECKO5, obrazkyMesta: OBRAZKY_MESTA5, nakupy: NAKUPY5, zakazky: ZAKAZKY5, tajne: TAJNE5, vynos: { cin: 8, med: 4 }, nabijeni: 6 },
+  { cislo: 6, jmeno: 'Ledová stříbrnice', mise: MISE6, mestecko: MESTECKO6, obrazkyMesta: OBRAZKY_MESTA6, nakupy: NAKUPY6, zakazky: ZAKAZKY6, tajne: TAJNE6, vynos: { stribro: 8, krystal: 4 }, nabijeni: 6 },
+  { cislo: 7, jmeno: 'Plynové kapsy', mise: MISE7, mestecko: MESTECKO7, obrazkyMesta: OBRAZKY_MESTA7, nakupy: NAKUPY7, zakazky: ZAKAZKY7, tajne: TAJNE7, vynos: { sira: 8, uhli: 4 }, nabijeni: 6 },
+  { cislo: 8, jmeno: 'Houbová jeskyně', mise: MISE8, mestecko: MESTECKO8, obrazkyMesta: OBRAZKY_MESTA8, nakupy: NAKUPY8, zakazky: ZAKAZKY8, tajne: TAJNE8, vynos: { kobalt: 8, cin: 4 }, nabijeni: 6 },
+  { cislo: 9, jmeno: 'Zlatá žíla', mise: MISE9, mestecko: MESTECKO9, obrazkyMesta: OBRAZKY_MESTA9, nakupy: NAKUPY9, zakazky: ZAKAZKY9, tajne: TAJNE9, vynos: { zlato: 8, stribro: 4 }, nabijeni: 6 },
+  { cislo: 10, jmeno: 'Zkamenělý les', mise: MISE10, mestecko: MESTECKO10, obrazkyMesta: OBRAZKY_MESTA10, nakupy: NAKUPY10, zakazky: ZAKAZKY10, tajne: TAJNE10, vynos: { jantar: 8, med: 4 }, nabijeni: 6 },
   { cislo: 11, jmeno: 'Žulové žebro', mise: MISE11, nakupy: NAKUPY11, zakazky: ZAKAZKY11, vynos: { titan: 8, zelezo: 4 }, nabijeni: 6 },
   { cislo: 12, jmeno: 'Důlní dráha', mise: MISE12, nakupy: NAKUPY12, zakazky: ZAKAZKY12, vynos: { platina: 8, uhli: 4 }, nabijeni: 6 },
   { cislo: 13, jmeno: 'Rubínová výheň', mise: MISE13, nakupy: NAKUPY13, zakazky: ZAKAZKY13, vynos: { rubin: 8, zlato: 4 }, nabijeni: 6 },

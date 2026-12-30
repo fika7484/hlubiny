@@ -13,7 +13,8 @@ const STEJNE = { syci: 'unik', bublinaChycena: 'bublinaPraskne', puklinaRana: 'l
   magnet: 'kapesniMagnet', rameno: 'podkova', hromadka: 'blesk', bombaCeka: 'odpocet', komora: 'unik', celisti: ['klinem', 1.15, .5], rozzhaveno: ['zar', 1.25], dekaPryc: ['deka', 1.2], lije: 'obeh', postrceni: ['sliti', .84], drezinaStoji: 'neplatny', vytahHned: 'vytah', jiskraDynama: ['blesk', 1.5, .4] };
 // Co se umí stát několikrát hned po sobě (praskne víc řetězů, krápníků nebo drúz najednou): stejný zvuk se smí spustit znovu až po téhle době ve vteřinách. Jinak znělo až čtyřikrát přes sebe a tím i hlasitěji (změřeno 30. 12. 2026 na misích zón 4 až 6 a na misích a strážcích zón 7 až 10).
 const ODSTUP = { retezPraskne: .15, retezSesype: .15, krapnikSekne: .15, krapnikZmizi: .15, ledPraskne: .15, druzaPraskne: .15, sklouz: .15, let: .25, bossStrela: .15, bossZasah: .15, zamKryto: .15, pychavkaFoukne: .3, broukLeti: .3, brus: .5, balvanLeti: .3, mechSviti: .35 };
-export const DESKY = { deska1: [48, 88] }; // desky do gramofonu z tajných levelů
+// Desky do gramofonu z tajných levelů: [taktů, úderů za minutu, zóna, jejíž dveře ji dávají]. Další vystřihne nastroje/hudba/deska.py.
+export const DESKY = { deska1: [48, 88, 1], deska2: [32, 78, 5], deska3: [32, 82, 8], deska4: [30, 88, 11] };
 // Zvuky, které přinesla oblast, jsou v tabulce oblastí (zvuky). Rozbalí se, až je potřebuje mise nebo městečko, ve kterém hráč je.
 const ZVUKY_OBLASTI = Object.assign({}, ...OBLASTI.flatMap((o) => Object.values(o.zvuky ?? {})));
 export const VZORKY_OBLASTI = Object.fromEntries(Object.entries(ZVUKY_OBLASTI).map(([n, [kolik]]) => [n, kolik]));
@@ -28,7 +29,7 @@ export const VZORKY_BOJE = { bossStrela: 3, bossZasah: 3, bossPad: 2, bossZhasne
 Object.assign(HLAS, { bossStrela: .3, bossZasah: .45, bossPad: .55, bossZhasne: .42, zavMach: .45, zavUder: .7, zavZpevni: .6, zamMach: .5, zamUder: .53, zamStit: .55, zamKryto: .5, hrazVlna: .7, hrazPraskl: .5, hrazMach: .45, hrazKryto: .3, hrazKrystal: .5, hrazDorust: .35, hrazPorazka: .75 });
 const POZDEJI = { ...VZORKY_BOJE, ...VZORKY_OBLASTI };
 // Všechny nahrávky, o které si tahle hra může říct. Do balíku jdou jen ony: zóny, které ještě nejsou zapnuté, ho nezvětší (sestav.mjs a balik.mjs).
-export const NAHRAVKY = () => [...Object.keys({ ...SMYCKY, ...SMYCKY_OBLASTI, ...DESKY, ...ZNELKY }), ...Object.entries({ ...VZORKY, ...POZDEJI }).flatMap(([n, k]) => Array.from({ length: k }, (_, i) => `${n}${i + 1}`))];
+export const NAHRAVKY = () => [...Object.keys({ ...SMYCKY, ...SMYCKY_OBLASTI, ...ZNELKY }), ...Object.keys(DESKY).filter((n) => OBLASTI.some((o) => o.cislo === DESKY[n][2])), ...Object.entries({ ...VZORKY, ...POZDEJI }).flatMap(([n, k]) => Array.from({ length: k }, (_, i) => `${n}${i + 1}`))];
 export const delkaSmycky = (n) => { const s = SMYCKY[n] ?? SMYCKY_OBLASTI[n] ?? DESKY[n]; return s[0] * 240 / s[1]; };
 // hlasitost hudby i zvuků je číslo od 0 do 1, ucho ji vnímá na druhou
 // nacti(jméno, hned) vrátí zakódovaný soubor (ArrayBuffer), nebo null; hned = jediný pokus, bez něj hra zkouší dál a odpoví, až se to povede (nacitani.mjs); stav() říká, co má hráč zapnuté
