@@ -1225,6 +1225,8 @@ export const jePovel = (g, i) => !!g.naPovel?.some((q) => q.i === i), polePovelu
 export function odpalPovel(g, i) { doplnStav(g); const b = g.naPovel?.find((q) => q.i === i); if (g.stav !== 'hraje' || !b) return false; if (g.boss) B.zacatekTahu(g); novaAkce(g); g.naPovel = g.naPovel.filter((q) => q !== b); g.stat.naPovel = (g.stat.naPovel ?? 0) + 1; const pole = polePovelu(g, i); vybuchBomby(g, i, b.barva); zapis(g, 'naloz', { z: i, pole, povelem: true }); if (g.maPlyn) retezec(g, mraky(g, pole)); zasejPoPlynu(g, i, b.barva); return poAkci(g); }
 const pademVrat = (g) => (g.stat.vrata?.pad ?? 0) + (g.stat.vrata?.sud ?? 0);
 // Nářadí tah nestojí, ale když spustí pád věci nebo sud, vrata otevřená naráz se do úkolu „jedním tahem“ počítají. Vrata, která otevře samo nářadí, ne: úkol by šel koupit bombou.
+// Rozehraná partie z uložení, ve které už nejde táhnout (do 0.9.2 to hra po položení lahve nepoznala): zamíchá se při načtení. Vrátí true, když se deska změnila.
+export function ozivPartii(g) { doplnStav(g); if (g.stav !== 'hraje' || g.duel || g.boss || g.miri || !(g.tahy > 0) || maTah(g)) return false; const pred = g.b; konec(g); return g.b !== pred || maTah(g); }
 function poAkci(g) { ustal(g); seber(g); if (g.maVrata) { g.stat.nejVrat = Math.max(g.stat.nejVrat ?? 0, pademVrat(g) - (g.predPadem ?? 0)); g.predPadem = pademVrat(g); } konec(g); nulujDruzy(g); g.predTahem = g.stat.rozbito; g.predVraty = g.stat.vrat ?? 0; return true; }
 // Těžní věž 3: jednou za misi zahodí příští kámen jednoho sloupce. Nestojí tah a na desce se nic nehne.
 export const jdeZahodit = (g) => g.stav === 'hraje' && !g.hlavolam && g.stroj.vez >= 3 && !g.stat.zahozeno;
@@ -1281,7 +1283,7 @@ export function pouzijVyrobek(g, o = {}) { const pole = cilVyrobku(g, o), druh =
   if (druh === 'panev') { g.panev = o.rada; zapis(g, 'panev', { z: pole[0], pole }); return true; }
   if (druh === 'zapalka') { const [i] = pole, x = g.b[i]; g.b[i] = null; zapis(g, 'zapalka', { z: i }); retezec(g, [[i, x, o.barva === undefined ? {} : { barva: o.barva }]]); return poAkci(g); }
   if (druh === 'barvinek') { const [i, ...kolem] = pole; for (const j of kolem) g.b[j] = { ...g.b[j], c: g.b[i].c }; zapis(g, 'barvinek', { z: i, pole, barva: g.b[i].c }); ustal(g, pole, 'naradi'); return poAkci(g); }
-  if (['lahev', 'houba', 'kanarcihouba'].includes(druh)) { const [i] = pole; g.maNastrahy = true; g.b[i] = { k: 'nastraha', druh, vek: 0, id: g.dalsiId++ }; zapis(g, 'nastraha', { z: i, pole, druh }); return true; }
+  if (['lahev', 'houba', 'kanarcihouba'].includes(druh)) { const [i] = pole; g.maNastrahy = true; g.b[i] = { k: 'nastraha', druh, vek: 0, id: g.dalsiId++ }; zapis(g, 'nastraha', { z: i, pole, druh }); konec(g); return true; }
   if (druh === 'plovak') { const [i, j] = pole; [g.b[i], g.b[j]] = [g.b[j], g.b[i]]; zapis(g, 'plovak', { z: i, kam: j, pole }); ustal(g, [], 'naradi'); return poAkci(g); }
   if (druh === 'pistalka') { zapis(g, 'pistalka', { pole }); const vse = pole.map((i) => [i, g.b[i]]); for (const i of pole) g.b[i] = null; retezec(g, vse); return poAkci(g); }
   if (druh === 'termoska') { if (!promichej(g, g.dvojce ? new Set([...Array(SQ).keys()].filter((i) => !zaSklem(g, i))) : null, 'termoska')) zapis(g, 'termoska'); return poAkci(g); }
