@@ -12,6 +12,10 @@ export const KRESBY = {
   4: 'ozdoba-4', // lucerna
   5: 'ozdoba-5', // potápěčská přilba
   6: 'ozdoba-6', // vločka
+  7: 'ozdoba-7', // větrák
+  8: 'ozdoba-8', // houba
+  9: 'ozdoba-9', // koš zlata
+  10: 'ozdoba-10', // kostra ryby
 };
 const PODSTAVEC = 'ozdoba-podstavec', POMER = 300 / 420;
 // Kresba police: jedna má pět výklenků a dávají se pod sebe. Míry v bodech kresby: středy výklenků, pata a výška sošky, cedulka [střed y, šířka, výška]

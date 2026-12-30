@@ -6,7 +6,7 @@ export const OBRAZ_ZON = {
   4: radek('sloj', '#ffe9b8', MAPA4, 'Někdo tu počítal zámky. Všechny si odškrtl.', 'je', 'UHELNÁ SLOJ JE TVOJE'),
   5: radek('zatopene', '#dfe0c0', MAPA5, 'Pod vodou stojí ulice. Na žádné mapě není.', 'voda,', 'ZATOPENÉ SLOJE JSOU TVOJE'),
   6: radek('led', '#e8edf2', MAPA6, 'V ledu vězí zvon. Zvoník tvrdí, že mu žádný nechybí.', 'tma', 'LEDOVÁ STŘÍBRNICE JE TVOJE'),
-  7: radek('plyn', '#ffe0b0', MAPA7, 'Kanárek je pryč. Dvířka mu někdo otevřel.', 'a', 'PLYNOVÉ KAPSY JSOU TVOJE'),
+  7: radek('plyn', '#ffe0b0', MAPA7, 'Dvířka klece jsou otevřená. Někdo pustil kanárka ven.', 'a', 'PLYNOVÉ KAPSY JSOU TVOJE'),
   8: radek('houby', '#a8c4ff', MAPA8, 'Prostřeno pro dva. Druhý hrnek nikdo nepoužil.', 'něco,', 'HOUBOVÁ JESKYNĚ JE TVOJE'),
   9: radek('zlato', '#ffdf9a', MAPA9, 'Kdo tudy utíkal, neměl čas se pro zlato shýbnout.', 'co', 'ZLATÁ ŽÍLA JE TVOJE'),
   10: radek('les', '#e6dcb0', MAPA10, 'Do kmene jsou vyřezaná jména. Jedno někdo vyškrábal.', 'klepe.', 'ZKAMENĚLÝ LES JE TVŮJ'),

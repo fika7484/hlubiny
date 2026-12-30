@@ -69,7 +69,7 @@ Object.assign(UKAZKY, {
 // co: účinek · jak: jak se to spustí · ukazky: [jak složit, co udělá]
 // Karty nákupů leží u nákupů (nakupy1.mjs, nakupy2.mjs…) a karty překážek a cílů u překážek (prekazky.mjs), tady k nim přibudou základy, výrobky a návod.
 // karta nákupu má stejný obrázek jako jeho řádek v městečku (ikony.mjs)
-export const VYSVETLENI = { ...KARTY_VYBAVY, ...KARTY_VYBAVY4, ...KARTY_VYBAVY5, ...KARTY_VYBAVY6, ...KARTY_VYBAVY7, ...KARTY_VYBAVY8, ...KARTY_VYBAVY9, ...KARTY_VYBAVY10, ...KARTY_VYBAVY11, ...KARTY_VYBAVY14, ...Object.fromEntries(nakupy().map(([k, x]) => [k, x.karta && !x.obrazek ? { ...x.karta, naradi: undefined, ikona: obrazekStavby(k), pomer: 1 } : x.karta])), ...KARTY };
+export const VYSVETLENI = { ...KARTY_VYBAVY, ...KARTY_VYBAVY4, ...KARTY_VYBAVY5, ...KARTY_VYBAVY6, ...KARTY_VYBAVY7, ...KARTY_VYBAVY8, ...KARTY_VYBAVY9, ...KARTY_VYBAVY10, ...KARTY_VYBAVY11, ...KARTY_VYBAVY14, ...Object.fromEntries(nakupy().map(([k, x]) => [k, x.karta && { ...x.karta, ...(!x.obrazek && { naradi: undefined, ikona: obrazekStavby(k), pomer: 1 }), ...((x.misto?.obr || x.misto?.naKarte) && !x.misto.kresli && { scena: x.misto }) }])), ...KARTY }; // scena: co na kartě stojí ve výřezu města, viz kresliScenu v menu.mjs
 // nadpisy: jiné dva nadpisy než „Jak se to spustí“ a „Co udělá“ · pomer: výška ikony ku šířce
 const LISTA = 'V misi ťukni na výrobek vedle nářadí,';
 Object.assign(VYSVETLENI, {

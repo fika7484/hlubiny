@@ -11,7 +11,7 @@ export function naVsechny(m, hotovo, klice) { const z = structuredClone(m); retu
 export const koliky = (m, hotovo, cast) => cekaNaStavbu(m, hotovo).filter((q) => M.kup(q.klic).misto && naUlici(q.klic) && castNakupu(q.klic) === cast).slice(0, KOLIKU);
 // kolik z objevených nákupů stojí; objevený = hráč na něj má plánek
 export const objeveno = (m, hotovo, klice) => { const z = klice.filter((k) => m.stoji[k] || hotovo[M.kup(k).plan]); return { stoji: z.filter((k) => m.stoji[k]).length, z: z.length }; };
-export const pocetText = ({ stoji, z }) => !z ? '' : stoji === z ? '✓' : `${stoji}/${z}`;
+export const pocetText = ({ stoji, z }, ceka = false) => !z ? '' : stoji === z && !ceka ? '✓' : `${stoji}/${z}`; // ceka: v otevřené štole leží další plánek, fajfka by tvrdila, že je hotovo
 // Části bagru a co do které patří, do oblasti n včetně. Nákup s řadou, kterou tabulka nezná, nebo úplně bez řady spadne do poslední části Další díly, aby ho hráč neztratil.
 export function castiBagru(n, m = null) { const vse = M.nakupy().filter(([k, x]) => x.dum === 'strojovna' && (x.oblast <= n || m?.stoji[k])).sort((a, b) => M.poradiMise(a[1].plan) - M.poradiMise(b[1].plan)), znama = new Set(CASTI_BAGRU.flatMap((c) => c.rady)), klice = (f) => vse.filter(([, x]) => f(x.rada)).map(([k]) => k);
   return [...CASTI_BAGRU.map((c) => ({ ...c, klice: klice((r) => c.rady.includes(r)) })), { id: 'dalsi', jmeno: 'Další díly', ikona: 'podvozek', klice: klice((r) => !znama.has(r)) }].filter((c) => c.klice.length); }

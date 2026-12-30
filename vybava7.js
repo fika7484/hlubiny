@@ -1,6 +1,6 @@
 // Výbava sedmé oblasti, Plynové kapsy: ukázky ke kartám nákupů (nakupy7.mjs založí Městečko, texty jsou v docs/navrh/texty-nakupy-7.md) a karty jejích výrobků. Co věci dělají, je v jadro.mjs, náhradní kresba v nahrady4.mjs.
 export const KARTY_VYBAVY7 = {
-  'vyrobek-lahev': { ikona: 'plynova-lahev', titul: 'PLYNOVÁ LAHEV', jak: 'Ťukni na lahev a pak dvakrát na barevný kámen. Tah to nestojí.', co: 'Lahev sama nebouchne. Musí ji zasáhnout jiný výbuch, třeba od nálože nebo bomby. Pak zasáhne celý čtverec 5 × 5 polí.', ukazky: ['lahev'], popisky: ['ZAPÁLÍ JI JINÝ VÝBUCH'] },
+  'vyrobek-lahev': { ikona: 'plynova-lahev', titul: 'PLYNOVÁ LAHEV', jak: 'Ťukni na lahev a pak dvakrát na barevný kámen. Tah to nestojí.', co: 'Lahev sama nebouchne. Musí ji zasáhnout jiný výbuch, třeba od nálože nebo bomby. Pak zasáhne čtverec 5 × 5 polí kromě čtyř rohů.', ukazky: ['lahev'], popisky: ['ZAPÁLÍ JI JINÝ VÝBUCH'] },
   'vyrobek-zapalka': { ikona: 'zapalka', titul: 'SIRNÁ ZÁPALKA', jak: 'Ťukni na zápalku a pak dvakrát na power-up.', co: 'Power-up se hned odpálí tam, kde leží, a tah ti zůstane. Jedna zápalka vydrží na jeden power-up.', ukazky: ['zapalka'], popisky: ['ODPÁLÍ HO BEZ TAHU'] },
 };
 export const OBRAZKY_VYBAVY7 = ['rucni-zvon', 'plynova-lahev', 'zapalka']; // zatím je kreslí nahrady4.mjs

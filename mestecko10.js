@@ -1,13 +1,13 @@
-// Co v obraze městečka přinese desátá oblast: Ubytovna na poslední volné terase Za lávkou a před ní čtyři parťáci. Pole popisuje mestecko2.mjs, mestecko3.mjs a mestecko4.mjs. Soubor zatím nikdo nečte.
-// Čísla u kusy a postava jsou odhad, zpřesní se podle kresby. Každý parťák přijde se svým nákupem.
+// Co v obraze městečka přinese desátá oblast: Ubytovna na poslední volné terase Za lávkou a před ní čtyři parťáci. Pole popisuje mestecko2.mjs, mestecko3.mjs a mestecko4.mjs.
+// Cedule visí na háku vlevo. Každý parťák přijde se svým nákupem.
 export const MESTECKO10 = { cast: 'zalavkou',
   domy: [
-    { id: 'ubytovna', klic: 'ubytovna1', siroky: true, svetla: [], hlava: 150, jmeno: 'UBYTOVNA', detail: 'detail-ubytovna', postava: { obr: 'remeslnik-bytna', ram: [148, 156, 471, 785] }, kusy: [{ obr: 'dum-ubytovna-cedule', stred: [.16, .52], v: .16, houpe: 5, okolo: [.5, 0] }], kdo: 'Bytná', rec: ['Boty nech u dveří. Dynamit taky. A bagr si prosím otři o rohožku.', { po: '316', rec: 'Krtkům stelu zásadně ve sklepě. Do rána z něj bývají sklepy tři.' }] },
+    { id: 'ubytovna', klic: 'ubytovna1', siroky: true, svetla: [[110, 130, 110, 0, .24], [517, 135, 70, 0, .2]], hlava: 150, jmeno: 'UBYTOVNA', detail: 'detail-ubytovna', postava: { obr: 'remeslnik-bytna', ram: [148, 156, 471, 785] }, kusy: [{ obr: 'dum-ubytovna-cedule', stred: [.022, .66], v: .15, houpe: 5, okolo: [.5, 0] }], kdo: 'Bytná', rec: ['Boty nech u dveří. Dynamit taky. A bagr si prosím otři o rohožku.', { po: '316', rec: 'Krtkům stelu zásadně ve sklepě. Do rána z něj bývají sklepy tři.' }] },
   ],
   lide: [
-    ['bara', [524, 286, 70], [306, 406, 60], 'nakup:ubytovna1', ['Počítám do tří. Dvojku většinou vynechám.']],
-    ['matous', [488, 288, 78], [112, 408, 66], 'nakup:matous', ['Skálu zvednu. Ale toho pavouka vynes prosím ty.']],
-    ['ema', [752, 286, 70], [340, 420, 60], 'nakup:ema', ['To není oranžová. To je jantarová. Podívej se pořádně.']],
+    ['bara', [524, 286, 70], [322, 406, 58], 'nakup:ubytovna1', ['Počítám do tří. Dvojku většinou vynechám.']],
+    ['matous', [476, 288, 78], [108, 408, 62], 'nakup:matous', ['Skálu zvednu. Ale toho pavouka vynes prosím ty.']],
+    ['ema', [752, 286, 70], [346, 484, 58], 'nakup:ema', ['To není oranžová. To je jantarová. Podívej se pořádně.']],
     ['feda', [784, 288, 48], [82, 410, 40], 'nakup:feda', ['Nevidím nic. Ale vím přesně, kde to je.']],
   ],
 };

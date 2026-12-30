@@ -2,8 +2,8 @@
 export const DILKU = 25;
 // malba: střed x, y, poloměr x, y, půlka šířky dílku, úhly levé části oblouku od-do a pravé od-do (věžička mezi nimi zůstává volná). Změřeno z maleb proložením elipsy středy políček.
 export const OBLOUKY = {
-  'menu-hlavni': [1151.4, 337.5, 105.8, 105.8, 6.5, 167, 238, 269, 351],
-  'menu-hlavni-vyska': [537.7, 579.2, 107.4, 133.3, 6, 185, 244, 269, 341],
+  'menu-hlavni': [900.2, 187.7, 74.2, 78.9, 5.4, 189, 261, 279, 351],
+  'menu-hlavni-vyska': [255.8, 337.3, 66.4, 69.7, 5.2, 184, 261, 278, 357],
   scena: [1465.3, 137.3, 106.2, 106.2, 6.9, 164, 240, 267, 357],
   'mise-vyska': [446.2, 368, 116, 116, 6.6, 177, 243, 273, 356],
   mesto: [1456.2, 162.9, 91.3, 91.3, 6.5, 187, 242, 270, 343],

@@ -29,5 +29,5 @@ export const MAGNET4 = [
     veci: [{ typ: 'kolejnice', jmeno: 'plechová čísla ze šatny', x: 3, y: 7, w: 3, h: 1 }, { typ: 'kotva', jmeno: 'kotva', x: 0, y: 5, w: 2, h: 2 }, { typ: 'kolo', jmeno: 'setrvačník', x: 7, y: 5, w: 2, h: 2 }] },
   { id: '448', jmeno: 'Magnetová brána', hloubka: 4480, tahy: 22, barev: 5, rozlozeni: 3136, rudy: ['magnetit', 'kobalt'], tezka: true, balvany: [[4, 1]], jezci: [[8, 5]], ukol: { typ: 'ruzneDvojice', n: 2 }, uci: 'Závoru drží shora skála na čtyři rány a zprava stěna, za kterou je ježek. Skála vlevo je měkká.', nahore: 'Magnetová brána drží bagr za nárazník a nechce ho pustit. Otevřít se nechce taky.',
     mapa: ['.........', '.........', 'k.......k', 'k..%%%..k', 'k.h111k.k', 'k.h111k..', 'kkh111kkk', '2HkKkKkH3', '2KHkHkHKk'],
-    veci: [{ typ: 'brana', jmeno: 'brana', x: 3, y: 4, w: 3, h: 3 }, { typ: 'pist', jmeno: 'píst', x: 0, y: 7, w: 1, h: 2 }, { typ: 'klic', jmeno: 'klíč', x: 8, y: 7, w: 1, h: 1 }] },
+    veci: [{ typ: 'brana', jmeno: 'brána', x: 3, y: 4, w: 3, h: 3 }, { typ: 'pist', jmeno: 'píst', x: 0, y: 7, w: 1, h: 2 }, { typ: 'klic', jmeno: 'klíč', x: 8, y: 7, w: 1, h: 1 }] },
 ];
