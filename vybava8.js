@@ -1,7 +1,7 @@
 // Výbava osmé oblasti, Houbová jeskyně: ukázky ke kartám nákupů (nakupy8.mjs založí Městečko, texty jsou v docs/navrh/texty-nakupy-8.md) a karty jejích výrobků. Co věci dělají, je v jadro.mjs, náhradní kresba v nahrady4.mjs.
 export const KARTY_VYBAVY8 = {
   'vyrobek-houba': { ikona: 'vybusna-houba', titul: 'VÝBUŠNÁ HOUBA', jak: 'Ťukni na houbu a pak dvakrát na barevný kámen. Tah to nestojí.', co: 'Roste čtyři tahy, ale vybuchne i malá. Stačí ji trefit nebo spojit kameny hned vedle ní. Čím je větší, tím větší je výbuch.', ukazky: ['houba'], popisky: ['SPOJENÍ VEDLE JI ODPÁLÍ'] },
-  'vyrobek-kanarcihouba': { ikona: 'kanarci-houba', titul: 'KANÁRČÍ HOUBA', jak: 'Ťukni na houbu a pak dvakrát na barevný kámen. Tah to nestojí.', co: 'Roste jako výbušná houba. Když dostane zásah, nevybuchne, ale nechá po sobě kanárka. Po čtyřech tazích nechá dva.', ukazky: ['kanarcihouba'], popisky: ['ZBUDE PO NÍ KANÁREK'] },
+  'vyrobek-kanarcihouba': { ikona: 'kanarci-houba', titul: 'KANÁRČÍ HOUBA', jak: 'Ťukni na houbu a pak dvakrát na barevný kámen. Tah to nestojí.', co: 'Roste jako výbušná houba. Když dostane zásah, nevybuchne, ale nechá po sobě kanárka. Po čtyřech tazích nechá dva, když má vedle sebe volné pole nebo kámen.', ukazky: ['kanarcihouba'], popisky: ['ZBUDE PO NÍ KANÁREK'] },
   'vyrobek-barvinek': { ikona: 'barvinek', titul: 'BARVÍNEK', jak: 'Ťukni na Barvínek a pak dvakrát na kámen. Tah to nestojí.', co: 'Vybraný kámen zůstane, jaký je. Čtyři kameny kolem něj se obarví na jeho barvu a hned se spojí.', ukazky: ['barvinek'], popisky: ['ČTYŘI KAMENY KOLEM'] },
 };
 export const OBRAZKY_VYBAVY8 = ['vybusna-houba', 'kanarci-houba', 'barvinek']; // zatím je kreslí nahrady4.mjs

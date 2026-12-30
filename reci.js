@@ -113,7 +113,7 @@ export const RECI = [
   { po: 'B7', kdo: 'vez', rec: 'Osmnáct. A ta dvířka? To byl průvan. Dole hrozně táhne, hlavně na kliky.' },
   { po: 'B7', kdo: 'ucitelka', rec: '„Za bránou je voda, tma a…“ Kdo řekne a, musí říct i b. Kopej dál!' },
   { po: 'B7', kdo: 'strazny', rec: 'Voda, tma a… Já bych tu větu nechal nedopsanou. Kvůli zdraví.' },
-  { po: 'B7', kdo: 'kutil', rec: 'Svému nechávám dvířka otevřená. Vyletí, klovne mě a jde zase spát.' },
+  { po: 'B7', kdo: 'kutil', rec: 'Svému kanárkovi dvířka nezavírám. Vyletí, klovne mě a jde zase spát.' },
   // 8. oblast
   { po: '225', kdo: 'strazny', rec: 'Modré světlo, měkká zem a ticho. Nejhorší místa vypadají vždycky nejlíp.' },
   { po: '225', kdo: 'tavirna', rec: 'Kobalt barví na modro. Zjistil jsem to ráno, když jsem si utřel nos.' },
@@ -136,7 +136,7 @@ export const RECI = [
   { po: '257', kdo: 'vez', rec: 'Že tam nikdo není? Mají zrovna oběd. Takový delší.' },
   { po: '257', kdo: 'strazny', rec: 'Zlato nerezaví. Klidně ho tam nech dalších sto let.' },
   { po: '258', kdo: 'tavirna', rec: 'Na jeden díl je potřeba dvanáct kusů, u zlata i u mědi. Na zlato se jen chodí víc lidí dívat.' },
-  { po: '258', kdo: 'strojovna', rec: 'Do dvou okének patří dva různé nástavce. Do třetího bych dal kytku.' },
+  { po: '258', kdo: 'strojovna', rec: 'Do okénka patří nástavec. Kdyby nějaké zbylo, dal bych do něj kytku.' },
   { po: '260', kdo: 'obchodnice', rec: 'Horník chtěl zaplatit rohlík zlatem. Vracela bych mu do pátku.' },
   { po: '261', kdo: 'hornik', rec: 'Obchodnice mi na zlato neměla jak vrátit. Tak mi to dává v rohlících.' },
   { po: '262', kdo: 'kovarna', rec: 'Krumpáč ze zlata? Ten by byl krásný. Přesně jednu ránu.' },

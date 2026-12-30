@@ -8,7 +8,7 @@ export const UVOD = [
 ];
 // Konec oblasti: po porážce jejího strážního stroje jeden obraz (menu-konec-1, …), krátký text a slovo ze zámku. Texty jsou v tabulce oblastí (oblasti.mjs).
 export const KONCE = OBLASTI.map((o) => ({ mise: `B${o.cislo}`, text: o.konec.text, slovo: o.konec.slovo }));
-export const obrazKonce = (i, naVysku) => `menu-konec-${i + 1}${naVysku ? '-vyska' : ''}`, konecMise = (id) => KONCE.findIndex((k) => k.mise === id);
+export const obrazKonce = (i, naVysku) => OBLASTI[i].konec.malba ? `${OBLASTI[i].konec.malba}-${naVysku ? 'vyska' : 'sirka'}` : `menu-konec-${i + 1}${naVysku ? '-vyska' : ''}`, konecMise = (id) => KONCE.findIndex((k) => k.mise === id);
 // první dohraná oblast, jejíž obraz hráč ještě neviděl; -1 = žádná
 export const dluznyKonec = (hotovo, videne) => KONCE.findIndex((k, i) => hotovo[k.mise] && !videne?.[i + 1]);
 // Vzkaz na bráně: 25 zámků, u dohraných oblastí je slovo, u ostatních null. Kolik jich chybí, tolikrát brána zaklepe.
