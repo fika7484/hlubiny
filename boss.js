@@ -141,24 +141,18 @@ const DALSI = [
   { id: 'B10', oblast: 10, po: '320', jmeno: 'Dřevorubec', namape: 'Strážní stroj Dřevorubec hlídá bránu. Pilou odřezává lávku přes propast.', hloubka: 3200, tahy: 30, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Bráníš tři díly visuté lávky. Je to jediná cesta dál.', nahore: 'Dřevorubec se opřel o pilu a zkameněl. Brána je volná.',
     mapa: Array(9).fill('.........'), veci: [],
     boss: { klic: 'drevorubec', duel: { strazce: [66, 79, 66], brani: [30, 30, 30], sila: { rez: 3, velkyRez: 8 }, kazda: 3, novaHned: true, pozornost: .5, nahrada: .5, schopnosti: ['rez', 'dvojtah', 'velkyRez'] } } },
-  // Nakrm ho k prasknutí: hráč plní strážci břicho. schopnosti = [která, od kolika kamenů v břiše], prvni = po kolikátém tahu poprvé něco ohlásí, odpocinek = kolik tahů potom oddechuje, pokaždé jedno z těch čísel, sila = kolik svítících kamenů útok zastaví, pomoc = v kolika případech ze sta přijde po útoku pomocná schopnost, jinak hned další útok. nabijeni = za kolik tahů se vrátí nářadí (Hořák 4, ostatní 6): u pozdních bran se výbava hráčů liší hlavně nářadím. Pravidla v nakrm.mjs, měří nastroje/strazce-hraci.mjs.
+  // Nakrm ho k prasknutí: hráč plní strážci břicho. schopnosti = [která, od kolika kamenů v břiše], prvni = po kolikátém tahu poprvé něco ohlásí, odpocinek = kolik tahů potom oddechuje, pokaždé jedno z těch čísel, sila = kolik svítících kamenů útok zastaví, pomoc = v kolika případech ze sta přijde po útoku pomocná schopnost, jinak hned další útok. nabijeni = za kolik tahů se vrátí nářadí (Hořák a Kovaný 4, král 3, ostatní 6): u pozdních bran se výbava hráčů liší hlavně nářadím. Pravidla v nakrm.mjs, měří nastroje/strazce-hraci.mjs.
   { id: 'B11', oblast: 11, po: '352', jmeno: 'Žulový beran', namape: 'Strážní stroj Žulový beran hlídá bránu. Má hlad a prázdné břicho.', hloubka: 3520, tahy: 30, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Barvu i místo v břiše vybíráš spojením. Dva stejné se tam nesmí dotknout.', nahore: 'Beran se přecpal, sedl si a usnul. Brána je volná.',
     mapa: Array(9).fill('.........'), veci: [],
     boss: { klic: 'beran', druh: 'nakrm', nakrm: { schopnosti: [['rozbeh', 0]], prvni: 2, odpocinek: [0, 0, 1], sila: { rozbeh: 10 } } } },
   { id: 'B12', oblast: 12, po: '384', jmeno: 'Kolejník', namape: 'Strážní stroj Kolejník hlídá bránu. Jezdí na vozíku a má hlad.', hloubka: 3840, tahy: 30, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Hlídej svítící řadu. Kámen v břiše umí Kolejník převézt do vedlejšího sloupce.', nahore: 'Kolejník se přecpal a usnul rovnou na vozíku. Brána je volná.',
     mapa: Array(9).fill('.........'), veci: [],
-    boss: { klic: 'kolejnik', druh: 'nakrm', nakrm: { schopnosti: [['prujezd', 0], ['vyhybka', 3], ['naklon', 6]], prvni: 1, odpocinek: [0], pomoc: 50, sila: { prujezd: 5 } } } },
-  { id: 'B13', oblast: 13, po: '416', jmeno: 'Hořák', namape: 'Strážní stroj Hořák hlídá bránu. V dlaních mu hoří oheň a v břiše má prázdno.', hloubka: 4160, tahy: 30, barev: 5, nabijeni: 4, bezVyrobku: true, uci: 'Hlídej hořící kameny. V břiše umí Hořák rozžhavit sloupec a co tam spadne, shoří.', nahore: 'Hořák se přecpal a ohně v dlaních mu zhasly. Brána je volná.',
-    mapa: Array(9).fill('.........'), veci: [],
-    boss: { klic: 'horak', druh: 'nakrm', nakrm: { schopnosti: [['ohen', 0], ['zhavy', 3], ['pretaveni', 6]], prvni: 1, odpocinek: [0], pomoc: 25, sila: { ohen: 3 } } } },
-  { id: 'B14', oblast: 14, po: '448', jmeno: 'Magnetový král', namape: 'Strážní stroj Magnetový král hlídá bránu. Drží pohromadě jen na magnety a má hlad.', hloubka: 4480, tahy: 30, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Proti magnetu se počítá každý smetený kámen, ať leží kdekoli.', nahore: 'Magnetový král se přecpal. Magnety mu usnuly dřív než on. Brána je volná.',
-    mapa: Array(9).fill('.........'), veci: [],
-    boss: { klic: 'kral', druh: 'nakrm', nakrm: { schopnosti: [['utrhne', 0], ['pritazlivost', 3], ['silne', 6]], prvni: 1, odpocinek: [0], pomoc: 35, sila: { utrhne: 18 } } } },
-  { id: 'B15', oblast: 15, po: '480', jmeno: 'Kovaný strážce', namape: 'Strážní stroj Kovaný strážce hlídá bránu. Místo rukou má kladiva a má hlad.', hloubka: 4800, tahy: 30, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Hlídej svítící čtverec. Když ti strážce zavře sloupec plátem, spojuj jinde.', nahore: 'Kovaný strážce se přecpal a kladiva mu ztěžkla. Brána je volná.',
-    mapa: Array(9).fill('.........'), veci: [],
-    boss: { klic: 'kovar', druh: 'nakrm', nakrm: { schopnosti: [['kladivo', 0], ['plat', 3], ['lis', 6]], prvni: 1, odpocinek: [0], pomoc: 55, sila: { kladivo: 6 } } } },
+    boss: { klic: 'kolejnik', druh: 'nakrm', nakrm: { schopnosti: [['prujezd', 0], ['vyhybka', 3], ['naklon', 6]], prvni: 1, odpocinek: [0], pomoc: 65, sila: { prujezd: 5 } } } },
+
+
+
 ];
-export const NEHOTOVI = ['B12', 'B13', 'B14', 'B15']; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá; čekají na kresbu schopností
+export const NEHOTOVI = ['B13', 'B14', 'B15']; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá; čekají na kresbu schopností
 export const zonaCela = (b, oblasti = OBLASTI) => { const o = oblasti.find((x) => x.cislo === b.oblast); return !!o && posledniMise(o) === b.po; };
 const smi = (b) => !NEHOTOVI.includes(b.id) && zonaCela(b); BOSSOVE.push(...DALSI.filter(smi));
 export const CHYSTANI = DALSI.filter((b) => !smi(b));

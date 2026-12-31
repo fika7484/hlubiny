@@ -1,9 +1,9 @@
 // Výbava jedenácté, dvanácté a třinácté oblasti: ukázky ke kartám nákupů (nakupy11.mjs a nakupy13.mjs založilo Městečko) a karty jejich výrobků. Co věci dělají, je v jadro.mjs, náhradní kresba v nahrady4.mjs.
 export const KARTY_VYBAVY11 = {
   'vyrobek-stipaci-klin': { ikona: 'stipaci-klin', titul: 'ŠTÍPACÍ KLÍN', jak: 'V misi ťukni na klín a pak dvakrát na skálu. Tah to nestojí.', co: 'Skála na čtyři nebo na tři rány dostane dvě. Skála na dvě rány se rozbije hned. Na žulový kvádr ani na vrata neplatí.', ukazky: ['stipaciKlin'], popisky: ['DÁ DVĚ RÁNY NAJEDNOU'] },
-  'vyrobek-vozik': { ikona: 'prazdny-vozik', titul: 'PRÁZDNÝ VOZÍK', jak: 'V misi na něj dvakrát ťukni. Tah to nestojí.', co: 'Odveze kameny z nejspodnější řady desky a kameny nad nimi sjedou níž. Skála, věci a power-upy zůstanou.', ukazky: ['vozik'], popisky: ['KAMENY DOLE ODJEDOU'] },
-  'vyrobek-deka': { ikona: 'hasici-deka', titul: 'HASICÍ DEKA', jak: 'V misi ťukni na deku a pak dvakrát na pole. Tah to nestojí.', co: 'Přikryje to pole a k němu levé i pravé. Tři tahy se skálou pod ní nepropálí kapka, nic tam nezamrzne ani nezaroste.', ukazky: ['deka'], popisky: ['KAPKA ČEKÁ NA DECE'] },
-  'vyrobek-zapalne-sklo': { ikona: 'zapalne-sklo', titul: 'ZÁPALNÉ SKLO', jak: 'V misi ťukni na sklo, pak na nálož a nakonec dvakrát na pole, kam by výbuch dosáhl.', co: 'Nálož tentokrát nevybuchne do čtverce. Šest ran dostane jen to jedno pole. Stojí to tah jako každá nálož.', ukazky: ['zapalneSklo'], popisky: ['ŠEST RAN JEDNOMU POLI'] },
+  'vyrobek-vozik': { ikona: 'prazdny-vozik', titul: 'PRÁZDNÝ VOZÍK', jak: 'V misi na něj dvakrát ťukni. Tah to nestojí.', co: 'Odveze volné kameny z nejspodnější řady desky a kameny nad nimi sjedou níž. Skála, věci a power-upy zůstanou.', ukazky: ['vozik'], popisky: ['KAMENY DOLE ODJEDOU'] },
+
+
 };
 export const OBRAZKY_VYBAVY11 = ['hak', 'stipaci-klin', 'prazdny-vozik', 'hasici-deka', 'zapalne-sklo', 'partak-jonas', 'partak-hedvika', 'partak-ota']; // zatím je kreslí nahrady4.mjs
 export const UKAZKY_VYBAVY11 = {

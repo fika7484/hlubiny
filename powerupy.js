@@ -30,7 +30,7 @@ export const NARADI = {
 };
 // Nástavce do okénka bagru (od šesté zóny): každý změní jednu dvojici, bagr jich unese tolik, kolik má okének (g.stroj.okenko). cilem: co si u ní hráč vybere, 'pole' nebo 'strana'.
 export const NASTAVCE = {
-  buchar: { jm: 'Buchar s náloží', dvojice: 'kotel+naloz', popis: 'Buchar nechá po posledním úderu na svém místě nálož.' },
+
   dvetrasy: { jm: 'Dvě trasy', dvojice: 'vrtak+vrtak', popis: 'Dva vrtáky pojedou každý jinam.' },
   nalet: { jm: 'Trojitý nálet', dvojice: 'kanarek+naloz', popis: 'Kanárek s náloží shodí tři malé nálože.' },
   hejno: { jm: 'Semknuté hejno', dvojice: 'kanarek+kanarek', cilem: 'pole', popis: 'Celé hejno poletí na cíl, který vybereš.' },
@@ -41,9 +41,9 @@ export const NASTAVCE = {
   pousteni: { jm: 'Puštěná nálož', dvojice: 'naloz+vrtak', popis: 'Vrták pustí nálož u první skály a jede dál.' },
   zila: { jm: 'Výbušná žíla', dvojice: 'blesk+vrtak', cilem: 'zila', popis: 'Vrták projede žílu rudy a na konci vybuchne.' },
   vyhybka: { jm: 'Výhybka', sVrtakem: true, popis: 'Dvojice s vrtákem objede věc ve skále a jede dál.' }, // mění všechny dvojice, ve kterých je vrták
-  zar: { jm: 'Žár', sNalozi: true, popis: 'Skála po dvojici s náloží dostane příští tah další ránu.' }, // mění všechny dvojice, ve kterých je nálož
-  zhavehejno: { jm: 'Žhavé hejno', dvojice: 'kanarek+sonar', popis: 'Skála po kanárkách ze sonaru dostane příští tah další ránu.' },
-  zkrat: { jm: 'Svářecí zkrat', dvojice: 'blesk+blesk', popis: 'Dva blesky stáhnou až osm power-upů na jednu hromádku.' },
+ // mění všechny dvojice, ve kterých je nálož
+
+
   propad: { jm: 'Boční propad', dvojice: 'naloz+naloz', cilem: 'strana', popis: 'Dvě nálože vybuchnou třikrát do strany.' },
 };
 // Části bagru ve Strojovně, jak jdou za sebou. Do které nákup patří, říká jeho pole rada; nová část = nový řádek tady, nová řada = jméno do rady. Nákup, který nikam nepatří, ukáže Strojovna v Dalších dílech.

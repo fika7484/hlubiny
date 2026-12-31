@@ -6,7 +6,7 @@ export const MESTECKO12 = { cast: 'ureky',
     { id: 'vozovna', klic: 'vozovna1', siroky: true, svetla: [], hlava: 150, jmeno: 'VOZOVNA', detail: 'detail-vozovna', postava: { obr: 'remeslnik-vozmistr', ram: [148, 156, 471, 785] }, kusy: [{ obr: 'dum-vozovna-navestidlo', stred: [.966, .07], v: .13, houpe: 8, okolo: [.24, .49] }], kdo: 'Vozmistr', rec: ['Vozík jede za minutu. Ta minuta už byla.', { po: '379', rec: 'Posunul jsem si hodinky o hodinu napřed. Teď chodím pozdě aspoň o hodinu dřív.' }] },
   ],
   lide: [
-    ['vozmistr', [330, 738, 72], [262, 1300, 62], 'nakup:vozovna1', ['Vozík jede za minutu. Ta minuta už byla.', { po: '379', rec: 'Posunul jsem si hodinky o hodinu napřed. Teď chodím pozdě aspoň o hodinu dřív.' }]],
+    ['vozmistr', [330, 738, 72], [262, 1300, 62], 'nakup:vozovna1', ['Jdu přesně na čas. Jenom na včerejší schůzku.', { po: '379', rec: 'Na hodinkách mám o hodinu víc. Kdo chce, může si ji půjčit.' }]],
     ['hedvika', [414, 734, 72], [342, 1296, 62], 'nakup:hedvika', ['Půjčila jsem si tvoje hodiny. Teď jsou z nich dvoje menší.']],
     ['pani-z-nadrazi', [166, 812, 98], [190, 1476, 90], 'nakup:nadrazi', ['Ve čtyřech kufrech mám klobouky. V pátém je krabice na klobouky.', { po: 'B12', rec: 'Tenhle klobouk mi cestou uletěl. Další kolo už jel na střeše.' }]],
     ['hlidac', [540, 818, 80], [370, 1334, 62], 'nakup:hlidac-zavor', ['Nic nejede. Právě proto radši počkáme.']],

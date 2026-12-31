@@ -1,6 +1,6 @@
 // Výbava deváté oblasti, Zlatá žíla: ukázky ke kartám nákupů (nakupy9.mjs založí Městečko, texty jsou v docs/navrh/texty-nakupy-9.md) a karty jejích výrobků. Co věci dělají, je v jadro.mjs, náhradní kresba v nahrady4.mjs.
 export const KARTY_VYBAVY9 = {
-  'vyrobek-panev': { ikona: 'ryzovaci-panev', titul: 'RÝŽOVACÍ PÁNEV', jak: 'Ťukni na pánev a pak dvakrát na řadu desky. Tah to nestojí a platí do konce mise.', co: 'Každý kus rudy, který vytěžíš ve vybrané řadě, se počítá jako dva, i do bedny. Ruda z ostatních řad se počítá jako dřív.', ukazky: ['panev'], popisky: ['RUDA Z ŘADY SE POČÍTÁ DVAKRÁT'] },
+  'vyrobek-panev': { ikona: 'ryzovaci-panev', titul: 'RÝŽOVACÍ PÁNEV', jak: 'Ťukni na pánev a pak dvakrát na řadu desky. Tah to nestojí a platí do konce mise.', co: 'Každý kus rudy, který vytěžíš ve vybrané řadě, se počítá jako dva. Jen do bedny, která chce jednu surovinu, se počítá jednou. Ruda z ostatních řad se počítá jako dřív.', ukazky: ['panev'], popisky: ['RUDA Z ŘADY SE POČÍTÁ DVAKRÁT'] },
 };
 export const OBRAZKY_VYBAVY9 = ['ryzovaci-panev']; // zatím je kreslí nahrady4.mjs
 export const UKAZKY_VYBAVY9 = {

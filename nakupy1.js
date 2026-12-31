@@ -40,7 +40,7 @@ export const NAKUPY1 = {
   tesarna1: { obrazek: 'naradi-tram', dum: 'tesarna', plan: '27A', cena: { med: 12 }, da: { naradi: { tram: 1 } },
     jmeno: ['Tesárna', 'Tesárnu'], popis: 'Dva trámy na každou misi. Podrží sloupce nad věcí.', dar: ['Trám', 'podrží kameny nad věcí, pak dopadnou silněji'], pomaha: 8,
     karta: { naradi: 'tram', titul: 'TRÁM', jak: 'V misi ho vyber dole na liště a ťukni dvakrát na věc, která ještě vězí ve skále.', co: 'Až věc odkryješ, trám podrží kameny nad ní. Dvěma ťuknutími ho pak uvolníš a dopadnou silněji.', ukazky: ['tram'], popisky: ['SLOUPCE POČKAJÍ'] } },
-  tyc: { uzitek: 1, dum: 'strojovna', rada: 'vrtak', plan: '29A', po: 'vrtak1', cena: { med: 12 }, da: { stroj: { tyc: 1 } },
+  tyc: { stupen: 2.5, uzitek: 1, dum: 'strojovna', rada: 'vrtak', plan: '29A', po: 'vrtak1', cena: { med: 12 }, da: { stroj: { tyc: 1 } },
     jmeno: ['Dlouhá tyč', 'Dlouhou tyč'], radek: ['Vrták: dlouhá tyč', 'projede celou řadu'], dar: ['Dlouhá tyč', 'vrták projede celou řadu'],
     karta: { vznik: true, ikona: 'vrtak', titul: 'DLOUHÁ TYČ', jak: 'Vrták skládáš pořád stejně: čtyři kameny v řadě.', co: 'Teď projede celou řadu nebo celý sloupec, od kraje ke kraji.', ukazky: ['vrtakSloz', 'tycStrel'] } },
 };

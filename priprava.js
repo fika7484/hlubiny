@@ -21,7 +21,7 @@ import { SAFIR1 } from './mise17.js'; import { SAFIR2 } from './mise17b.js'; imp
 import { NAKUPY12, ZAKAZKY12 } from './nakupy12.js'; import { MESTECKO12, OBRAZKY_MESTA12 } from './mestecko12.js'; import { PLATINA1 } from './mise12.js'; import { PLATINA2 } from './mise12b.js'; import { PLATINA3 } from './mise12c.js'; import { PLATINA4 } from './mise12d.js';
 export const SE_ZONAMI = !!globalThis.process?.env?.HLUBINY_ZONY;
 // Poslední zóna zapnutá pro hráče. Zapíná se jen celá zóna a odspodu, bez mezery; vypnout ji jde snížením čísla.
-export const ZAPNUTO_DO = +(globalThis.process?.env?.HLUBINY_DO ?? 11), jeZapnuta = (z) => SE_ZONAMI || z.cislo <= ZAPNUTO_DO;
+export const ZAPNUTO_DO = +(globalThis.process?.env?.HLUBINY_DO ?? 12), jeZapnuta = (z) => SE_ZONAMI || z.cislo <= ZAPNUTO_DO;
 const cislo = (id) => parseInt(id) + (/A$/.test(id) ? .5 : 0), sloz = (...d) => { const vse = d.flat(); return vse.filter((m) => !m.stola || vse.some((x) => `${x.id}A` === m.id)).sort((a, b) => cislo(a.id) - cislo(b.id)); }; // štola čeká na svou hlavní misi
 export const MISE4 = sloz(UHLI1, UHLI2, UHLI3, UHLI4), MISE5 = sloz(VODA1, VODA2, VODA3, VODA4), MISE6 = sloz(LED1, LED2, LED3, LED4), MISE7 = sloz(PLYN1, PLYN2, PLYN3, PLYN4), MISE8 = sloz(HOUBY1, HOUBY2, HOUBY3, HOUBY4), MISE9 = sloz(ZLATO1, ZLATO2, ZLATO3, ZLATO4), MISE10 = sloz(JANTAR1, JANTAR2, JANTAR3, JANTAR4), MISE11 = sloz(TITAN1, TITAN2, TITAN3, TITAN4), MISE12 = sloz(PLATINA1, PLATINA2, PLATINA3, PLATINA4), MISE13 = sloz(RUBIN1, RUBIN2, RUBIN3, RUBIN4), MISE14 = sloz(MAGNET1, MAGNET2, MAGNET3, MAGNET4), MISE15 = sloz(WOLFRAM1, WOLFRAM2, WOLFRAM3, WOLFRAM4), MISE16 = sloz(SKLO1, SKLO2, SKLO3, SKLO4), MISE17 = sloz(SAFIR1, SAFIR2, SAFIR3, SAFIR4); // na pravidla vláčku čeká dvacet misí zóny 12 a 387, 406 a 467
 export const ZONY_NAVIC = [
@@ -34,11 +34,11 @@ export const ZONY_NAVIC = [
   { cislo: 10, jmeno: 'Zkamenělý les', mise: MISE10, mestecko: MESTECKO10, obrazkyMesta: OBRAZKY_MESTA10, nakupy: NAKUPY10, zakazky: ZAKAZKY10, tajne: TAJNE10, vynos: { jantar: 8, med: 4 }, nabijeni: 6 },
   { cislo: 11, jmeno: 'Žulové žebro', mise: MISE11, mestecko: MESTECKO11, obrazkyMesta: OBRAZKY_MESTA11, lampy: { kolik: 10, kov: 'titan' }, nakupy: NAKUPY11, zakazky: ZAKAZKY11, tajne: TAJNE11, vynos: { titan: 8, zelezo: 4 }, nabijeni: 6 },
   { cislo: 12, jmeno: 'Důlní dráha', mise: MISE12, mestecko: MESTECKO12, obrazkyMesta: OBRAZKY_MESTA12, nakupy: NAKUPY12, zakazky: ZAKAZKY12, tajne: TAJNE12, vynos: { platina: 8, uhli: 4 }, nabijeni: 6 },
-  { cislo: 13, jmeno: 'Rubínová výheň', mise: MISE13, nakupy: NAKUPY13, zakazky: ZAKAZKY13, vynos: { rubin: 8, zlato: 4 }, nabijeni: 6 },
-  { cislo: 14, jmeno: 'Magnetová dutina', mise: MISE14, nakupy: NAKUPY14, zakazky: ZAKAZKY14, vynos: { magnetit: 8, kobalt: 4 }, nabijeni: 6 },
-  { cislo: 15, jmeno: 'Pece obrů', mise: MISE15, nakupy: NAKUPY15, zakazky: ZAKAZKY15, vynos: { wolfram: 8, uhli: 4 }, nabijeni: 6 },
-  { cislo: 16, jmeno: 'Sopečné sklo', mise: MISE16, nakupy: {}, zakazky: [], vynos: { obsidian: 8, sira: 4 }, nabijeni: 6 },
-  { cislo: 17, jmeno: 'Podzemní moře', mise: MISE17, nakupy: {}, zakazky: [], vynos: { safir: 8, cin: 4 }, nabijeni: 6 },
+
+
+
+
+
 ];
 for (const z of ZONY_NAVIC) Object.assign(z, HUDBA_ZON[z.cislo] ?? {}); // vlastní hudba a zvuky. Při stěhování zóny do oblasti.mjs stačí do jejího řádku napsat ...HUDBA_ZON[číslo]
 // Písmena v mapě jim dává pole rudy v misi: rudy: ['uhli', 'zelezo'] znamená H a K uhlí, e a E železo.
