@@ -20,6 +20,8 @@ export const VETY = {
     cela: 'Všech jedenáct oblastí máš hotových na sto procent' },
   12: { uBrany: 'Až k bráně bez přestupu, to se mi líbí. Jenže i tuhle zase někdo střeží.', potom: 'Důlní dráha je tvoje. Za bránou dole je horko jako v troubě. Svetr si nech doma.',
     cela: 'Všech dvanáct oblastí máš hotových na sto procent' },
+  13: { uBrany: 'U brány je horko k padnutí. A přece před ní někdo zůstal stát.', potom: 'Rubínová výheň je tvoje. Utáhni si šrouby, za bránou prý něco tahá za všechno železné.',
+    cela: 'Všech třináct oblastí máš hotových na sto procent' },
 };
 // Prohraná odveta se strážcem, kterého už hráč jednou porazil: místo „dál hlídá bránu“.
 export const vetaOdvety = (jmeno) => `Tentokrát má navrch ${jmeno}. Brána zůstává otevřená.`;
@@ -37,6 +39,7 @@ export const BRANA_OTEVRENA = {
   320: 'Kamenná brána je otevřená. Dřevorubec už ji nehlídá.',
   352: 'Žulová brána je otevřená. Žulový beran už ji nehlídá.',
   384: 'Kolejová brána je otevřená. Kolejník už ji nehlídá.',
+  416: 'Rubínová brána je otevřená. Hořák už ji nehlídá.',
 };
 export const RECI = [
   // 4. oblast
@@ -222,6 +225,28 @@ export const RECI = [
   { po: 'B12', kdo: 'vez', rec: 'Třináctkrát to kleplo. Ten vlak dole? Ten má jen zpoždění.' },
   { po: 'B12', kdo: 'ucitelka', rec: '„Kdo otevře,“ a čárka. Dobře. A co se mu stane?' },
   { po: 'B12', kdo: 'strazny', rec: 'Kdo otevře. Slyšíš to? Tak to nebuď ty.' },
+  // 13. oblast (docs/navrh/texty-oblast-13.md)
+  { po: '385', kdo: 'vez', rec: 'Dneska dolů nejezdi. Je tam… horko. A zítra taky.' },
+  { po: '385', kdo: 'strazny', rec: 'Do pece se leze jen jednou. Zeptej se rohlíku.' },
+  { po: '385', kdo: 'tavirna', rec: 'Rubíny svítí jako žhavé uhlíky. Už dvakrát jsem hasil plnou bednu.' },
+  { po: '387', kdo: 'ucitelka', rec: 'Zvoník prý nesnáší horko. V létě přitom chodí ve svetru a v kulichu.' },
+  { po: '388', kdo: 'hornik', rec: 'Opekl jsem si nad žhavým kovem chleba. Chleba dobrý, klacek nepřežil.' },
+  { po: '390', kdo: 'kutil', rec: 'Slil jsem dva čaje do jednoho. Je ho víc, ale silnější není.' },
+  { po: '395', kdo: 'kovarna', rec: 'Kelímek je hrnec, ve kterém se taví kov. Babička v něm jednou omylem uvařila knedlíky.' },
+  { po: '396', kdo: 'velitel', rec: 'Hasicí deka není na piknik. Zjistili jsme to až po pikniku.' },
+  { po: '397', kdo: 'vez', rec: 'V horku se všechno roztahuje. Dneska mi poledne trvalo do dvou.' },
+  { po: '398', kdo: 'ucitelka', rec: 'Zvoníkovi se horkem natáhlo poledne. Děti chtějí takhle natáhnout přestávku.' },
+  { po: '400', kdo: 'strazny', rec: 'Komu je horko, ať si sedne do stínu. Stín je nahoře.' },
+  { po: '402', kdo: 'tavirna', rec: 'Forma si vezme jen tolik, kolik potřebuje. Tohle bych chtěl naučit Horníka u oběda.' },
+  { po: '409', kdo: 'bara', rec: 'Ohňostroj má být hlavně nahlas. Barvy jsou jen navíc.' },
+  { po: '415', kdo: 'vez', rec: 'Otisky? To dělá horko. Hlína změkne a zaboří se do ní i ten, kdo jen stojí.' },
+  { po: '415', kdo: 'hornik', rec: 'Otisky? Hele, mraky! Vypadá to na déšť. Nebo taky nevypadá.' },
+  { po: '416', kdo: 'ucitelka', rec: 'Děti si na dvoře zkusily přetahovanou. Kdo jen stál, ten se nezabořil.' },
+  { po: '416', kdo: 'strazny', rec: 'Hlína je tvrdá, brána drží. Všechno je, jak má být. Pojď domů.' },
+  { po: 'B13', kdo: 'vez', rec: 'Páku jsme stáhli my. Proč, na to se mě neptej.' },
+  { po: 'B13', kdo: 'ucitelka', rec: 'Byla jsem malá a nic mi neřekli. Teď jsem velká a zase nic!' },
+  { po: 'B13', kdo: 'strazny', rec: 'Měli jsme důvod. Víc ode mě neuslyšíš.' },
+  { po: 'B13', kdo: 'hornik', rec: 'Já o té páce vím. Na počasí se dneska vymlouvat nebudu.' },
 ];
 // Věta na začátek nové oblasti: platí od její první mise, dokud dotyčný neřekne něco z ní. Nikdo tak nemluví o tom, co bylo o oblast výš. Smí platit kdekoli, proto v ní nesmí být nic z příběhu ani z jedné oblasti.
 export const NEUTRALNI = {

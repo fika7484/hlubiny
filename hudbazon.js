@@ -20,7 +20,8 @@ export const HUDBA_ZON = {
     zvuky: { mise: { kvadr: [2, 0.55], kvadrSpadne: [2, 0.55], kvadrRozsype: [1, 0.7], ozvena: [2, 0.4], znelec: [1, 0.5], hak: [1, 0.5], klinem: [1, 0.55], partakJonas: [1, 0.5] }, boj: { nakrmPolkne: [3, 0.35], nakrmDotek: [2, 0.5], nakrmKousnuti: [2, 0.7], nakrmPlny: [1, 0.4], nakrmPosledniRoh: [1, 0.5], nakrmPrecpany: [1, 0.7], beranRozbeh: [1, 0.5], beranNaraz: [1, 0.95], beranZastaven: [1, 0.5], beranPorazka: [1, 0.75] } } },
   12: { hudba: { mise: ["draha1", "mise3", "draha2"], mapa: "mapa10", tezka: "draha2", souboj: "boj12", smycky: { draha1: [56, 110], draha2: [64, 132], boj12: [64, 140] }, nahrada: { draha1: "mise1", draha2: "tezka", boj12: "tezka", mapa10: "mapa2" } },
     zvuky: { mise: { vlacek: [2, 0.45], vlacekPistala: [1, 0.5], drezina: [2, 0.45], drezinaNaraz: [2, 0.55], drezinaVenku: [1, 0.55], vymenaNaradi: [1, 0.45], vozikOdvezl: [1, 0.5], partakHedvika: [1, 0.5], svazane: [1, 0.45] }, boj: { nakrmPolkne: [3, 0.35], nakrmDotek: [2, 0.5], nakrmKousnuti: [2, 0.7], nakrmPlny: [1, 0.4], nakrmPosledniRoh: [1, 0.5], nakrmPrecpany: [1, 0.7], kolejVyhybka: [1, 0.5], kolejPrujezd: [1, 0.7], kolejNaklon: [1, 0.5], kolejPorazka: [1, 0.6] } } },
-
+  13: { hudba: { mise: ["vyhen1", "rezave2", "vyhen2"], mapa: "mapa13", tezka: "vyhen2", souboj: "boj13", smycky: { vyhen1: [48, 90], vyhen2: [64, 126], mapa13: [48, 94], boj13: [64, 130] }, nahrada: { vyhen1: "mise1", vyhen2: "tezka", mapa13: "mapa2", boj13: "tezka" } },
+    zvuky: { mise: { sliti: [1, 0.45], propal: [2, 0.5], obeh: [1, 0.45], hod: [2, 0.45], kelimekPlny: [1, 0.55], formaPlna: [1, 0.55], zar: [1, 0.45], deka: [1, 0.5], partakOta: [1, 0.55], paprsekSkla: [1, 0.55] }, boj: { nakrmPolkne: [3, 0.35], nakrmDotek: [2, 0.5], nakrmKousnuti: [2, 0.7], nakrmPlny: [1, 0.4], nakrmPosledniRoh: [1, 0.5], nakrmPrecpany: [1, 0.7], horakZhavy: [1, 0.5], horakOhen: [1, 0.55], horakZhasne: [1, 0.45], horakPretaveni: [1, 0.5], horakPorazka: [1, 1.0] } } },
 
 
 };

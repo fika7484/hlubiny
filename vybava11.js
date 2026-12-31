@@ -2,8 +2,8 @@
 export const KARTY_VYBAVY11 = {
   'vyrobek-stipaci-klin': { ikona: 'stipaci-klin', titul: 'ŠTÍPACÍ KLÍN', jak: 'V misi ťukni na klín a pak dvakrát na skálu. Tah to nestojí.', co: 'Skála na čtyři nebo na tři rány dostane dvě. Skála na dvě rány se rozbije hned. Na žulový kvádr ani na vrata neplatí.', ukazky: ['stipaciKlin'], popisky: ['DÁ DVĚ RÁNY NAJEDNOU'] },
   'vyrobek-vozik': { ikona: 'prazdny-vozik', titul: 'PRÁZDNÝ VOZÍK', jak: 'V misi na něj dvakrát ťukni. Tah to nestojí.', co: 'Odveze volné kameny z nejspodnější řady desky a kameny nad nimi sjedou níž. Skála, věci a power-upy zůstanou.', ukazky: ['vozik'], popisky: ['KAMENY DOLE ODJEDOU'] },
-
-
+  'vyrobek-deka': { ikona: 'hasici-deka', titul: 'HASICÍ DEKA', jak: 'V misi ťukni na deku a pak dvakrát na pole. Tah to nestojí.', co: 'Přikryje to pole a k němu levé i pravé. Tři tahy se skálou pod ní nepropálí kapka kovu, nic tam nezamrzne ani nezaroste. Co už zmrzlé nebo zarostlé je, zůstane.', ukazky: ['deka'], popisky: ['KAPKA ČEKÁ NA DECE'] },
+  'vyrobek-zapalne-sklo': { ikona: 'zapalne-sklo', titul: 'ZÁPALNÉ SKLO', jak: 'V misi ťukni na sklo, pak na nálož a nakonec dvakrát na pole, kam by výbuch dosáhl.', co: 'Nálož tentokrát nevybuchne do čtverce. Šest ran dostane jen to jedno pole. Stojí to tah jako každá nálož.', ukazky: ['zapalneSklo'], popisky: ['ŠEST RAN JEDNOMU POLI'] },
 };
 export const OBRAZKY_VYBAVY11 = ['hak', 'stipaci-klin', 'prazdny-vozik', 'hasici-deka', 'zapalne-sklo', 'partak-jonas', 'partak-hedvika', 'partak-ota']; // zatím je kreslí nahrady4.mjs
 export const UKAZKY_VYBAVY11 = {
@@ -17,7 +17,7 @@ export const UKAZKY_VYBAVY11 = {
   bomba5: { dosyp: 890, okno: [2, 2, 5, 6], stroj: { bomba: 5 }, rychle: true, kroky: [['nastroj', 'bomba', [5, 4], {barva: 2}], ['tah', [2, 2], [2, 3]], ['povel', [5, 4]]], mapa: ['yzffyccyf', 'fmzfmyycc', 'cffcyfymf', 'ycyzmymcc', 'fzfcfmczm', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'ffcyffmyy'] },
   naloz4: { dosyp: 313, okno: [1, 1, 7, 7], stroj: { naloz: 4 }, kroky: [['odpal', [4, 4]]], mapa: ['cfzccffcm', 'yzyzcczyf', 'cczffmffc', 'cyzyfmczf', 'zzmfbcyyc', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'mymzmzmzc'] },
   deka: { dosyp: 177, okno: [2, 2, 5, 6], vyrobek: 'deka', zlab: 8, zhavy: [[3, 4, 2]], kroky: [['vyrobek', {i: [5, 4]}], ['tah', [4, 3], [4, 4]]], mapa: ['zymzzmyyz', 'cmzmfzymm', 'zyzcymzzf', 'yycffyfmz', 'zfy_cyfmc', 'kkk%kkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'ccymfmcfz'] },
-  ota: { dosyp: 501, okno: [2, 1, 5, 7], partak: 'ota', tvrda: [[4, 5, 6]], kroky: [['partak', [5, 4]], ['tah', [2, 5], [2, 6]]], mapa: ['cczmcyfcz', 'cmfycyzcm', 'fyyzfzyzf', 'ffzfyzmzz', 'zczmzcfym', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'zmzcmcyzf'] },
+  ota: { dosyp: 501, okno: [2, 0, 5, 7], partak: 'ota', tvrda: [[4, 5, 6]], kroky: [['partak', [5, 4]], ['tah', [2, 5], [2, 6]]], mapa: ['cczmcyfcz', 'cmfycyzcm', 'fyyzfzyzf', 'ffzfyzmzz', 'zczmzcfym', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'zmzcmcyzf'] },
   lozisko: { dosyp: 518, okno: [1, 1, 7, 7], stroj: { lozisko: 1, prach: 1, naloz: 2 }, tvrda: [[3, 5, 3], [4, 5, 3], [5, 5, 3]], kroky: [['tah', [4, 3], [4, 4]]], mapa: ['fzmyfzmcy', 'cmfcyzcmz', 'zmccfccfm', 'fzyfcmyfm', 'fmfbbzmzc', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'fmzmmyzff'] },
   zapalneSklo: { dosyp: 714, okno: [2, 2, 5, 6], vyrobek: 'zapalne-sklo', stroj: { prach: 1 }, tvrda: [[4, 5, 6]], kroky: [['vyrobek', {i: [4, 4], cil: 49}]], mapa: ['fccmzmzzc', 'zzmymcmzz', 'zmcyyzfcf', 'yczfyyzyz', 'fmmybmcfc', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'ymfmfmmcm'] },
   hadice3: { dosyp: 456, okno: [1, 1, 7, 7], stroj: { hadice: 3, blesk: 1 }, tvrda: [[4, 4, 3]], kroky: [['nastroj', 'hadice', [6, 4]], ['odpal', [2, 3]]], mapa: ['mmfccfzyc', 'zcycfccfc', 'zymlmcyyf', 'fyczzfcmz', 'czykkkmcy', 'yczcmmyzz', 'kkkkkkkkf', 'kkkkkkkkk', 'mzmzffczc'] },

@@ -148,11 +148,13 @@ const DALSI = [
   { id: 'B12', oblast: 12, po: '384', jmeno: 'Kolejník', namape: 'Strážní stroj Kolejník hlídá bránu. Jezdí na vozíku a má hlad.', hloubka: 3840, tahy: 30, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Hlídej svítící řadu. Kámen v břiše umí Kolejník převézt do vedlejšího sloupce.', nahore: 'Kolejník se přecpal a usnul rovnou na vozíku. Brána je volná.',
     mapa: Array(9).fill('.........'), veci: [],
     boss: { klic: 'kolejnik', druh: 'nakrm', nakrm: { schopnosti: [['prujezd', 0], ['vyhybka', 3], ['naklon', 6]], prvni: 1, odpocinek: [0], pomoc: 65, sila: { prujezd: 5 } } } },
-
+  { id: 'B13', oblast: 13, po: '416', jmeno: 'Hořák', namape: 'Strážní stroj Hořák hlídá bránu. V dlaních mu hoří oheň a v břiše má prázdno.', hloubka: 4160, tahy: 30, barev: 5, nabijeni: 4, bezVyrobku: true, uci: 'Hlídej hořící kameny. V břiše umí Hořák rozžhavit sloupec a co tam spadne, shoří.', nahore: 'Hořák se přecpal a ohně v dlaních mu zhasly. Brána je volná.',
+    mapa: Array(9).fill('.........'), veci: [],
+    boss: { klic: 'horak', druh: 'nakrm', nakrm: { schopnosti: [['ohen', 0], ['zhavy', 3], ['pretaveni', 6]], prvni: 1, odpocinek: [0], pomoc: 33, sila: { ohen: 3 } } } },
 
 
 ];
-export const NEHOTOVI = ['B13', 'B14', 'B15']; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá; čekají na kresbu schopností
+export const NEHOTOVI = []; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá; čekají na kresbu schopností
 export const zonaCela = (b, oblasti = OBLASTI) => { const o = oblasti.find((x) => x.cislo === b.oblast); return !!o && posledniMise(o) === b.po; };
 const smi = (b) => !NEHOTOVI.includes(b.id) && zonaCela(b); BOSSOVE.push(...DALSI.filter(smi));
 export const CHYSTANI = DALSI.filter((b) => !smi(b));

@@ -173,8 +173,8 @@ export const CENA_VYROBKU = KUSU_NA_DIL, VYROBKY = {
   panev: { obr: 'ryzovaci-panev', jmeno: ['Rýžovací pánev', 'Rýžovací pánev'], kratce: 'Pánev', popis: 'Ruda z jedné řady se počítá dvakrát.', dum: 'tavirna', stoji: 'panev', od: 270, cil: 'rada', rada: 'Ťukni na řadu, ze které se má ruda počítat dvakrát.' },
   'stipaci-klin': { obr: 'stipaci-klin', jmeno: ['Štípací klín', 'Štípací klín'], kratce: 'Klín', popis: 'Dá jedné skále polovinu ran, nejmíň dvě.', dum: 'lanovna', stoji: 'stipaci-klin', od: 330, cil: 'skala', rada: 'Ťukni na skálu, do které má klín uhodit.' },
   vozik: { obr: 'prazdny-vozik', jmeno: ['Prázdný vozík', 'Prázdný vozík'], kratce: 'Vozík', popis: 'Odveze volné kameny z nejspodnější řady desky.', dum: 'vozovna', stoji: 'vozik-vyrobek', od: 378, cil: 'tah', rada: 'Ťukni na vozík znovu a odveze volné kameny z nejspodnější řady.' },
-
-
+  deka: { obr: 'hasici-deka', jmeno: ['Hasicí deka', 'Hasicí deku'], kratce: 'Deka', popis: 'Na třech polích zadrží žhavý kov, led i houby.', dum: 'vodarna', stoji: 'deka', od: 387, cil: 'pole', rada: 'Ťukni na pole, které má deka přikrýt.' },
+  'zapalne-sklo': { obr: 'zapalne-sklo', nejde: 'Sklo zapálí jen nálož, která má v dosahu skálu.', jmeno: ['Zápalné sklo', 'Zápalné sklo'], kratce: 'Sklo', popis: 'Nálož mimo dvojici dá šest ran jedinému poli.', dum: 'brusirna', stoji: 'zapalne-sklo', od: 407, cil: 'naloz', rada: 'Ťukni na nálož, kterou má sklo zapálit.' },
 
 
   kapka: { obr: 'jantarova-kapka', jmeno: ['Jantarová kapka', 'Jantarovou kapku'], kratce: 'Kapka', popis: 'Schová jeden power-up do příští mise.', dum: 'sklenik', stoji: 'jantar-kapka', od: 299, cil: 'sam', rada: 'Když ti na konci zbude power-up, kapka ho schová do příští mise.' },

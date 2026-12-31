@@ -1,5 +1,65 @@
-// zóna 13 ještě není ve hře
-export const MISTROVSKE13 = [];
-export const NAKUPY13 = {};
-export const ZAKAZKY13 = [];
-export const ZAKAZKY13_NOVE = [];
+// Co v městečku přinese třináctá oblast, Rubínová výheň: nákupy a zakázky. Význam polí je popsaný v nakupy2.mjs a nakupy3.mjs, pole ceka v nakupy4.mjs. Zapojuje ho řádek zóny v priprava.mjs. Texty jsou od továrny Texty (docs/navrh/texty-nakupy-13.md).
+// Pole dum, plan, po, zdarma a cena patří plánu (docs/navrh/nakupy.json): mění se tam a shodu hlídá node nastroje/tovarna-nakupu.mjs 13 kontrola. Místa v části ureky jsou změřená na malbách.
+export const NAKUPY13 = {
+  okenko3: { dum: 'strojovna', rada: 'okenko', plan: '390A', po: 'okenko2', cena: { rubin: 7, zlato: 3 }, da: { stroj: { okenko: 3 } },
+    jmeno: ['Třetí okénko', 'Třetí okénko'], popis: 'Bagr unese tři různé nástavce najednou. Nástavec mění dvojice power-upů.', dar: ['Třetí okénko', 'bagr unese tři různé nástavce'],
+    karta: { ikona: 'stavba-okenko3', titul: 'TŘETÍ OKÉNKO', jak: 'Na kartě mise nebo ve Strojovně ťukni na třetí okénko a vyber nástavec, který už máš. Vyměníš ho zdarma.', co: 'V každém okénku je jiný nástavec a v misi fungují všechny tři. Tohle okénko je poslední, další už nepřibude.', ukazky: ['zar', 'zila'], popisky: ['V JEDNOM TŘEBA ŽÁR', 'V DALŠÍM VÝBUŠNÁ ŽÍLA'] } },
+  'nastavec-zar': { dum: 'strojovna', rada: 'okenko', plan: '402', po: 'okenko1', treba: ['naloz1'], cena: { rubin: 8, zlato: 4 }, da: { nastavec: 'zar' },
+    jmeno: ['Nástavec Žár', 'Nástavec Žár'], popis: 'Když skála přežije dvojici s náloží, příští tah dostane ránu navíc.', dar: ['Žár', 'skála po dvojici s náloží ještě hoří'],
+    karta: { ikona: 'stavba-nastavec-zar', titul: 'ŽÁR', jak: 'Dej nástavec do okénka. V misi pak přetáhni nálož na jiný power-up.', co: 'Dvojice vybuchne jako vždycky. Skála, kterou zasáhla a nerozbila, začne hořet a na konci příštího tahu dostane ještě ránu. Platí to pro každou dvojici s náloží kromě té s Kotlem.', ukazky: ['zar'], popisky: ['DALŠÍ RÁNA AŽ PŘÍŠTÍ TAH'] } },
+  'barevna-okna': { plan: '389', po: 'dlazba', cena: { rubin: 4, zlato: 2 }, misto: { cast: 'uveze', s: [480, 852], v: [540, 1452] },
+    jmeno: ['Barevná okna', 'Barevná okna'], popis: 'Domy dostanou barevná okna. Světlo z nich kreslí na dlažbu barvy.', dar: ['Barevná okna', 'kreslí na dlažbu barevná světla'],
+    karta: { ikona: 'stavba-barevna-okna', titul: 'BAREVNÁ OKNA', jak: 'Nic dělat nemusíš. V městečku se podívej na dlažbu před domy.', co: 'Světlo z domů teď prochází barevným sklem. Na dlažbě pod okny proto svítí barevné skvrny.', ukazky: [], kresba: 'okna' } },
+  naloz4: { dum: 'strojovna', rada: 'naloz', plan: '391A', po: 'naloz3', zdarma: true, cena: { rubin: 0 }, da: { stroj: { naloz: 4 } },
+    jmeno: ['Nálož 4', 'Nálož 4'], popis: 'Nálož dá tři rány a kameny z okraje výbuchu odhodí o pole dál.', dar: ['Nálož 4', 'dá tři rány a odhodí kameny z okraje'],
+    karta: { vznik: true, ikona: 'naloz', titul: 'NÁLOŽ 4', jak: 'Nálož skládáš pořád stejně: tvar L nebo T.', co: 'Výbuch zasáhne čtverec 5 × 5 polí bez rohů. Skále i vratům dá tři rány. Kameny z okraje skočí o pole dál a nahradí tamní kameny. Kámen, který nemá kam skočit, zmizí.', ukazky: ['naloz4'], popisky: ['OKRAJ ODLETÍ O POLE DÁL'] } },
+  kotel3: { dum: 'strojovna', rada: 'kotel', plan: '394A', po: 'kotel2', cena: { rubin: 8, zlato: 4 }, da: { stroj: { kotel: 3 } },
+    jmeno: ['Kotel 3', 'Kotel 3'], popis: 'Kotel bude plný už po pěti odpálených power-upech, ne až po šesti.', dar: ['Kotel 3', 'naplní ho pět power-upů místo šesti'],
+    karta: { ikona: 'stavba-kotel3', titul: 'KOTEL 3', jak: 'Odpal pět power-upů. Ťukni na plný Kotel u rámu a pak na kámen. Položení nestojí tah.', co: 'Dvojice se počítá za tři. Co je nad pět, propadne. Odpal Kotel a tři tahy dá každé spojení o ránu víc. Nebo se Spřáhlem 3 přetáhni Kotel na jiný power-up a vznikne stroj.', ukazky: ['kotel1'], popisky: ['PLNÝ KOTEL POLOŽ A ODPAL'] } },
+  deka: { dum: 'vodarna', plan: '386', po: 'vodarna1', cena: { rubin: 2, zlato: 1 },
+    jmeno: ['Hasicí deka', 'Hasicí deku'], popis: 'Naučíš se vyrábět deku. Tři tahy zadrží žhavý kov, led i houby.', dar: ['Hasicí deka', 'zadrží žhavý kov, led i houby'],
+    karta: { ikona: 'stavba-deka', titul: 'HASICÍ DEKA', jak: 'Vyrobíš ji na kartě mise nebo ve Vodárně za jeden díl. V misi ťukni na deku a pak dvakrát na pole.', co: 'Přikryje to pole a k němu levé i pravé. Tři tahy se skálou pod ní nepropálí žádná kapka kovu, nic tam nezamrzne ani nezaroste houbou. Co už zmrzlé nebo zarostlé je, zůstane. Tah to nestojí.', ukazky: ['deka'], popisky: ['KAPKA ČEKÁ NA DECE'] } },
+  sklar: { plan: '398A', cena: { rubin: 6, zlato: 3 }, misto: { cast: 'ureky', s: [544, 678, 70], v: [398, 1174, 66], obr: 'sklarska-pec', kusy: [{ kresli: 'vazy', x0: .49, x1: .96, rady: [.245, .55, .8] }], naKarte: [{ obr: 'npc-sklar', s: [602, 680, 46], v: [350, 1188, 41] }] }, rika: [['stavba-sklar', 'Tahle váza má dvě dna. Kdyby jedno vypadlo.'], ['stavba-sklar', 'Foukal jsem kouli a vyšla mi hruška. Tak jsem jí přidělal stopku.'], ['stavba-sklar', 'Téhle váze říkám had. Kytku do ní ještě nikdo nenacpal.'], ['stavba-sklar', 'Zrovna když jsem foukal, kýchl jsem. Proto má ucho navíc.']],
+    jmeno: ['Sklářská pec', 'Sklářskou pec'], popis: 'Přistěhuje se sklář. Ťukni a vyfoukne ti vázu, pokaždé jinou.', dar: ['Sklářská pec', 'sklář fouká vázy a řada na polici roste'],
+    karta: { ikona: 'stavba-sklar', titul: 'SKLÁŘSKÁ PEC', jak: 'V městečku přejdi k řece, najdi skláře u pece a ťukni na něj.', co: 'Sklář fouká do horkého skla a udělá z něj vázu. S každým ťuknutím vznikne jiná a řada na polici se prodlouží.', ukazky: [], obraz: 'mesto-reka', vyrez: [0, 0.3, 1] } },
+  ota: { obrazek: 'portret-ota', dum: 'ubytovna', plan: '405A', po: 'ubytovna1', cena: { rubin: 8, zlato: 4 }, da: { partak: 'ota' },
+    jmeno: ['Ota', 'Otu'], popis: 'Ota je kočí. Sloupec kamenů s ním udeří do skály pod sebou.', dar: ['Ota', 'parťák udeří sloupcem kamenů do skály'],
+    karta: { ikona: 'portret-ota', titul: 'PARŤÁK OTA', jak: 'Spojuj červené kameny. Až jich bude dvanáct, ťukni na Otu a pak dvakrát na skálu, do které má udeřit.', co: 'Udeří do ní sloupec, který na ní leží. Každý kámen, power-up i kapka v něm je jedna rána, nejvýš šest. Sloupec zůstane ležet. Jde to dvakrát za misi a bez tahu. Otu si vybereš na kartě mise.', ukazky: ['ota'], popisky: ['PĚT KAMENŮ, PĚT RAN'] } },
+  'rubinove-lozisko': { dum: 'strojovna', rada: 'dvojice', plan: '404A', po: 'zlata-pruzina', zdarma: true, cena: { rubin: 0 }, da: { stroj: { lozisko: 1 } },
+    jmeno: ['Rubínové ložisko', 'Rubínové ložisko'], popis: 'Dvojice dá o ránu víc než silnější z obou power-upů, nejvýš pět ran.', dar: ['Rubínové ložisko', 'dvojice power-upů dá o ránu víc'],
+    karta: { ikona: 'stavba-rubinove-lozisko', titul: 'RUBÍNOVÉ LOŽISKO', jak: 'Funguje samo. Dvojici skládáš pořád stejně: přetáhni power-up na power-up.', co: 'Když třeba vrták i kanárek dávají tři rány, dá jejich dvojice skále čtyři. Počítá se ten silnější a k němu rána navíc, dohromady nejvýš pět. Dvojice s Kotlem zůstane stejná.', ukazky: ['lozisko'], popisky: ['DVOJICE DÁ O RÁNU VÍC'] } },
+  'zapalne-sklo': { dum: 'brusirna', plan: '409A', po: 'brusirna1', treba: ['naloz1'], cena: { rubin: 5, zlato: 2 },
+    jmeno: ['Zápalné sklo', 'Zápalné sklo'], popis: 'Naučíš se brousit sklo. Jedna nálož s ním dá šest ran jedinému poli.', dar: ['Zápalné sklo', 'nálož dá šest ran jedinému poli'],
+    karta: { ikona: 'stavba-zapalne-sklo', titul: 'ZÁPALNÉ SKLO', jak: 'Vyrobíš ho na kartě mise nebo v Brusírně za jeden díl. V misi ťukni na sklo, odpal nálož a vyber pole.', co: 'Nálož tentokrát nevybuchne do čtverce. Ťukni dvakrát na pole, kam by výbuch dosáhl, a dostane šest ran jen ono. Sklo je na jeden výbuch a nálož ve dvojici se nepočítá.', ukazky: ['zapalneSklo'], popisky: ['ŠEST RAN JEDNOMU POLI'] } },
+  'nastavec-hejno-barvy': { dum: 'strojovna', rada: 'okenko', plan: '408', po: 'okenko1', treba: ['sonar', 'kanarek1'], cena: { rubin: 8, zlato: 4 }, da: { nastavec: 'zhavehejno' },
+    jmeno: ['Nástavec Žhavé hejno', 'Nástavec Žhavé hejno'], popis: 'Kanárci ze sonaru s kanárkem zapálí skálu. Příští tah dostane ránu.', dar: ['Žhavé hejno', 'kanárci ze sonaru skály ještě popálí'],
+    karta: { ikona: 'stavba-nastavec-hejno-barvy', titul: 'ŽHAVÉ HEJNO', jak: 'Dej nástavec do okénka. V misi pak přetáhni sonar na kanárka.', co: 'Kameny jedné barvy se změní v kanárky a ti se rozletí jako dřív. Každá skála, kterou zasáhnou, dostane příští tah ještě jednu ránu sama. Ostatní dvojice zůstanou stejné.', ukazky: ['zhavehejno'], popisky: ['ZASAŽENÉ SKÁLY JEŠTĚ HOŘÍ'] } },
+  ohnostroj: { plan: '409', cena: { rubin: 6, zlato: 3 }, misto: { cast: 'ureky', s: [82, 252, 72], v: [548, 402, 62], obr: 'rakety-na-kopci', kresli: 'rakety', x: [.093, .221, .346, .475, .604, .729], sirka: .125, dno: .6, let: { s: [560, 90], v: [-380, 190] }, dosly: 4 }, rika: [['stavba-ohnostroj', 'Holub závodil s raketou. Vyhrál na cestě zpátky.'], ['stavba-ohnostroj', 'Jedna zelená, jedna červená a jedna, která jen zakašlala.'], ['stavba-ohnostroj', 'Před první ránou byl kocour pod lavičkou. Teď je Strážnému na hlavě.'], ['stavba-ohnostroj', 'Ta poslední měla napsat ahoj. Vyšlo jí jen hoj.'], ['stavba-ohnostroj', 'Rakety došly. Vyhraj misi a přibudou nové.']],
+    jmeno: ['Ohňostroj', 'Ohňostroj'], popis: 'Na kopci budou stát rakety. Ťukni a vyletí. Každá výhra je doplní.', dar: ['Ohňostroj', 'za každou výhru doplníš rakety'],
+    karta: { ikona: 'stavba-ohnostroj', titul: 'OHŇOSTROJ', jak: 'V městečku přejdi k řece, najdi na kopci rakety a ťukni na ně.', co: 'Rakety vyletí a nad městečkem bude ohňostroj. Když je vystřílíš, nevadí. Zásoba se doplní s každou misí, kterou vyhraješ.', ukazky: [], scena: { cast: 'ureky', obr: 'rakety-na-kopci', s: [82, 252, 72], v: [548, 402, 62] } } },
+  hadice3: { dum: 'vodarna', plan: '413A', po: 'hadice2', treba: ['blesk1'], cena: { rubin: 8, zlato: 4 }, da: { stroj: { hadice: 3 } },
+    jmeno: ['Hadice 3', 'Hadici 3'], popis: 'Blesk zasáhne kromě svých skal i všechny, které namočí hadice.', dar: ['Hadice 3', 'Blesk trefí i skály namočené hadicí'], vNavodu: 'vodarna1',
+    karta: { naradi: 'hadice', ikona: 'hadice', titul: 'HADICE 3', jak: 'Ťukni dole na hadici a pak dvakrát na suchou skálu. Potom odpal Blesk.', co: 'Hadice namočí pět skal vedle sebe. Blesk pak udeří do skal, které si vybere sám, a navíc do všech mokrých. Patří k nim i skály, které namočila jiná hadice.', ukazky: ['hadice3'], popisky: ['BLESK VEZME I MOKRÉ SKÁLY'] } },
+  vinice: { plan: '414', cena: { rubin: 6, zlato: 3 }, misto: { cast: 'ureky', s: [1010, 442, 84], v: [180, 905, 88], obr: 'vinice', kusy: [{ kresli: 'hrozny', od: 13, mista: [[.1, .44], [.18, .6], [.33, .4], [.42, .58], [.56, .44], [.65, .62], [.8, .4], [.89, .57]] }], naKarte: [{ obr: 'npc-vinar', s: [950, 470, 46], v: [262, 936, 44] }] }, rika: [['stavba-vinice', 'Vinař chodí hroznům říkat, že mají čas.'], ['stavba-vinice', 'Strašák hlídá hrozny. Špačci na něm hlídají hnízdo.'], ['stavba-vinice', 'Sud na víno už je připravený. Zatím v něm bydlí ježek.'], ['stavba-vinice', 'Měl jsem nasbírat košík hroznů. Zatím mám plnou pusu.']],
+    jmeno: ['Vinice', 'Vinici'], popis: 'Na teplém svahu poroste víno. S každou oblastí hrozny trochu dozrají.', dar: ['Vinice', 'hrozny dozrávají s každou oblastí'],
+    karta: { ikona: 'stavba-vinice', titul: 'VINICE', jak: 'V městečku přejdi k řece a ťukni na svah, kde rostou hrozny.', co: 'Svah zespodu hřeje Rubínová výheň, proto se na něm vínu daří. Starají se o něj vinaři. S každou další oblastí budou hrozny o kus zralejší.', ukazky: [], obraz: 'mesto-reka', vyrez: [0, 0.3, 1] } },
+};
+// Zakázky jsou z návrhu zóny (docs/navrh/oblast-13.md), rozdělené jako ve čtvrté. Čísla jsou odhad, dokud je nezměří bot na skutečných misích.
+const veVyhni = (g) => parseInt(g?.id) >= 385 && parseInt(g.id) <= 416;
+const BEZNE = [
+  { id: 'rubin100', kdo: 'Tavič', co: 'Vytěž celkem 100 kusů rubínu.', dily: 2, kdy: '386', splni: (g, m) => m.pocty?.rubin >= 100 },
+];
+export const ZAKAZKY13_NOVE = [
+  { id: 'kapkapet', kdo: 'Kovářka', co: 'Slij ze žhavého kovu kapku s číslem pět.', dily: 1, kdy: '391', splni: (g) => g?.stat.nejKapka >= 5 },
+  { id: 'kapkadokola', kdo: 'Vodařka', co: 'Ať jedna kapka kovu třikrát odteče a zase kápne ze žlabu.', dily: 1, kdy: '392', splni: (g) => g?.stat.nejObehu >= 3 },
+  { id: 'vratakovem', kdo: 'Strojník', co: 'Protav žhavým kovem vrata na dva zámky.', dily: 1, kdy: '394', splni: (g) => g?.stat.vrataKovem > 0 },
+  { id: 'hoddva', kdo: 'Hodinář', co: 'Ať po vhození kamene do kelímku vzniknou dvě spojení.', dily: 1, kdy: '397', splni: (g) => g?.stat.nejHod >= 2 },
+  { id: 'kelimekspoji', kdo: 'Brusič', co: 'Naplň kelímek dvěma hody a po každém ať se něco spojí.', dily: 1, kdy: '399', splni: (g) => g?.stat.kelimekSpoji > 0 },
+  { id: 'dveformy', kdo: 'Prachmistrová', co: 'Naplň jednou kapkou kovu dvě formy.', dily: 2, kdy: '404', splni: (g) => g?.stat.nejForem >= 2 },
+  { id: 'formybez', kdo: 'Učitelka', co: 'Vyhraj misi s formami a nepoužij v ní nářadí.', dily: 2, kdy: '407', splni: (g) => !!g?.maFormy && !g.stat.naradi },
+];
+export const MISTROVSKE13 = [
+  { id: 'mVyhenBlesky', kdo: 'Střelmistrová', co: 'Slož v Rubínové výhni v jedné misi tři Blesky.', splni: (g) => veVyhni(g) && g.stat.vyrobeno.blesk >= 3 },
+  { id: 'mVyhenTah', kdo: 'Kovářka', co: 'Rozbij v Rubínové výhni sedmnáct polí skály jedním tahem.', splni: (g) => veVyhni(g) && g.stat.nejTah >= 17 },
+].map((z) => ({ dily: 2, kdy: '391', stoji: 'hostinec3', mistr: true, ...z }));
+export const ZAKAZKY13 = [...BEZNE, ...ZAKAZKY13_NOVE, ...MISTROVSKE13];

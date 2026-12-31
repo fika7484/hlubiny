@@ -41,8 +41,8 @@ export const NASTAVCE = {
   pousteni: { jm: 'Puštěná nálož', dvojice: 'naloz+vrtak', popis: 'Vrták pustí nálož u první skály a jede dál.' },
   zila: { jm: 'Výbušná žíla', dvojice: 'blesk+vrtak', cilem: 'zila', popis: 'Vrták projede žílu rudy a na konci vybuchne.' },
   vyhybka: { jm: 'Výhybka', sVrtakem: true, popis: 'Dvojice s vrtákem objede věc ve skále a jede dál.' }, // mění všechny dvojice, ve kterých je vrták
- // mění všechny dvojice, ve kterých je nálož
-
+  zar: { jm: 'Žár', sNalozi: true, popis: 'Skála po dvojici s náloží dostane příští tah další ránu.' }, // mění všechny dvojice, ve kterých je nálož
+  zhavehejno: { jm: 'Žhavé hejno', dvojice: 'kanarek+sonar', popis: 'Skála po kanárkách ze sonaru dostane příští tah další ránu.' },
 
   propad: { jm: 'Boční propad', dvojice: 'naloz+naloz', cilem: 'strana', popis: 'Dvě nálože vybuchnou třikrát do strany.' },
 };
