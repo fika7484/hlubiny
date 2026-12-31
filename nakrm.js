@@ -99,9 +99,9 @@ export const SCHOPNOSTI = {
   ohen: { druh: 'ulomi', za: 1, stopka: 3, aspon: 1, pole: (p, i, g) => p.ids.includes(g.b[i]?.id), mer: (p, g) => p.ids.length - p.ids.filter((id) => g.b.some((x) => x?.id === id)).length, nachystej: (g, n) => { const t = n(3), m = [...Array(81).keys()].filter((i) => tretina(i) === t && i >= 2 * N && g.b[i]?.k === 'g'), ids = []; while (ids.length < 3 && m.length) ids.push(g.b[m.splice(n(m.length), 1)[0]].id); return ids.length < 3 ? null : { t, ids }; } },
   pretaveni: { druh: 'bricho', za: 2, nachystej: (g, n) => { const b = g.boss, x = jedno(vrchni(g), n); if (!x) return null; const jine = Array.from({ length: g.barev }, (_, c) => c).filter((c) => c !== x.c && !okolo(x.t, x.p).some(([s, q]) => b.bricho[s]?.[q] === c)); return jine.length ? { ...x, barva: jedno(jine, n) } : null; }, dopad: (b, p) => { b.bricho[p.t].pop(); return { ...spadni(b.bricho, p.t, p.barva), pretavil: p.c }; } },
   // 14 Magnetový král
-
- // deset kamenů obyčejné spojení nesmete, proto cim
-
+  pritazlivost: { druh: 'trva', za: 2, kam: (p, t, barva) => barva === p.barva ? { t: p.t } : null, nachystej: (g, n) => { const t = jedno([0, 1, 2].filter((q) => !plny(g.boss, q)), n); return t === null ? null : { t, barva: n(g.barev) }; } },
+  utrhne: { druh: 'ulomi', za: 1, stopka: 22, aspon: 10, cim: true, pole: () => true, nachystej: (g, n) => ({ t: n(3) }) }, // deset kamenů obyčejné spojení nesmete, proto cim
+  silne: { druh: 'trva', za: 2, nachystej: (g) => snedeno(g.boss) ? { t: -1 } : null },
   // 15 Kovaný strážce
 
  // stín kladiva: čtverec 3 × 3

@@ -1,4 +1,17 @@
-// zóna 14 ještě není ve hře
-export const KARTY_VYBAVY14 = {};
-export const OBRAZKY_VYBAVY14 = [];
-export const UKAZKY_VYBAVY14 = {};
+// Výbava čtrnácté oblasti (patnáctá je ve vybava15.mjs, ať ji balík vynechá, dokud není zapnutá): ukázky ke kartám nákupů (nakupy14.mjs založilo Městečko) a karty jejich výrobků. Co věci dělají, je v jadro.mjs, náhradní kresba v nahrady4.mjs.
+export const KARTY_VYBAVY14 = {
+  'vyrobek-kapesni-magnet': { ikona: 'kapesni-magnet', titul: 'KAPESNÍ MAGNET', jak: 'V misi ťukni na magnet, dole na barvu a pak dvakrát na sloupec. Tah to nestojí.', co: 'Až pět nejbližších kamenů té barvy se vymění s kameny ve sloupci, vždycky ob jedno pole. Když je volných polí míň, přijede jich míň.', ukazky: ['kapesniMagnet'], popisky: ['AŽ PĚT KAMENŮ OB POLE'] },
+};
+export const OBRAZKY_VYBAVY14 = ['podkova', 'kapesni-magnet', 'partak-roza']; // zatím je kreslí nahrady4.mjs
+export const UKAZKY_VYBAVY14 = {
+  podkova1: { dosyp: 850, okno: [1, 2, 7, 5], rychle: true, stroj: { prach: 1 }, kroky: [['nastroj', 'podkova', [4, 4]], ['tah', [4, 4], [4, 5]]], mapa: ['cczfyfccm', 'mfyffzfzf', 'fmfmccyfc', 'myzyfcymy', 'myfbfvzcm', 'hhhhhhhhh', 'kkkkkkkkk', 'kkkkkkkkk', 'ffccffcff'] },
+  rameno: { dosyp: 610, okno: [1, 1, 7, 5], rychle: true, stroj: { rameno: 1 }, kroky: [['tah', [3, 6], [3, 7]]], mapa: ['yymyzzmcz', 'yzcyczmzc', 'cczzycczy', 'cmmcbcmcc', 'zcmzyzfzy', 'zmfzcyfcm', 'kkkkkkkkk', 'kkkkkkkkk', 'yzcmzmyff'] },
+  zkrat: { dosyp: 218, okno: [1, 1, 7, 6], nastavec: 'zkrat', stroj: { blesk: 1 }, kroky: [['tah', [3, 3], [3, 4]]], mapa: ['myffyzyyc', 'ybzymyfvc', 'mymfqcmzy', 'mumllyybm', 'ymczffzcm', 'cqymzmbff', 'kkkkkkkkk', 'kkkkkkkkk', 'zmcfccyzy'] },
+  kapesniMagnet: { dosyp: 809, okno: [1, 0, 7, 9], vyrobek: 'kapesni-magnet', kroky: [['vyrobek', {barva: 0, c: 4}], ['tah', [5, 4], [5, 5]]], mapa: ['cczfccyfc', 'fyzmfmzmy', 'ymczfcczy', 'zfyczymcc', 'mccymmcmc', 'cfczmmzmf', 'cmyzmfzyy', 'fymfyfmyf', 'cfmfzzmcm'] },
+  hlavice: { dosyp: 726, okno: [0, 2, 9, 5], rychle: true, stroj: { hlavice: 1, vrtak: 2, tyc: 1, prach: 1 }, veci: [['lucerna', 7, 4, 1, 1]], tvrda: [[6, 4, 5]], kroky: [['odpal', [4, 0], {odvez: [38]}], ['odpal', [4, 5]]], mapa: ['ccfzccmcc', 'ffcmymczz', 'fymczfycc', 'kkkkkkkkk', 'ucbyzmk1k', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'cmfcfmmmm'] },
+  podkova2: { dosyp: 173, okno: [1, 2, 7, 5], rychle: true, stroj: { podkova: 2 }, kroky: [['nastroj', 'podkova', [4, 6], {otocena: true}]], mapa: ['ymczzyfyc', 'czfccfzzf', 'cyfkzkzcm', 'zczkmkfcf', 'ffz_f_yfc', 'zcyymycyy', 'kkkkkkkkk', 'kkkkkkkkk', 'ymmzymcmy'] },
+  hak3: { dosyp: 184, okno: [1, 1, 7, 6], rychle: true, stroj: { hak: 3, prach: 1 }, kroky: [['nastroj', 'hak', [1, 1], {kam: 42}], ['odpal', [4, 6]]], mapa: ['myffyfzfy', 'cbfcyzmcm', 'yyccfymfy', 'yzcfzfycf', 'zczymcqmm', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'cmffzyycz'] },
+  zvon3: { dosyp: 605, okno: [1, 1, 7, 7], rychle: true, stroj: { zvon: 3, prach: 1, tyc: 1 }, kroky: [['tah', [4, 1], [4, 2]], ['tah', [3, 5], [3, 6]], ['nastroj', 'zvon', [4, 6], {ktera: 1}]], mapa: ['fymzccmcy', 'fmfcffcff', 'cyzfcyzcm', 'fyzzyvuzm', 'cbbzycycf', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'ymcmcfyyf'] },
+  blesk4: { dosyp: 310, okno: [0, 1, 9, 8], stroj: { blesk: 4 }, veci: [['lucerna', 4, 6, 1, 1]], tvrda: [[0, 5, 3], [8, 5, 3], [2, 7, 3], [6, 7, 3], [1, 6, 3]], kroky: [['odpal', [2, 4]]], mapa: ['zycyccycz', 'zcymmcyfm', 'fczzlmzmy', 'zmyyfccfz', 'mzcffcfyf', 'hhhhhhhhh', 'hhhh1hhhh', 'hhhhhhhhh', 'mycfcymmz'] },
+  roza: { dosyp: 177, okno: [1, 1, 7, 6], partak: 'roza', rychle: true, stroj: { prach: 1 }, kroky: [['partak', [2, 1], {k: 42}], ['odpal', [4, 6]]], mapa: ['zymzzmyyz', 'cmzmfzymm', 'zbyzcymzz', 'fyycffyfm', 'zzfycyfmc', 'hhhhhhhhh', 'kkkkkkkkk', 'kkkkkkkkk', 'ccymfmcfz'] },
+};

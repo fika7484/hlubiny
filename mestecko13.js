@@ -3,7 +3,7 @@
 export const MESTECKO13 = { cast: 'ureky', domy: [],
   lide: [
     ['sklar', [602, 680, 74], [350, 1188, 62], 'nakup:sklar', ['Tohle je váza. Kdyby spadla, budou z ní korálky.']],
-    ['ota', [372, 820, 100], [560, 1476, 92], 'nakup:ota', ['Vozík musíš pochválit. Pak se rozjede sám. Hodný!']],
+    ['ota', [372, 820, 100], [430, 1478, 92], 'nakup:ota', ['Vozík musíš pochválit. Pak se rozjede sám. Hodný!']],
     ['vinar', [950, 470, 74], [262, 936, 66], 'nakup:vinice', ['První hrozen byl tak kyselý, že mrkám ještě teď.']],
   ],
 };

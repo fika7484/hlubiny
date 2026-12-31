@@ -22,6 +22,8 @@ export const VETY = {
     cela: 'Všech dvanáct oblastí máš hotových na sto procent' },
   13: { uBrany: 'U brány je horko k padnutí. A přece před ní někdo zůstal stát.', potom: 'Rubínová výheň je tvoje. Utáhni si šrouby, za bránou prý něco tahá za všechno železné.',
     cela: 'Všech třináct oblastí máš hotových na sto procent' },
+  14: { uBrany: 'Všechno tu táhne k sobě. Jen od brány tě bude někdo posílat pryč.', potom: 'Magnetová dutina je tvoje. Za bránou jsou pece vyšší než moje věž. A všechny studené.',
+    cela: 'Všech čtrnáct oblastí máš hotových na sto procent' },
 };
 // Prohraná odveta se strážcem, kterého už hráč jednou porazil: místo „dál hlídá bránu“.
 export const vetaOdvety = (jmeno) => `Tentokrát má navrch ${jmeno}. Brána zůstává otevřená.`;
@@ -40,6 +42,7 @@ export const BRANA_OTEVRENA = {
   352: 'Žulová brána je otevřená. Žulový beran už ji nehlídá.',
   384: 'Kolejová brána je otevřená. Kolejník už ji nehlídá.',
   416: 'Rubínová brána je otevřená. Hořák už ji nehlídá.',
+  448: 'Magnetová brána je otevřená. Magnetový král už ji nehlídá.',
 };
 export const RECI = [
   // 4. oblast
@@ -182,7 +185,7 @@ export const RECI = [
   { po: 'B10', kdo: 'hornik', rec: 'O jménech se tu nemluví. Zkus houby, letos rostou.' },
   // 11 Žulové žebro (docs/navrh/texty-oblast-11.md); 330, 334 a 338 chystají Zlatou loď (docs/navrh/zlate-sosky.md)
   { po: '321', kdo: 'vez', rec: 'Moc tvrdá skála? Tak ji nechme být. Já bych třeba zalil kytky.' },
-  { po: '321', kdo: 'strazny', rec: 'Ta skála nechce, abys jel dál. Je rozumnější než ty.' },
+  { po: '321', kdo: 'strazny', rec: 'Ta skála tě nechce pustit dál. Je rozumnější než ty.' },
   { po: '321', kdo: 'tavirna', rec: 'Titan je lehký a skoro nejde ohnout. Zkoušel jsem to a teď mám křivé kleště.' },
   { po: '323', kdo: 'kutil', rec: 'Zkusil jsem si hákem podat sůl. Teď hledáme sůl i hák.' },
   { po: '327A', kdo: 'strojovna', rec: 'S titanovým rámem bagr ani nevrzne. Trochu mi to chybí, tak za něj vržu já.' },
@@ -247,13 +250,33 @@ export const RECI = [
   { po: 'B13', kdo: 'ucitelka', rec: 'Byla jsem malá a nic mi neřekli. Teď jsem velká a zase nic!' },
   { po: 'B13', kdo: 'strazny', rec: 'Měli jsme důvod. Víc ode mě neuslyšíš.' },
   { po: 'B13', kdo: 'hornik', rec: 'Já o té páce vím. Na počasí se dneska vymlouvat nebudu.' },
+  // 14. oblast (docs/navrh/texty-oblast-14.md)
+  { po: '417', kdo: 'ucitelka', rec: 'Bránu jste zamkli vy. A mě jste nechali tak dlouho hádat!' },
+  { po: '417', kdo: 'vez', rec: 'Učitelka se mnou nemluví. Zvoním jí aspoň na oběd. Jednou a potichu.' },
+  { po: '417', kdo: 'tavirna', rec: 'Dostat magnetit do pece je dřina. Drží na lopatě, na kleštích i na mně.' },
+  { po: '419', kdo: 'strazny', rec: 'Dole tě prý něco tahá za bagr. Tak se nech odtáhnout domů.' },
+  { po: '420', kdo: 'kutil', rec: 'Zkusil jsem pověsit do vzduchu skříň. Už vím, proč se používá hřebík.' },
+  { po: '422', kdo: 'strojovna', rec: 'Šroubky mi teď samy skáčou do kapsy. Některé jsem hledal už od jara.' },
+  { po: '425', kdo: 'obchodnice', rec: 'Dala jsem si kousek magnetitu ke kase. Drobné od té doby nevracím.' },
+  { po: '428', kdo: 'hornik', rec: 'Zavolal jsem na ježka z hřebíků a on přišel. Na klín si ho ale neber.' },
+  { po: '433', kdo: 'vez', rec: 'Zavázané tkaničky? Já se zouvám bez rozvazování každý večer. Nic na tom není.' },
+  { po: '434', kdo: 'ucitelka', rec: 'Zvoník se zouvá bez rozvazování! Dostal ode mě domácí úkol: uzel a kličku.' },
+  { po: '437', kdo: 'strazny', rec: 'Balvan visí a nic ho nedrží. Pod takovou věc si stoupne jen blázen a ty.' },
+  { po: '442', kdo: 'vez', rec: 'Uzel mi jde, klička ne. Učitelka mi dala trojku. Ale už se mnou zase mluví!' },
+  { po: '447', kdo: 'vez', rec: 'Čísla ze šatny? Výborně, uděláme tombolu. První cena je, že se na nic neptáš.' },
+  { po: '447', kdo: 'ucitelka', rec: 'Třicet čísel a všechna pohromadě? To se mi nepovede ani s pastelkami.' },
+  { po: '448', kdo: 'strazny', rec: 'U brány se prý s bagrem ani nehneš? Výborně. Tak to vydrž.' },
+  { po: 'B14', kdo: 'vez', rec: 'Jedenáct. Krumpáče na stropě? Aspoň o ně nikdo nezakopne.' },
+  { po: 'B14', kdo: 'ucitelka', rec: '„Kdo otevře, už ji…“ Ji, to je brána. Teď mi ještě dlužíte sloveso!' },
+  { po: 'B14', kdo: 'strazny', rec: 'Krumpáč nikdo nezahodí jen tak. Já bych utíkal taky.' },
+  { po: 'B14', kdo: 'hornik', rec: 'Třicet čísel. Tolik nás chodilo na jednu směnu.' },
 ];
 // Věta na začátek nové oblasti: platí od její první mise, dokud dotyčný neřekne něco z ní. Nikdo tak nemluví o tom, co bylo o oblast výš. Smí platit kdekoli, proto v ní nesmí být nic z příběhu ani z jedné oblasti.
 export const NEUTRALNI = {
   bara: 'Dneska je tu nějak ticho. S tím se dá něco udělat. Jedna, tři!',
   vez: 'Tak jsi zase o patro níž. Já jsem pořád nahoře a pořád počítám.',
   tesarna: 'Co se zlomí, spravím. Co se ohne, narovnám. Co se ztratí, to jsem neviděl.',
-  kovarna: 'Kovadlina je ještě teplá. Jestli jsi něco ohnul, polož to sem.',
+  kovarna: 'Kovadlina je ještě teplá. Jestli je něco ohnuté, polož to sem.',
   tavirna: 'Rudu sem, hlínu ven. Boty si prosím počítej jako hlínu.',
   strojovna: 'Bagr je namazaný a utažený. Jeden šroub mi zbyl, ale ten asi nikam nepatřil.',
   pracharna: 'Všechno je na svém místě a nic nesyčí. Mám ráda klidná rána.',

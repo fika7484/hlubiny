@@ -151,7 +151,9 @@ const DALSI = [
   { id: 'B13', oblast: 13, po: '416', jmeno: 'Hořák', namape: 'Strážní stroj Hořák hlídá bránu. V dlaních mu hoří oheň a v břiše má prázdno.', hloubka: 4160, tahy: 30, barev: 5, nabijeni: 4, bezVyrobku: true, uci: 'Hlídej hořící kameny. V břiše umí Hořák rozžhavit sloupec a co tam spadne, shoří.', nahore: 'Hořák se přecpal a ohně v dlaních mu zhasly. Brána je volná.',
     mapa: Array(9).fill('.........'), veci: [],
     boss: { klic: 'horak', druh: 'nakrm', nakrm: { schopnosti: [['ohen', 0], ['zhavy', 3], ['pretaveni', 6]], prvni: 1, odpocinek: [0], pomoc: 33, sila: { ohen: 3 } } } },
-
+  { id: 'B14', oblast: 14, po: '448', jmeno: 'Magnetový král', namape: 'Strážní stroj Magnetový král hlídá bránu. Drží pohromadě jen na magnety a má hlad.', hloubka: 4480, tahy: 30, barev: 5, nabijeni: 3, bezVyrobku: true, uci: 'Proti magnetu si šetři power-upy. Nářadí se ti tu vrací dvakrát rychleji.', nahore: 'Magnetový král se přecpal. Magnety mu usnuly dřív než on. Brána je volná.',
+    mapa: Array(9).fill('.........'), veci: [],
+    boss: { klic: 'kral', druh: 'nakrm', nakrm: { schopnosti: [['utrhne', 0], ['pritazlivost', 3], ['silne', 6]], prvni: 1, odpocinek: [0], pomoc: 26, sila: { utrhne: 22 } } } },
 
 ];
 export const NEHOTOVI = []; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá; čekají na kresbu schopností

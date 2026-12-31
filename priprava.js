@@ -5,7 +5,7 @@ import { MESTECKO7, OBRAZKY_MESTA7 } from './mestecko7.js'; import { MESTECKO8, 
 import { UHLI1 } from './mise4.js'; import { UHLI2 } from './mise4b.js'; import { UHLI3 } from './mise4c.js'; import { UHLI4 } from './mise4d.js';
 import { VODA1 } from './mise5.js'; import { VODA2 } from './mise5b.js'; import { VODA3 } from './mise5c.js'; import { VODA4 } from './mise5d.js';
 import { LED1 } from './mise6.js'; import { LED2 } from './mise6b.js'; import { LED3 } from './mise6c.js'; import { LED4 } from './mise6d.js';
-import { TAJNE4 } from './tajne4.js'; import { TAJNE5 } from './tajne5.js'; import { TAJNE6 } from './tajne6.js'; import { TAJNE7 } from './tajne7.js'; import { TAJNE8 } from './tajne8.js'; import { TAJNE9 } from './tajne9.js'; import { TAJNE10 } from './tajne10.js'; import { TAJNE11 } from './tajne11.js'; import { TAJNE12 } from './tajne12.js'; import { TAJNE13 } from './tajne13.js';
+import { TAJNE4 } from './tajne4.js'; import { TAJNE5 } from './tajne5.js'; import { TAJNE6 } from './tajne6.js'; import { TAJNE7 } from './tajne7.js'; import { TAJNE8 } from './tajne8.js'; import { TAJNE9 } from './tajne9.js'; import { TAJNE10 } from './tajne10.js'; import { TAJNE11 } from './tajne11.js'; import { TAJNE12 } from './tajne12.js'; import { TAJNE13 } from './tajne13.js'; import { TAJNE14 } from './tajne14.js';
 import { NAKUPY4, ZAKAZKY4 } from './nakupy4.js'; import { NAKUPY5, ZAKAZKY5 } from './nakupy5.js'; import { NAKUPY6, ZAKAZKY6 } from './nakupy6.js';
 import { NAKUPY7, ZAKAZKY7 } from './nakupy7.js'; import { PLYN1 } from './mise7.js'; import { PLYN2 } from './mise7b.js'; import { PLYN3 } from './mise7c.js'; import { PLYN4 } from './mise7d.js';
 import { NAKUPY8, ZAKAZKY8 } from './nakupy8.js'; import { HOUBY1 } from './mise8.js'; import { HOUBY2 } from './mise8b.js'; import { HOUBY3 } from './mise8c.js'; import { HOUBY4 } from './mise8d.js';
@@ -15,13 +15,13 @@ import { NAKUPY11, ZAKAZKY11 } from './nakupy11.js'; import { MESTECKO11, OBRAZK
 import { NAKUPY13, ZAKAZKY13 } from './nakupy13.js'; import { MESTECKO13, OBRAZKY_MESTA13 } from './mestecko13.js'; import { RUBIN1 } from './mise13.js'; import { RUBIN2 } from './mise13b.js'; import { RUBIN3 } from './mise13c.js'; import { RUBIN4 } from './mise13d.js';
 import { WOLFRAM1 } from './mise15.js'; import { WOLFRAM2 } from './mise15b.js'; import { WOLFRAM3 } from './mise15c.js'; import { WOLFRAM4 } from './mise15d.js';
 import { MAGNET1 } from './mise14.js'; import { MAGNET2 } from './mise14b.js'; import { MAGNET3 } from './mise14c.js'; import { MAGNET4 } from './mise14d.js';
-import { NAKUPY14, ZAKAZKY14 } from './nakupy14.js'; import { NAKUPY15, ZAKAZKY15 } from './nakupy15.js';
+import { NAKUPY14, ZAKAZKY14 } from './nakupy14.js'; import { MESTECKO14, OBRAZKY_MESTA14 } from './mestecko14.js'; import { NAKUPY15, ZAKAZKY15 } from './nakupy15.js';
 import { SKLO1 } from './mise16.js'; import { SKLO2 } from './mise16b.js'; import { SKLO3 } from './mise16c.js'; import { SKLO4 } from './mise16d.js';
 import { SAFIR1 } from './mise17.js'; import { SAFIR2 } from './mise17b.js'; import { SAFIR3 } from './mise17c.js'; import { SAFIR4 } from './mise17d.js';
 import { NAKUPY12, ZAKAZKY12 } from './nakupy12.js'; import { MESTECKO12, OBRAZKY_MESTA12 } from './mestecko12.js'; import { PLATINA1 } from './mise12.js'; import { PLATINA2 } from './mise12b.js'; import { PLATINA3 } from './mise12c.js'; import { PLATINA4 } from './mise12d.js';
 export const SE_ZONAMI = !!globalThis.process?.env?.HLUBINY_ZONY;
 // Poslední zóna zapnutá pro hráče. Zapíná se jen celá zóna a odspodu, bez mezery; vypnout ji jde snížením čísla.
-export const ZAPNUTO_DO = +(globalThis.process?.env?.HLUBINY_DO ?? 13), jeZapnuta = (z) => SE_ZONAMI || z.cislo <= ZAPNUTO_DO;
+export const ZAPNUTO_DO = +(globalThis.process?.env?.HLUBINY_DO ?? 14), jeZapnuta = (z) => SE_ZONAMI || z.cislo <= ZAPNUTO_DO;
 const cislo = (id) => parseInt(id) + (/A$/.test(id) ? .5 : 0), sloz = (...d) => { const vse = d.flat(); return vse.filter((m) => !m.stola || vse.some((x) => `${x.id}A` === m.id)).sort((a, b) => cislo(a.id) - cislo(b.id)); }; // štola čeká na svou hlavní misi
 export const MISE4 = sloz(UHLI1, UHLI2, UHLI3, UHLI4), MISE5 = sloz(VODA1, VODA2, VODA3, VODA4), MISE6 = sloz(LED1, LED2, LED3, LED4), MISE7 = sloz(PLYN1, PLYN2, PLYN3, PLYN4), MISE8 = sloz(HOUBY1, HOUBY2, HOUBY3, HOUBY4), MISE9 = sloz(ZLATO1, ZLATO2, ZLATO3, ZLATO4), MISE10 = sloz(JANTAR1, JANTAR2, JANTAR3, JANTAR4), MISE11 = sloz(TITAN1, TITAN2, TITAN3, TITAN4), MISE12 = sloz(PLATINA1, PLATINA2, PLATINA3, PLATINA4), MISE13 = sloz(RUBIN1, RUBIN2, RUBIN3, RUBIN4), MISE14 = sloz(MAGNET1, MAGNET2, MAGNET3, MAGNET4), MISE15 = sloz(WOLFRAM1, WOLFRAM2, WOLFRAM3, WOLFRAM4), MISE16 = sloz(SKLO1, SKLO2, SKLO3, SKLO4), MISE17 = sloz(SAFIR1, SAFIR2, SAFIR3, SAFIR4); // na pravidla vláčku čeká dvacet misí zóny 12 a 387, 406 a 467
 export const ZONY_NAVIC = [
@@ -35,7 +35,7 @@ export const ZONY_NAVIC = [
   { cislo: 11, jmeno: 'Žulové žebro', mise: MISE11, mestecko: MESTECKO11, obrazkyMesta: OBRAZKY_MESTA11, lampy: { kolik: 10, kov: 'titan' }, nakupy: NAKUPY11, zakazky: ZAKAZKY11, tajne: TAJNE11, vynos: { titan: 8, zelezo: 4 }, nabijeni: 6 },
   { cislo: 12, jmeno: 'Důlní dráha', mise: MISE12, mestecko: MESTECKO12, obrazkyMesta: OBRAZKY_MESTA12, nakupy: NAKUPY12, zakazky: ZAKAZKY12, tajne: TAJNE12, vynos: { platina: 8, uhli: 4 }, nabijeni: 6 },
   { cislo: 13, jmeno: 'Rubínová výheň', mise: MISE13, mestecko: MESTECKO13, obrazkyMesta: OBRAZKY_MESTA13, nakupy: NAKUPY13, zakazky: ZAKAZKY13, tajne: TAJNE13, vynos: { rubin: 8, zlato: 4 }, nabijeni: 6 },
-
+  { cislo: 14, jmeno: 'Magnetová dutina', mise: MISE14, mestecko: MESTECKO14, obrazkyMesta: OBRAZKY_MESTA14, nakupy: NAKUPY14, zakazky: ZAKAZKY14, tajne: TAJNE14, vynos: { magnetit: 8, kobalt: 4 }, nabijeni: 6 },
 
 
 
@@ -53,7 +53,7 @@ export const SUROVINY_NAVIC = {
   titan: { jm: 'Titan', koho: 'titanu', co: 'titan', rozbita: 'titan rozbitý', sklad: 'titan', znaky: '', obr: 'titan', ruda: { tvaru: 5 } },
   platina: { jm: 'Platina', koho: 'platiny', co: 'platinu', rozbita: 'platina rozbitá', sklad: 'platina', znaky: '', obr: 'platina', ruda: { tvaru: 5 } },
   rubin: { jm: 'Rubín', koho: 'rubínu', co: 'rubín', rozbita: 'rubín rozbitý', sklad: 'rubin', znaky: '', obr: 'rubin', ruda: { tvaru: 5 } },
-
+  magnetit: { jm: 'Magnetit', koho: 'magnetitu', co: 'magnetit', rozbita: 'magnetit rozbitý', sklad: 'magnetit', znaky: '', obr: 'magnetit', ruda: { tvaru: 5 } },
 
 
 

@@ -39,7 +39,7 @@ export const NAKUPY2 = {
     jmeno: ['Silná křídla', 'Silná křídla'], popis: 'Kanárek při vzletu udeří i do čtyř skal kolem sebe.', dar: ['Silná křídla', 'kanárek udeří i při vzletu'],
     karta: { vznik: true, ikona: 'kanarek', titul: 'SILNÁ KŘÍDLA', jak: 'Kanárka skládáš pořád stejně: čtverec dva krát dva.', co: 'Při vzletu teď udeří i do čtyř skal kolem sebe. Skládej ho proto u skály.', ukazky: ['kanarekSloz', 'kridlaLet'] } },
   sonar2: { uzitek: 2, dum: 'strojovna', rada: 'sonar', plan: '60A', po: 'sonar', cena: { zelezo: 11, med: 5 }, da: { stroj: { sonar: 2 } },
-    jmeno: ['Sonar 2', 'Sonar 2'], popis: 'Barvu pro sonar si vybereš sám.', dar: ['Sonar 2', 'barvu, kterou sebere, si vybereš'], pomaha: 10, vNavodu: 'sonar',
+    jmeno: ['Sonar 2', 'Sonar 2'], popis: 'Barvu pro sonar si vybereš ty.', dar: ['Sonar 2', 'barvu, kterou sebere, si vybereš'], pomaha: 10, vNavodu: 'sonar',
     karta: { ikona: 'sonar', titul: 'SONAR 2', jak: 'Ťukni na sonar a dole vyber barvu. Druhé ťuknutí na barvu ho odpálí.', co: 'Sebere kameny barvy, kterou chceš ty. Vyber tu, která leží vedle skály.', ukazky: ['sonar2'], popisky: ['BARVU VYBÍRÁŠ TY'] } },
   lavka: { dum: 'lavka', plan: '61', cena: { zelezo: 4, med: 2 },
     jmeno: ['Železná lávka', 'Železnou lávku'], popis: 'Nová cesta v městečku a po ní dva noví lidé.', dar: ['Železná lávka', 'nová cesta a dva noví lidé'],

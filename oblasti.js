@@ -1,7 +1,7 @@
 // Tabulka oblastí: jediné místo, kde se píše, čím se oblasti od sebe liší. Pořadí řádků = pořadí oblastí ve hře. Ostatní moduly se ptají sem a číslo oblasti nikde nezkoušejí natvrdo.
 // Nová oblast = nový řádek tady a nové soubory mise<číslo>.mjs, mapa<číslo>.mjs a obrázky. Celý postup je v docs/prototyp.md, oddíl Jak přidat oblast.
 import { MISE3 } from './mise3.js'; import { MAPA3 } from './mapa3.js'; import { MISE1 } from './mise1.js'; import { MISE2 } from './mise2.js'; import { MAPA1 } from './mapa1.js'; import { MAPA2 } from './mapa2.js'; import { NAKUPY1, ZAKAZKY1 } from './nakupy1.js'; import { NAKUPY2, ZAKAZKY2 } from './nakupy2.js'; import { MESTECKO2 } from './mestecko2.js'; import { SKALA } from './skala.js'; import { TAJNE3 } from './tajne3.js'; import { NAKUPY3, ZAKAZKY3 } from './nakupy3.js'; import { MESTECKO3 } from './mestecko3.js';
-import { ZONY_NAVIC, jeZapnuta } from './priprava.js'; import { obrazZony } from './obrazzon.js'; import { HUDBA_ZON } from './hudbazon.js';
+import { ZONY_NAVIC, jeZapnuta } from './priprava.js'; import { obrazZony } from './obrazzon.js'; import { HUDBA_ZON } from './hudbazon.js'; import { pridejNahravky } from './nahravky.js';
 
 // Obrázky, které oblast přinesla: leží v hra/grafika/oblast<číslo> a do paměti se berou, až když jsou potřeba. Seznam hlídá test proti složce.
 const OBRAZKY2 = ['vrata1', 'vrata2', 'vrata3', 'vrata1-praskla', 'vrata2-praskla', 'vrata3-praskla', 'propadliste', 'propadliste-praskle', 'kridlo-leve', 'kridlo-stredni', 'kridlo-prave', 'kridlo-horni', 'kridlo-prostredni', 'kridlo-dolni', 'sud0', 'sud1', 'sud2', 'sud-zapaleny', 'kotva', 'retezove-kolo', 'kovadlina', 'zelezna-truhla', 'rucni-pumpa', 'sklad-prachu', 'dulni-vozik', 'petrolejka', 'zamek', 'pojistny-ventil', 'klika-vyhybky', 'brana', 'zelezo', 'svacina', 'mazivo', 'olej-na-panty', 'vydreva', 'bedna-ze-skladu', 'barvici-cocka', 'sud-na-kare', 'kapka-kyseliny', 'scena-chodby', 'mise-vyska-chodby', 'dum-rysovna', 'dum-brasnarstvi', 'dum-rysovna-sirka', 'dum-brasnarstvi-sirka', 'detail-rysovna', 'detail-brasnarstvi', 'npc-vyhybkarka', 'npc-posel', 'parni-kladivo', 'stafetovy-kolik', 'raketnice', 'zavazi-na-lane', 'zavazi-male', 'zavora', 'propadliste3', 'propadliste3-praskle'];
@@ -12,7 +12,7 @@ export const OBLASTI = [
     // panel: suroviny na panelu mise [která, ikona z mockupu]; bez něj se vypíší ty z vynos · sirka, vyska: pozadí misí · svetlo: barva, která prosvítá zdola prasklým dnem · bagr a boss: kde na pozadí stojí [x, y, velikost]
     panel: [['med', 'r-med'], ['zelezo', 'r-kov'], ['Krystal', 'r-krystal']], // tři jako na mockupu, i když krystal přijde až později
     vzhled: { sirka: 'scena', vyska: 'mise-vyska', svetlo: '#7fefe6', skala: SKALA, bagr: { sirka: [1215, 226, 1], vyska: [480, 262, 1] }, boss: { sirka: [1458, 500, .47], vyska: [660, 640] } },
-    // hudba: skladby v misích se střídají · mapa: na mapě dolu · tezka: v těžkých misích a tvrdých slojích, bez ní hraje společná · souboj: se strážním strojem, bez ní hraje ta pro těžké mise · smycky: [taktů, úderů za minutu] skladeb, které oblast přinesla · nahrada: co hraje, dokud nahrávka chybí
+    // hudba: tři skladby v misích jdou po sobě (zvuk.mjs, rada) a dohromady mají asi šest minut · mapa: na mapě dolu · tezka: v těžkých misích a tvrdých slojích, bez ní hraje společná · souboj: se strážním strojem, bez ní hraje ta pro těžké mise · smycky: [taktů, úderů za minutu] skladeb, které oblast přinesla · nahrada: co hraje, dokud nahrávka chybí
     hudba: { mise: ['mise1', 'mise2', 'mise3'], mapa: 'hlavni', tezka: 'tezka', souboj: 'boj1', smycky: { boj1: [56, 112] }, nahrada: { boj1: 'tezka' } },
     // zvuky: co oblast přinesla, zvlášť do misí a do městečka, jméno: [kolik nahrávek, hlasitost]. Rozbalí se, až je potřebuje mise nebo městečko, i v pozdější oblasti; bez řádku nic nepřibylo.
     // konec oblasti po porážce jejího strážního stroje: krátký text k obrazu (motiv: jméno čtvercového obrázku pro šířku i výšku · malba: dvě malby <jméno>-sirka a -vyska · bez obojího malby menu-konec-<číslo> a -vyska), slovo ze zámku, nadpis karty, a co řekne mapa, když je hotové úplně všechno
@@ -21,7 +21,7 @@ export const OBLASTI = [
     zvonik: { uBrany: 'U brány dole něco stojí. Je to veliké a nechce to nikoho pustit.', potom: 'Krystalová brána je otevřená. Za ní rezaví staré chodby a v nich leží železo.' } },
   { cislo: 2, jmeno: 'Rezavé chodby', mise: MISE2, mapa: MAPA2, nakupy: NAKUPY2, zakazky: ZAKAZKY2, mestecko: MESTECKO2, obrazky: OBRAZKY2, vynos: { zelezo: 8, med: 4 }, lampy: { kolik: 10, kov: 'zelezo' }, nabijeni: 6, // nabijeni: po kolika tazích přijede výtahem kus nářadí
     vzhled: { sirka: 'scena-chodby', vyska: 'mise-vyska-chodby', svetlo: '#ffb56a', skala: SKALA, bagr: { sirka: [1215, 226, 1], vyska: [403, 218, .8] }, boss: { sirka: [1458, 500, .47], vyska: [560, 522] } },
-    hudba: { mise: ['rezave1', 'rezave2'], mapa: 'mapa2', tezka: 'tezka', souboj: 'boj2', smycky: { rezave1: [48, 100], rezave2: [48, 112], mapa2: [48, 104], boj2: [64, 132] }, nahrada: { rezave1: 'mise1', rezave2: 'mise3', mapa2: 'hlavni', boj2: 'tezka' } },
+    hudba: { mise: ['rezave1', 'rezave2', 'mise2'], mapa: 'mapa2', tezka: 'tezka', souboj: 'boj2', smycky: { rezave1: [48, 100], rezave2: [48, 112], mapa2: [48, 104], boj2: [64, 132] }, nahrada: { rezave1: 'mise1', rezave2: 'mise3', mapa2: 'hlavni', boj2: 'tezka' } },
     zvuky: { mise: { sklouz: [3, .35], vrata: [2, .65], naboj: [2, .45], knot: [2, .55], sud: [2, .8], vozik: [2, .45], ventil: [2, .55], sklad: [2, .5], pojistka: [2, .5], splneno: [2, .6], otoceni: [2, .5], olej: [2, .45], kyselina: [2, .5], cocka: [2, .5], kara: [2, .5], vraceni: [2, .5] } },
     konec: { text: 'Za poslední závorou visel kabát vrátného. Dvacet let si pro něj nikdo nepřišel.', slovo: 'Za', nadpis: 'REZAVÉ CHODBY JSOU TVOJE', cela: 'Obě oblasti máš hotové na sto procent' },
     zvonik: { uBrany: 'Závory povolily, ale brána drží. Někdo ji hlídá.', potom: 'Zámečník zhasl. Rezavé chodby jsou tvoje.' } },
@@ -35,6 +35,8 @@ export const OBLASTI = [
 ];
 // Zóny, které se teprve vyrábějí, přidají jen nástroje a testy (HLUBINY_ZONY=1, viz priprava.mjs). Hra je nevidí.
 { const v = OBLASTI.at(-1); for (const { obrazkyMesta, ...r } of ZONY_NAVIC) if (r.mise.length && jeZapnuta(r)) { const z = { ...obrazZony(r), ...r }; if (obrazkyMesta) z.obrazky = [...new Set([...(z.obrazky ?? []), ...obrazkyMesta])]; OBLASTI.push({ ...v, mapa: undefined, mestecko: undefined, tajne: undefined, obrazky: undefined, lampy: undefined, ...z, vzhled: { ...v.vzhled, ...z.vzhled }, konec: { ...v.konec, ...z.konec } }); } }
+
+pridejNahravky(OBLASTI); // co přibylo nahrávací dávkou
 
 // ---------- otázky na tabulku ----------
 // Hlavní cesta jsou mise bez štol a bez překreslených (R1…). Kde oblast začíná a končí, se nepíše, plyne to z jejích misí.

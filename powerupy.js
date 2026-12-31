@@ -43,7 +43,7 @@ export const NASTAVCE = {
   vyhybka: { jm: 'Výhybka', sVrtakem: true, popis: 'Dvojice s vrtákem objede věc ve skále a jede dál.' }, // mění všechny dvojice, ve kterých je vrták
   zar: { jm: 'Žár', sNalozi: true, popis: 'Skála po dvojici s náloží dostane příští tah další ránu.' }, // mění všechny dvojice, ve kterých je nálož
   zhavehejno: { jm: 'Žhavé hejno', dvojice: 'kanarek+sonar', popis: 'Skála po kanárkách ze sonaru dostane příští tah další ránu.' },
-
+  zkrat: { jm: 'Svářecí zkrat', dvojice: 'blesk+blesk', popis: 'Dva blesky stáhnou až osm power-upů na jednu hromádku.' },
   propad: { jm: 'Boční propad', dvojice: 'naloz+naloz', cilem: 'strana', popis: 'Dvě nálože vybuchnou třikrát do strany.' },
 };
 // Části bagru ve Strojovně, jak jdou za sebou. Do které nákup patří, říká jeho pole rada; nová část = nový řádek tady, nová řada = jméno do rady. Nákup, který nikam nepatří, ukáže Strojovna v Dalších dílech.

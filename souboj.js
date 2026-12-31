@@ -1,8 +1,10 @@
 // Obraz souboje se strážním strojem: stroj po dílech, výdrž, odpočty, cíle úderů na desce, střely a pády dílů. Pravidla jsou v boss.mjs.
 // Díly leží na společném plátně 1152 × 768 a místa vypsal nastroje/bossove.py. kloub = bod, kolem kterého se díl pohybuje; poradi = co se kreslí dřív.
-import * as BO from './boss.js'; import { vetaOdvety } from './reci.js'; import { PODOBA as MECH } from './duelmech.js'; import { PODOBA as VYTRUSNIK } from './duelvytrusnik.js'; import { PODOBA as MINCIR } from './duelmincir.js'; import { PODOBA as DREVORUBEC } from './dueldrevorubec.js'; import { PODOBY_KRMENI } from './krmeni.js'; import { UMI, vytvorSchopnosti } from './schopnosti.js';
+import * as BO from './boss.js'; import { DAVKA } from './davka.js'; import { vetaOdvety } from './reci.js'; import { PODOBA as MECH } from './duelmech.js'; import { PODOBA as VYTRUSNIK } from './duelvytrusnik.js'; import { PODOBA as MINCIR } from './duelmincir.js'; import { PODOBA as DREVORUBEC } from './dueldrevorubec.js'; import { PODOBY_KRMENI } from './krmeni.js'; import { UMI, vytvorSchopnosti } from './schopnosti.js';
 export const PLATNO = [1152, 768];
 // zvuky každého stroje: máchnutí, dopad úderu podle zvláštnosti a co má jen on; ostatní je společné. Nahrávky jsou ve zvuk.mjs.
+// Vlastní zvuky prvních strážců z nahrávací dávky. Dokud nejsou nahrané, hrají ty z PODOBY.
+const VLASTNI = { zavornik: { porazka: 'zavPorazka' }, zamecnik: { porazka: 'zamPorazka' }, vydrevnik: { mach: 'vydrMach', dlan: 'vydrDlan', hrabne: 'vydrHrabne', kryto: 'vydrKryto', porazka: 'vydrPorazka' }, brodic: { mach: 'brodMach', lepidlo: 'brodLepidlo', bodnuti: 'brodBodnuti', kryto: 'brodKryto', porazka: 'brodPorazka' } };
 export const ZVUKY_BOJE = { strela: 'bossStrela', zasah: 'bossZasah', padDilu: 'bossPad', porazka: 'bossZhasne' };
 // Jak se části strážce jmenují a co o nich hra říká. Klíče leva, prava, prilba a srdce znamenají jen místo v souboji (vlevo, vpravo, kryt a co je pod ním), hráč vidí jen tyhle texty. Kdo nemá ruce ani přilbu, má v PODOBY vlastní casti.
 // jm: u odpočtu úderu · kratce: totéž, když je úderů víc · dole: [nadpis, věta], když část upadne · cil: úkol v panelu cíle · drzi: věta po prohře, když kryt ještě stojí · krystal: věta po prohře, když je hlava dole, ale srdce ještě kryje krystal · karta: konec textu na kartě souboje · jak, nadpisy, popisky: vlastní karta celá, když má strážce vlastní pravidla
@@ -41,6 +43,7 @@ export const PODOBY = {
   ...PODOBY_KRMENI, // Nakrm ho k prasknutí, zóny 11 až 15
   mech: MECH, vytrusnik: VYTRUSNIK, mincir: MINCIR, drevorubec: DREVORUBEC, // Kdo dřív: každý má řádek ve vlastním souboru hra/duel….mjs
 };
+for (const [klic, q] of Object.entries(VLASTNI)) for (const [co, n] of Object.entries(q)) if (DAVKA.zvuky[n]) PODOBY[klic].zvuky[co] = n;
 export const BARVY_KRYSTALU = { 0: '#4aa3ff', 1: '#45d483', 2: '#ffc93d', 4: '#ff5a5f' }; // podle barvy kamene
 // Věta po prohře, stejná pro všechny strážce. Platí první, která sedí: nespadl žádný díl · kryt ještě drží · srdce kryje krystal · kolik zásahů chybělo.
 export function vetaProhry(jmeno, b, odveta = false) { const C = PODOBY[b.klic].casti, n = b.dily.srdce.hp, konec = BO.DILY.every((d) => BO.zije(b, d)) ? 'Nepřišel o žádný díl.' : BO.zije(b, 'prilba') ? C.prilba.drzi : BO.krystal(b, 'srdce') ? C.srdce.krystal : `K výhře ${n === 1 ? 'chyběl 1 zásah' : n < 5 ? `chyběly ${n} zásahy` : `chybělo ${n} zásahů`} do srdce.`; return odveta ? `${vetaOdvety(jmeno)} ${konec}` : `${jmeno} dál hlídá bránu. ${konec}`; }

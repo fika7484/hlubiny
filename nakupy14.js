@@ -1,5 +1,65 @@
-// zóna 14 ještě není ve hře
-export const MISTROVSKE14 = [];
-export const NAKUPY14 = {};
-export const ZAKAZKY14 = [];
-export const ZAKAZKY14_NOVE = [];
+// Co v městečku přinese čtrnáctá oblast, Magnetová dutina: nákupy a zakázky. Význam polí je popsaný v nakupy2.mjs a nakupy3.mjs, pole ceka v nakupy4.mjs. Zapojuje ho řádek zóny v priprava.mjs. Texty jsou od továrny Texty (docs/navrh/texty-nakupy-14.md).
+// Pole dum, plan, po, zdarma a cena patří plánu (docs/navrh/nakupy.json): mění se tam a shodu hlídá node nastroje/tovarna-nakupu.mjs 14 kontrola. Místa v části ureky jsou změřená na malbách.
+export const NAKUPY14 = {
+  magnetarna1: { dum: 'magnetarna', plan: '418', cena: { magnetit: 2, kobalt: 1 }, da: { naradi: { podkova: 1 } },
+    jmeno: ['Magnetárna', 'Magnetárnu'], popis: 'Dostaneš podkovu. Přitáhne power-upy v jedné řadě o pole, kam ukážeš.', dar: ['Magnetárna', 'podkova přitáhne power-upy v řadě o pole'],
+    karta: { naradi: 'podkova', ikona: 'podkova', titul: 'PODKOVA', jak: 'Ťukni dole na podkovu a pak dvakrát na pole v řadě, ke kterému mají power-upy popojet.', co: 'Podkova posune každý power-up v řadě o pole k vybranému místu. S kamenem si přitom vymění místo. Tah to nestojí. Těsně k jinému power-upu ho přitáhne jen jednou za misi.', ukazky: ['podkova1'], popisky: ['O POLE K VYBRANÉMU MÍSTU'] } },
+  rameno: { dum: 'strojovna', rada: 'rameno', plan: '422A', treba: ['dvojice1'], cena: { magnetit: 8, kobalt: 4 }, da: { stroj: { rameno: 1 } },
+    jmeno: ['Magnet na rameni', 'Magnet na rameni'], popis: 'Nový power-up se jednou za misi přisune k jinému, když je dělí kámen.', dar: ['Magnet na rameni', 'přitáhne nový power-up k jinému'],
+    karta: { ikona: 'stavba-rameno', titul: 'MAGNET NA RAMENI', jak: 'Funguje sám. Slož power-up tak, aby mezi ním a jiným power-upem byl jediný kámen.', co: 'Nový power-up se hned přisune těsně vedle toho druhého. Pak je můžeš přetáhnout na sebe a máš dvojici. Magnet takhle pomůže jednou za misi.', ukazky: ['rameno'], popisky: ['PŘISUNE SE K DRUHÉMU'] } },
+  'plovouci-most': { plan: '422', cena: { magnetit: 7, kobalt: 3 }, misto: { cast: 'ureky', s: [90, 540, 44], v: [492, 700, 62], obr: 'plovouci-most', kusy: [{ kresli: 'vznaseni' }] }, rika: [['stavba-plovouci-most', 'Pes už je na druhé straně. Ocas má pořád mezi nohama.'], ['stavba-plovouci-most', 'Strážný jde po mostě a nedívá se dolů. Ani nahoru. Má zavřené oči.'], ['stavba-plovouci-most', 'Někdo přivázal most ke stromu. Asi má dneska foukat.'], ['stavba-plovouci-most', 'Tesař nakoukl pod most. Aha, tak proto mu zbyly všechny sloupy.']],
+    jmeno: ['Plovoucí most', 'Plovoucí most'], popis: 'Nad roklí bude most bez lan a sloupů. Lidé po něm chodí po špičkách.', dar: ['Plovoucí most', 'visí nad roklí a nic ho nedrží'],
+    karta: { ikona: 'stavba-plovouci-most', titul: 'PLOVOUCÍ MOST', jak: 'V městečku přejdi k řece, podívej se nad rokli a ťukni na most.', co: 'Rokle je hluboké a úzké údolí. Most nad ní visí ve vzduchu bez lan i bez sloupů. Lidé po něm radši chodí po špičkách.', ukazky: [], obraz: 'mesto-reka', vyrez: [0, 0.3, 1] } },
+  blesk4: { dum: 'strojovna', rada: 'blesk', plan: '423A', po: 'blesk3', zdarma: true, cena: { magnetit: 0 }, da: { stroj: { blesk: 4 } },
+    jmeno: ['Blesk 4', 'Blesk 4'], popis: 'Zasáhne osm skal nebo vrat. Začne u těch, které drží věci.', dar: ['Blesk 4', 'osm skal nebo vrat, nejdřív ty u věcí'],
+    karta: { vznik: true, ikona: 'blesk', titul: 'BLESK 4', jak: 'Blesk skládáš pořád stejně: jednou výměnou dvě trojice.', co: 'Dřív udeřil do pěti skal nebo vrat, teď jich zasáhne osm a každému dá tři rány. Vybírá z celé desky. Začne u skal, které drží věci, a potom bere ty nejtvrdší.', ukazky: ['blesk4'], popisky: ['NEJDŘÍV SKÁLY U VĚCÍ'] } },
+  'nastavec-zkrat': { dum: 'strojovna', rada: 'okenko', plan: '426A', po: 'okenko1', treba: ['blesk1'], cena: { magnetit: 6, kobalt: 3 }, da: { nastavec: 'zkrat' },
+    jmeno: ['Nástavec Svářecí zkrat', 'Nástavec Svářecí zkrat'], popis: 'Dva Blesky stáhnou power-upy z desky na jednu hromádku, nejvýš osm.', dar: ['Svářecí zkrat', 'dva Blesky stáhnou power-upy k sobě'],
+    karta: { ikona: 'stavba-nastavec-zkrat', titul: 'SVÁŘECÍ ZKRAT', jak: 'Dej nástavec do okénka. V misi pak přetáhni Blesk na Blesk.', co: 'Bez nástavce dva Blesky odpálí všechny power-upy na desce. S ním jich stáhnou až osm těsně kolem místa, kde se potkaly. Když na desce žádný jiný není, udeří do deseti skal jako dřív.', ukazky: ['zkrat'], popisky: ['AŽ OSM NA HROMÁDCE'] } },
+  roza: { obrazek: 'portret-roza', dum: 'ubytovna', plan: '429', po: 'ubytovna1', cena: { magnetit: 7, kobalt: 4 }, da: { partak: 'roza' },
+    jmeno: ['Róza', 'Rózu'], popis: 'Parťačka ptáčnice má kanárka. Ten odnese power-up, kam mu ukážeš.', dar: ['Róza', 'její kanárek odnese power-up jinam'],
+    karta: { ikona: 'portret-roza', titul: 'PARŤAČKA RÓZA', jak: 'Spojuj zelené kameny. Až jich bude dvanáct, ťukni na Rózu, pak na power-up a dvakrát na nové pole.', co: 'Kanárek ho odnese kamkoli, kde leží kámen, a vymění je. Nestojí to tah. Jde to nejvýš dvakrát za misi, těsně k jinému power-upu jen jednou. Rózu si vybereš na kartě mise.', ukazky: ['roza'], popisky: ['KANÁREK ODNESE NÁLOŽ'] } },
+  ruzice: { plan: '431', po: 'dlazba', cena: { magnetit: 5, kobalt: 2 }, misto: { cast: 'ureky', s: [1005, 672, 34], v: [556, 1466, 28], obr: 'kompasova-ruzice', kusy: [{ kresli: 'strelka', uhel: { s: 52, v: 88 } }] },
+    jmeno: ['Kompasová růžice', 'Kompasovou růžici'], popis: 'Na dlažbě u řeky se chvěje střelka kompasu.', dar: ['Kompasová růžice', 'střelka kompasu v dlažbě u řeky'],
+    karta: { ikona: 'stavba-ruzice', titul: 'KOMPASOVÁ RŮŽICE', jak: 'Nic dělat nemusíš. V městečku přejdi k řece a najdi na zemi hvězdu z dlažby.', co: 'Růžice je hvězda, jakou mají kompasy. Střelka na ní se pořád chvěje a ukazuje, kam se jí zachce.', ukazky: [], obraz: 'mesto-reka', vyrez: [0, 0.3, 1] } },
+  'kapesni-magnet': { dum: 'magnetarna', plan: '430A', po: 'magnetarna1', cena: { magnetit: 4, kobalt: 2 },
+    jmeno: ['Kapesní magnet', 'Kapesní magnet'], popis: 'Naučíš se vyrábět magnet. Do sloupce dá ob pole až pět kamenů tvé barvy.', dar: ['Kapesní magnet', 'až pět kamenů vybrané barvy do sloupce'],
+    karta: { ikona: 'stavba-kapesni-magnet', titul: 'KAPESNÍ MAGNET', jak: 'Vyrobíš ho na kartě mise nebo v Magnetárně za jeden díl. V misi ťukni na něj, na barvu a dvakrát na sloupec.', co: 'Až pět nejbližších kamenů té barvy se vymění s kameny ve sloupci, vždycky ob jedno pole. Do kratšího sloupce jich přijede míň. Tah to nestojí. Balvanem ani ježkem magnet nehne. Je na jedno použití.', ukazky: ['kapesniMagnet'], popisky: ['AŽ PĚT KAMENŮ OB POLE'] } },
+  'magneticka-hlavice': { dum: 'strojovna', rada: 'vrtak', plan: '436A', po: 'vrtak4', zdarma: true, cena: { magnetit: 0 }, da: { stroj: { hlavice: 1 } },
+    jmeno: ['Magnetická hlavice', 'Magnetickou hlavici'], popis: 'Vrták odtáhne power-up, který má v cestě, až na konec. Nebo ho odpálí.', dar: ['Magnetická hlavice', 'vrták odveze power-up na konec cesty'],
+    karta: { ikona: 'stavba-magneticka-hlavice', titul: 'MAGNETICKÁ HLAVICE', jak: 'Ťukni na vrták, pak v jeho dráze na power-up a vyber, co s ním. Pustíš ho druhým ťuknutím na vrták.', co: 'Buď ho vrták odpálí, jakmile do něj narazí, nebo ho odveze a nechá ležet na konci cesty. U každého vybíráš zvlášť, jinak se odpálí. I odvezenou nálož může hned odpálit jiný výbuch.', ukazky: ['hlavice'], popisky: ['NÁLOŽ DOJEDE AŽ NA KONEC'] } },
+  podkova2: { dum: 'magnetarna', plan: '438', po: 'magnetarna1', cena: { magnetit: 8, kobalt: 4 }, da: { stroj: { podkova: 2 } },
+    jmeno: ['Podkova 2', 'Podkovu 2'], popis: 'Kameny v jedné řadě s ní na jeden tah spadnou do strany místo dolů.', dar: ['Podkova 2', 'kameny v řadě spadnou do strany'], vNavodu: 'magnetarna1',
+    karta: { naradi: 'podkova', ikona: 'podkova', titul: 'PODKOVA 2', jak: 'Ťukni dole na podkovu dvakrát, tím ji otočíš. Pak ťukni dvakrát na tu půlku řady, kam mají kameny spadnout.', co: 'Do konce příštího tahu padají kameny v té řadě do strany. Skála, balvan i ježek je zastaví. Nové přijedou z opačného kraje. Tah to nestojí. Neotočená podkova dál přitahuje power-upy.', ukazky: ['podkova2'], popisky: ['ŘADA SPADNE DO STRANY'] } },
+  hak3: { dum: 'lanovna', plan: '441A', po: 'hak2', cena: { magnetit: 7, kobalt: 4 }, da: { stroj: { hak: 3 } },
+    jmeno: ['Hák 3', 'Hák 3'], popis: 'Hák prohodí dva power-upy, ať leží na desce kdekoli.', dar: ['Hák 3', 'prohodí místa dvou power-upů'], vNavodu: 'lanovna1',
+    karta: { naradi: 'hak', ikona: 'hak', titul: 'HÁK 3', jak: 'Ťukni dole na hák, pak na jeden power-up a nakonec dvakrát na druhý. Tah to nestojí.', co: 'Power-upy si vymění místo a žádný se tím neodpálí. Nemusí ležet blízko sebe. Přenést power-up, kámen nebo sud až o dvě pole umí hák pořád. Balvan ani ježka neuzvedne.', ukazky: ['hak3'], popisky: ['VYMĚNÍ SI MÍSTO'] } },
+  hodinarstvi: { plan: '437A', cena: { magnetit: 5, kobalt: 3 }, misto: { cast: 'ureky', s: [680, 806, 104], v: [266, 1466, 104], obr: 'hodinaruv-vyklad', naKarte: [{ obr: 'npc-hodinar', s: [752, 812, 47], v: [328, 1474, 57] }] }, rika: [['stavba-hodinarstvi', 'Jedny hodiny mají poledne, druhé půlnoc. Hodinář má svačinu.'], ['stavba-hodinarstvi', 'Kukačka vykoukla, podívala se na ostatní hodiny a zase zalezla.'], ['stavba-hodinarstvi', 'Nejhlasitější hodiny mají vždycky pravdu. Aspoň to tvrdí.'], ['stavba-hodinarstvi', 'Tyhle hodiny stojí. Dvakrát denně jdou přesně a ostatní jim závidí.']],
+    jmeno: ['Hodinářův výklad', 'Hodinářův výklad'], popis: 'Hodinář otevře výlohu plnou hodin. Každé ukazují něco jiného.', dar: ['Hodinářův výklad', 'hodiny se v něm hádají, kolik je'],
+    karta: { ikona: 'stavba-hodinarstvi', titul: 'HODINÁŘŮV VÝKLAD', jak: 'V městečku přejdi k řece a ťukni na výlohu u hodináře.', co: 'Ve výloze visí spousta hodin a ani dvoje nejdou stejně. Hádají se spolu, které mají pravdu.', ukazky: [], obraz: 'mesto-reka', vyrez: [0, 0.3, 1] } },
+  zvon3: { dum: 'zvonice', plan: '445A', po: 'zvon2', cena: { magnetit: 7, kobalt: 4 }, da: { stroj: { zvon: 3 } },
+    jmeno: ['Zvon 3', 'Zvon 3'], popis: 'Zvon zopakuje jednu ze tří posledních dvojic. Kterou, to vybereš ty.', dar: ['Zvon 3', 'vybereš si, kterou dvojici zopakuje'], vNavodu: 'zvonice1',
+    karta: { naradi: 'zvon', ikona: 'rucni-zvon', titul: 'ZVON 3', jak: 'Ťukni dole na zvon a vyber jednu ze tří posledních dvojic. Pak ťukni dvakrát na pole desky.', co: 'Vybraná dvojice power-upů se na tom poli odpálí znovu. Dřív zvon uměl zopakovat jen tu úplně poslední. Když jich v misi bylo míň než tři, nabídne jen ty. Zvon pořád stojí tah.', ukazky: ['zvon3'], popisky: ['JEDNA ZE TŘÍ POSLEDNÍCH'] } },
+  poutnik: { obrazek: 'portret-poutnik', plan: '446', cena: { magnetit: 5, kobalt: 2 }, misto: { cast: 'ureky', s: [917, 814, 52], v: [606, 1186, 60], obr: 'poutnik-s-kompasem' }, rika: [['portret-poutnik', 'Jdu na sever. Nebo z něj. Kompas se ještě rozhoduje.'], ['portret-poutnik', 'Byl jsem ve městě, kde mají všichni stejný klobouk. Tenhle není můj.'], ['portret-poutnik', 'Šel jsem týden rovně za nosem. Pak jsem kýchl a odbočil.'], ['portret-poutnik', 'Potkal jsem poutníka a ptal se mě, kudy domů. Teď hledáme dva domy.'], ['portret-poutnik', 'Mapu mám v batohu. Batoh mám tam, kde jsem ho nechal.']],
+    jmeno: ['Poutník s kompasem', 'Poutníka s kompasem'], popis: 'Přijde poutník, který zapomněl, kam šel. V každé oblasti vypráví jinak.', dar: ['Poutník s kompasem', 'zapomněl, kam vlastně šel'],
+    karta: { ikona: 'portret-poutnik', titul: 'POUTNÍK S KOMPASEM', jak: 'V městečku přejdi k řece, najdi poutníka a ťukni na něj.', co: 'Přišel za magnetem a cestou zapomněl, kam měl namířeno. V každé další oblasti ti bude vyprávět o jiné cestě.', ukazky: [], obraz: 'mesto-reka', vyrez: [0, 0.3, 1] } },
+};
+// Zakázky jsou z návrhu zóny (docs/navrh/oblast-14.md), rozdělené jako ve čtvrté. Čísla jsou odhad, dokud je nezměří bot na skutečných misích.
+const vMagnetu = (g) => parseInt(g?.id) >= 417 && parseInt(g.id) <= 448;
+const BEZNE = [
+  { id: 'magnetit100', kdo: 'Tavič', co: 'Vytěž celkem 100 kusů magnetitu.', dily: 2, kdy: '418', splni: (g, m) => m.pocty?.magnetit >= 100 },
+];
+export const ZAKAZKY14_NOVE = [
+  { id: 'balvanosm', kdo: 'Kovářka', co: 'Pošli visutý balvan tak, aby uletěl osm polí naráz.', dily: 1, kdy: '421', splni: (g) => g?.stat.nejLet >= 8 },
+  { id: 'balvanctyri', kdo: 'Strojník', co: 'Rozbij jedním letem balvanu skálu, které zbývají čtyři rány.', dily: 1, kdy: '424', splni: (g) => g?.stat.letemCtyri > 0 },
+  { id: 'letspoje', kdo: 'Hodinář', co: 'Ať po letu balvanu vzniknou dvě spojení.', dily: 1, kdy: '426', splni: (g) => g?.stat.nejLetSpojeni >= 2 },
+  { id: 'jezekpich', kdo: 'Brusič', co: 'Ať stejný ježek dá skále ránu ve třech tazích po sobě.', dily: 1, kdy: '430', splni: (g) => g?.stat.nejPichnuti >= 3 },
+  { id: 'tribalvany', kdo: 'Střelmistrová', co: 'Rozjeď jedním strčením tři balvany za sebou.', dily: 2, kdy: '434', splni: (g) => g?.stat.nejBalvanu >= 2 }, // počítadlo neříká první balvan, jen kolik jich poslal dál
+  { id: 'trijezci', kdo: 'Holubář', co: 'Přiveď v jedné misi k hřebenu tři ježky.', dily: 1, kdy: '437', splni: (g) => g?.stat.jezku >= 3 },
+  { id: 'balvanbez', kdo: 'Učitelka', co: 'Vyhraj misi s balvanem a nepoužij v ní nářadí.', dily: 2, kdy: '440', splni: (g) => !!g?.maBalvany && !g.stat.naradi },
+];
+export const MISTROVSKE14 = [
+  { id: 'mMagnetKanarci', kdo: 'Holubář', co: 'Slož za jednu misi v Magnetové dutině pět kanárků.', splni: (g) => vMagnetu(g) && g.stat.vyrobeno.kanarek >= 5 },
+  { id: 'mMagnetVlny', kdo: 'Učitelka', co: 'Udělej v Magnetové dutině jedním tahem devět spojení po sobě.', splni: (g) => vMagnetu(g) && g.stat.vlna >= 9 },
+].map((z) => ({ dily: 2, kdy: '423', stoji: 'hostinec3', mistr: true, ...z }));
+export const ZAKAZKY14 = [...BEZNE, ...ZAKAZKY14_NOVE, ...MISTROVSKE14];
