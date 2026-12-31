@@ -70,7 +70,9 @@ export function spojil(g, skupiny, tah = []) { const b = g.boss; pricti(g, b.pla
 // Co smetl power-up. Jeden tah jich může smést víc po sobě, proto se kámen po každém výbuchu vybere znovu z celého součtu; do záznamu ho napíše až konecTahu. Nářadí není tah, do břicha nic nepošle a rozběh nezastaví.
 export function smetl(g, pole, powerup, barvy) { const b = g.boss; if (!powerup) { const p = b.plan; if (!p || !SCHOPNOSTI[p.sch].pole) return []; pricti(g, p, pole); return [['ubral', { t: p.t, sm: p.sm }]]; } if (!barvy) return []; pricti(g, b.plan, pole); if (b.spojeno) return []; const q = b.smeteno ??= { t: tretina(g.mistoTahu ?? pole[0]), pocty: [], pred: b.bricho, z: g.mistoTahu ?? pole[0], o: null }; barvy.forEach((c) => { if (c >= 0) q.pocty[c] = (q.pocty[c] ?? 0) + 1; }); const nej = Math.max(0, ...q.pocty.filter(Boolean)); if (!nej) return [];
   const m = [...q.pocty.keys()].filter((c) => q.pocty[c] === nej), barva = m.find((c) => !potka(q.pred, q.t, c).length) ?? m[0]; /* stejně od dvou barev: ta, která se nepotká */ b.bricho = q.pred.map((s) => s.slice()); b.dotek = -1; b.vybuch = q.o = polkni(b, q.t, barva, [q.z]); return []; }
-function polkni(b, t, barva, z) { const o = { ...dopadni(b, b.bricho, t, barva), z }; b.spadlo = true; if (o.zmizely) b.dotek = o.t; if (b.plan) o.sm = b.plan.sm; return o; }
+// Kolik kamenů potkání smazalo a jestli se dotkly jen rohem (Silné pole). Karta po prohře z toho řekne, co vzalo poslední kus desky (Codex, Kovaný potřetí X02).
+const potkani = (o) => ({ jak: 'dotek', kolik: o.zmizely.length + 2 * (o.dal?.length ?? 0), rohem: o.zmizely.slice(1).every(([s, p]) => s !== o.t && p !== o.patro) });
+function polkni(b, t, barva, z) { const o = { ...dopadni(b, b.bricho, t, barva), z }; b.spadlo = true; if (o.zmizely) { b.dotek = o.t; b.stret = potkani(o); } if (b.plan) o.sm = b.plan.sm; return o; }
 // Každé nářadí spustí stejně dlouhé čekání na další kus, i to, které nic nesmete (brus, hák, podkova).
 export const pouzito = (g) => { g.boss.naradi = g.stat.tahu + tempo(g); };
 // Co se spojí jen díky nářadí nebo parťákovi, není tah: do břicha nic nespadne, svítící kameny se ale do obrany počítají.
@@ -103,9 +105,9 @@ export const SCHOPNOSTI = {
   utrhne: { druh: 'ulomi', za: 1, stopka: 22, aspon: 10, cim: true, pole: () => true, nachystej: (g, n) => ({ t: n(3) }) }, // deset kamenů obyčejné spojení nesmete, proto cim
   silne: { druh: 'trva', za: 2, nachystej: (g) => snedeno(g.boss) ? { t: -1 } : null },
   // 15 Kovaný strážce
-
- // stín kladiva: čtverec 3 × 3
-
+  plat: { druh: 'trva', za: 2, kam: (p, t) => t === p.t ? { pryc: 'plat' } : null, nachystej: (g, n) => { const t = volnySloupec(g.boss, n); return t === null ? null : { t }; } },
+  kladivo: { druh: 'ulomi', za: 1, stopka: 6, aspon: 1, pole: (p, i) => tretina(i) === p.t && Math.floor(i / N) >= p.r && Math.floor(i / N) < p.r + 3, nachystej: (g, n) => ({ t: n(3), r: 2 + n(5) }) }, // stín kladiva: čtverec 3 × 3
+  lis: { druh: 'bricho', za: 2, nachystej: (g, n) => jedno(vrchni(g), n), dopad: (b, p) => { b.bricho[p.t].pop(); return { t: p.t, patro: p.p, barva: p.c, vyskocil: true }; } },
 };
 const odemcene = (b) => b.schopnosti.filter((_, i) => b.nejvic >= b.od[i]); // co se jednou odemklo, zůstane, i když břicho zase kus vyprázdní
 // Jde proti útoku něco dělat? Aspoň jedno bezpečné spojení musí smést tolik svítících kamenů, aby strážce zbrzdilo.
@@ -122,14 +124,14 @@ export const marna = (b, p) => zakryty(b, p) || (p.sch === 'naklon' && plny(b, p
 const dira = (i) => ({ k: 'b', co: 'dira', n: i });
 function kousni(g, t) { const b = g.boss, roh = rohPro(b.pryc, t), pole = ROHY[roh]; b.pryc.push(roh); b.praskle = b.praskle.filter((r) => r !== roh); for (const i of pole) g.b[i] = dira(i); return { roh, pole }; }
 // Jak hráčův tah dopadl: obrana, kousnutí, prohra. Za jeden tah přijde hráč nejvýš o jeden roh. Volá to konec tahu i náhled pod prstem (krmeni.mjs), aby se nikdy nerozešly. Vrací, co bylo ohlášené, nebo false, když je po boji.
-export function vyhodnot(g, zaznam) { const b = g.boss; b.kolo++; g.tahy = b.tahu; if (b.smeteno?.o) zaznam('sousto', { ...b.smeteno.o, vybuch: true }); b.smeteno = null; if (porazen(b)) return false; const p = b.plan, dotek = b.dotek >= 0, oddech = () => { b.klid = b.odpocinek[nahoda(b, b.odpocinek.length)]; }; let roh = b.dotek; b.dotek = -1; /* třetina, jejíž roh přijde o život */
+export function vyhodnot(g, zaznam) { const b = g.boss; b.kolo++; g.tahy = b.tahu; if (b.smeteno?.o) zaznam('sousto', { ...b.smeteno.o, vybuch: true }); b.smeteno = null; if (porazen(b)) return false; const p = b.plan, dotek = b.dotek >= 0, oddech = () => { b.klid = b.odpocinek[nahoda(b, b.odpocinek.length)]; }; let roh = b.dotek, vzal = dotek ? b.stret : null; b.dotek = -1; /* třetina, jejíž roh přijde o život */
   b.nejvic = Math.max(b.nejvic, snedeno(b));
   if (p) { const S = SCHOPNOSTI[p.sch], sm = splneno(g, p); p.za--; p.sm = sm; const stoji = S.druh === 'ulomi' && sm >= p.stopka;
     if (stoji || p.za <= 0 || (S.druh === 'bricho' && marna(b, p))) { b.plan = null; oddech();
-      if (S.druh === 'ulomi') { if (stoji || sm >= p.aspon) { const kus = rohPro(b.pryc, p.t), napul = !stoji; zaznam('zastaven', { sch: p.sch, t: p.t, napul, sm }); if (napul && roh < 0) { if (b.praskle.includes(kus)) roh = p.t; else { b.praskle.push(kus); zaznam('praskl', { t: p.t, roh: kus, pole: ROHY[kus] }); } } } else { if (roh < 0) roh = p.t; zaznam('naraz', { sch: p.sch, t: p.t }); } }
-      else if (S.druh === 'bricho') { const o = marna(b, p) ? null : S.dopad(b, p); zaznam(o ? 'zmena' : 'ubranil', { ...p, ...o, sch: p.sch }); if (o?.zmizely && roh < 0) roh = o.t; }
+      if (S.druh === 'ulomi') { if (stoji || sm >= p.aspon) { const kus = rohPro(b.pryc, p.t), napul = !stoji; zaznam('zastaven', { sch: p.sch, t: p.t, napul, sm }); if (napul && roh < 0) { if (b.praskle.includes(kus)) { roh = p.t; vzal = { jak: p.sch }; } else { b.praskle.push(kus); zaznam('praskl', { t: p.t, roh: kus, pole: ROHY[kus] }); } } } else { if (roh < 0) { roh = p.t; vzal = { jak: p.sch }; } zaznam('naraz', { sch: p.sch, t: p.t }); } }
+      else if (S.druh === 'bricho') { const o = marna(b, p) ? null : S.dopad(b, p); zaznam(o ? 'zmena' : 'ubranil', { ...p, ...o, sch: p.sch }); if (o?.zmizely && roh < 0) { roh = o.t; vzal = potkani(o); } }
       else zaznam('skoncila', { sch: p.sch }); } }
-  if (roh >= 0) zaznam('kousnuti', { dotek, ...(p ? { sch: p.sch } : {}), t: roh, ...kousni(g, roh) }); if (prohral(b)) { g.stav = 'prohra'; g.tahy = 0; zaznam('prohra', {}); return false; } return p; }
+  if (roh >= 0) zaznam('kousnuti', { dotek, ...(p ? { sch: p.sch } : {}), t: roh, ...kousni(g, roh) }); if (prohral(b)) { b.vzal = vzal; g.stav = 'prohra'; g.tahy = 0; zaznam('prohra', {}); return false; } return p; }
 // Konec hráčova tahu, až lavina dopadla. zaznam(typ, info) píše do záznamu pro obraz.
 export function konecTahu({ g, nahoda: rnd, powerupy }, zaznam) { const b = g.boss, p = vyhodnot(g, zaznam); if (p === false) return;
   if (!jeBezpecny(g)) zamichej(g, rnd, zaznam);

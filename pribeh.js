@@ -18,4 +18,5 @@ export const zbyva = (n) => n === 0 ? 'Všechny zámky jsou otevřené.' : n ===
 // Za ně patří řeči po jednotlivých misích { po: '65', rec: '…' }, po strážním stroji { po: 'B3', … }. Platí poslední v seznamu, na kterou už došlo, proto se píšou v pořadí hráče a po nich už jen další { po }.
 // Řeč vázaná na první misi oblasti platí od první výhry v té oblasti, i když hráč začal druhou misí a první nechal na potom.
 const doslo = (po, hotovo) => !!hotovo[po] || (/^\d+$/.test(po) && po % 32 === 1 && Object.keys(hotovo).some((id) => parseInt(id) > po && parseInt(id) < +po + 32));
-export const recTed = (rec, hotovo) => !Array.isArray(rec) ? rec : rec.reduce((r, q, i) => !q ? r : q.po ? (doslo(q.po, hotovo) ? q.rec : r) : !i || hotovo[KONCE[i - 1]?.mise] ? q : r, null);
+// stoji = co hráč postavil: řeč s polem nakup přijde až po zaplacení té věci; bez stoji se na to nehledí
+export const recTed = (rec, hotovo, stoji = null) => !Array.isArray(rec) ? rec : rec.reduce((r, q, i) => !q ? r : q.po ? (doslo(q.po, hotovo) && (!q.nakup || !stoji || stoji[q.nakup]) ? q.rec : r) : !i || hotovo[KONCE[i - 1]?.mise] ? q : r, null);

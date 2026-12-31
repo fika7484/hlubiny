@@ -24,5 +24,16 @@ export const HUDBA_ZON = {
     zvuky: { mise: { sliti: [1, 0.45], propal: [2, 0.5], obeh: [1, 0.45], hod: [2, 0.45], kelimekPlny: [1, 0.55], formaPlna: [1, 0.55], zar: [1, 0.45], deka: [1, 0.5], partakOta: [1, 0.55], paprsekSkla: [1, 0.55] }, boj: { nakrmPolkne: [3, 0.35], nakrmDotek: [2, 0.5], nakrmKousnuti: [2, 0.7], nakrmPlny: [1, 0.4], nakrmPosledniRoh: [1, 0.5], nakrmPrecpany: [1, 0.7], horakZhavy: [1, 0.5], horakOhen: [1, 0.55], horakZhasne: [1, 0.45], horakPretaveni: [1, 0.5], horakPorazka: [1, 1.0] } } },
   14: { hudba: { mise: ["magnet1", "plyn1", "magnet2"], mapa: "mapa13", tezka: "magnet2", souboj: "boj14", smycky: { magnet1: [56, 102], magnet2: [64, 116], boj14: [64, 122] }, nahrada: { magnet1: "mise1", magnet2: "tezka", boj14: "tezka", mapa13: "mapa2" } },
     zvuky: { mise: { balvanLeti: [1, 0.45], balvanNarazi: [2, 0.5], balvanNarazSilny: [2, 0.7], balvanCvakne: [1, 0.5], jezekSeKuli: [3, 0.3], jezekPichl: [2, 0.45], jezekVtazen: [1, 0.5], podkova: [1, 0.5], partakRoza: [1, 0.45], kapesniMagnet: [1, 0.45] }, boj: { nakrmPolkne: [3, 0.35], nakrmDotek: [2, 0.5], nakrmKousnuti: [2, 0.7], nakrmPlny: [1, 0.4], nakrmPosledniRoh: [1, 0.5], nakrmPrecpany: [1, 0.7], kralTah: [1, 0.5], kralRoh: [1, 0.55], kralPusti: [1, 0.5], kralPole: [1, 0.5], kralPorazka: [1, 0.75] } } },
+  15: { hudba: { mise: ["pece1", "zula1", "pece2"], mapa: "mapa13", tezka: "pece2", souboj: "boj15", smycky: { pece1: [40, 80], pece2: [56, 108], boj15: [64, 104] }, nahrada: { pece1: "mise1", pece2: "tezka", boj15: "tezka", mapa13: "mapa2" } },
+    zvuky: { mise: { pecNakrmena: [1, 0.5], pecPolyka: [3, 0.3], pecVydechne: [1, 0.7], kovadlinaPocet: [1, 0.35], kladivo: [1, 0.8], platOdklouze: [1, 0.45], vznikJadro: [1, 0.6], jadro: [1, 0.6], slito: [1, 0.55], obtisk: [1, 0.5] }, boj: { nakrmPolkne: [3, 0.35], nakrmDotek: [2, 0.5], nakrmKousnuti: [2, 0.7], nakrmPlny: [1, 0.4], nakrmPosledniRoh: [1, 0.5], nakrmPrecpany: [1, 0.7], kovarPlat: [1, 0.5], kovarKladivo: [1, 0.75], kovarZasekne: [1, 0.55], kovarLis: [1, 0.5], kovarPorazka: [1, 0.75] } } },
+
+
+
+
+
+
+
+
+
 
 };

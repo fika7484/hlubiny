@@ -40,10 +40,10 @@ export const UKOLY = { // text a podmínka; ptá se na stav ve chvíli výhry, p
   zaloha: [(u, D, m) => `Vyhraj ${jdeVzitVyrobek(m) ? 'bez výrobku ' : ''}a nech si aspoň ${u.n} ${u.n < 5 ? 'tahy' : 'tahů'}.`, (g, u) => g.tahy >= u.n && (!g.vyrobek || !!g.vyrobek.pujceny)], // s výrobkem se neuzná: Svačina a Výdřeva by úkol koupily za měď
   bezNaradi: [() => 'Vyhraj a nepoužij nářadí.', (g) => !g.stat.naradi],
   dvojice: [(u, D) => `Slož dvojici ${D[u.klic]}.`, (g, u) => (g.stat.dvojic[u.klic] ?? 0) > 0],
-  ruzneDvojice: [(u) => `Slož ${u.n} různé dvojice power-upů.`, (g, u) => Object.keys(g.stat.dvojic).length >= u.n],
+  ruzneDvojice: [(u) => `Slož ${u.n} dvojice power-upů. Stejná se počítá jen jednou.`, (g, u) => Object.keys(g.stat.dvojic).length >= u.n],
   skalTah: [(u) => `Rozbij ${u.n} polí skály jedním tahem.`, (g, u) => g.stat.nejTah >= u.n],
   skalPad: [(u) => `Rozbij ${u.n} ${u.n < 5 ? 'pole' : 'polí'} skály jedním pádem věci.`, (g, u) => g.stat.nejPad >= u.n],
-  nabito: [(u) => u.n > 1 ? `Uvolni ${u.n} věci, když nad nimi čeká power-up.` : 'Uvolni věc, když nad ní čeká power-up.', (g, u) => g.stat.nabito >= u.n],
+  nabito: [(u) => u.n > 1 ? `Uvolni ${u.n} věci, když je nad nimi ve sloupci power-up.` : 'Uvolni věc, když je nad ní ve sloupci power-up.', (g, u) => g.stat.nabito >= u.n],
   bezTypu: [(u) => `Vyhraj a nevyrob ani ${u.t === 'vrtak' ? 'jeden vrták' : u.t === 'naloz' ? 'jednu nálož' : `jednoho kanárka`}.`, (g, u) => !g.stat.vyrobeno[u.t]],
   vyrob: [(u) => `Vyrob ${u.n}× ${JM[u.t]}.`, (g, u) => (g.stat.vyrobeno[u.t] ?? 0) >= u.n],
   vlny: [(u) => `Zahraj tah, po kterém se kameny spojí ${u.n}krát za sebou.`, (g, u) => g.stat.vlna >= u.n],

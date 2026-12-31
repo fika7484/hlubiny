@@ -1,6 +1,6 @@
 // Přehled nálezů: záložky podle druhu, ne podle oblastí. Kreslí se stejnými nástroji jako mise (K), pravidla odměn jsou v tajne.mjs, rekordy soubojů ve vysledek.mjs.
 // Ukazuje jen to, co hráč už má. Co teprve přijde, se neukáže ani prázdným místem, ani počtem; záložka, ve které by nic nebylo, chybí.
-import * as T from './tajne.js'; import { porazene, rekordBoje } from './vysledek.js'; import { sklonuj } from './stavba.js'; import { hlavaStrazce } from './souboj.js';
+import * as T from './tajne.js'; import { porazene, rekordBoje } from './vysledek.js'; import { sklonuj } from './stavba.js'; import { hlavaStrazce } from './souboj.js'; import { ramNalezu } from './bagr.js';
 // Záložka = řádek: co v ní je (polozky), nadpis, veta pod ním a mrizka [sloupců na šířku, na výšku, výška řádku na šířku, na výšku]. Bez mrizky jsou to velké obrázky se jménem.
 // Položka: jm a pod jsou dva řádky textu, co = odměna nebo obr = obrázek, on = právě zvolená, zivy = něco tu čeká, f = co udělá ťuknutí, tlacitko = [nápis, co udělá].
 const zvol = (K, druh, id) => () => { T.postupTajnych(K.stav())[druh] = id; K.uloz(); }, vyber = (K, druh, puvodni) => [[null, ...puvodni], ...T.ziskane(K.stav(), druh).map((d) => [d, T.ODMENY[d].kratce, T.ODMENY[d].obr])].map(([id, jm, obr]) => { const on = T.postupTajnych(K.stav())[druh] === id; return { id, jm, obr, on, f: on ? null : zvol(K, druh, id) }; });
@@ -21,7 +21,7 @@ export function rozvrh(z, n, w, h, V, m = 12) {
   let nej = null; for (let sl = 2; sl <= 9; sl++) { const rad = Math.ceil(Math.max(n, 1) / sl), v = Math.min(250, w / sl, h / rad); if (!nej || v > nej.h) nej = { sl, w: w / sl, h: v, m: 0, na: Math.max(n, 1), stran: 1 }; } return nej; } // velké obrázky se zmenší, aby byly na jedné stránce všechny
 
 export function vytvorNalezy(K) { const { cx, OBR } = K; let zalozka = 'stroj', strana = 0; const chce = (n) => { if (!OBR[n]) K.nactiObr(n); return OBR[n]; };
-  const obrazek = (n, x, y, v) => { const o = chce(n); if (!o) return; const k = v / Math.max(o.width, o.height); K.obr(n, x, y, o.width * k, o.height * k); };
+  const obrazek = (n, x, y, v) => { const o = chce(n); if (!o) return; const [dx, dy, w, h] = ramNalezu(n, o, v); K.obr(n, x + dx, y + dy, w, h); };
   // tajemný stroj zblízka, díly na svých místech jako na náměstí
   function stroj(x, y, w, h, dily) { const o = chce('tajny-stroj'); if (!o) return; const nad = Math.max(0, ...dily.map((q) => { const [, b, c] = T.ODMENY[q.co].misto ?? [0, 1, 0]; return c / 2 - b; })), /* o kolik výšky stroje některý díl přečnívá nahoru, dnes jen komín */ k = Math.min(w / o.width, h / o.height / (1 + nad)), W = o.width * k, H = o.height * k, X = x + (w - W) / 2, Y = y + (h - H * (1 + nad)) / 2 + H * nad; cx.drawImage(o, X, Y, W, H); for (const q of dily) { const { misto: [a, b, c] = [] } = T.ODMENY[q.co]; if (c) K.odmena(q.co, X + a * W, Y + b * H, c * H); } }
   function dlazdice(q, x, y, w, h, v) { const vel = h > 122 * v ? 21 : 18.5; cx.save(); cx.fillStyle = q.on ? 'rgba(16,74,78,.75)' : 'rgba(10,22,36,.8)'; cx.strokeStyle = q.on ? '#5ffcf1' : q.zivy ? '#ffb347' : '#cda05f'; cx.lineWidth = q.on ? 3 : 1.6; cx.beginPath(); cx.roundRect(x, y, w, h, 12); cx.fill(); cx.stroke(); cx.restore(); obrazek(q.obr, x + h * .54, y + h / 2, h * .8);

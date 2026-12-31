@@ -1,4 +1,18 @@
-// zóna 15 ještě není ve hře
-export const KARTY_VYBAVY15 = {};
-export const OBRAZKY_VYBAVY15 = [];
-export const UKAZKY_VYBAVY15 = {};
+// Výbava patnácté oblasti: ukázky ke kartám nákupů (nakupy15.mjs) a karta výrobku. Vlastní soubor má proto, že data vypnuté zóny do balíku nesmějí (nastroje/budouci.mjs, nález Z03).
+export const KARTY_VYBAVY15 = {
+  'vyrobek-obtisk': { ikona: 'obtisk', titul: 'OBTISK', jak: 'V misi ťukni na obtisk, na power-up a na kámen vedle něj. Tah to nestojí.', co: 'Z kamene bude stejný power-up. Přes roh to nejde a Kotel ani Tavicí jádro zkopírovat nejde.', ukazky: ['obtisk'], popisky: ['STEJNÝ HNED VEDLE'] },
+};
+export const OBRAZKY_VYBAVY15 = ['obtisk', 'jadro']; // zatím je kreslí nahrady4.mjs
+export const UKAZKY_VYBAVY15 = {
+  jadro: { dosyp: 523, okno: [1, 1, 7, 6], stroj: { jadro: 1 }, lezi: [[4, 2, 'jadro']], kroky: [['odpal', [2, 4], {barva: 0, na: 2}]], mapa: ['mzcfccmmf', 'zfzfcmyym', 'ycfyyczfz', 'zzyzyzfyf', 'zcmzfcyyz', 'ycmmyymcm', 'kkkkkkkkk', 'kkkkkkkkk', 'zccycyzmy'] },
+  tavirna3: { dosyp: 675, okno: [1, 1, 7, 6], rychle: true, stroj: { tavirna: 3, naloz: 1, prach: 1 }, tvrda: [[4, 5, 2], [5, 5, 2], [6, 5, 2]], kroky: [['slij', [2, 1], [4, 5]], ['odpal', [4, 5]]], mapa: ['fcmczyyfy', 'mmczcmymm', 'cbcfcfmcy', 'mfzyffyzy', 'yccycbfyc', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'yzzfycyzy'] },
+  celisti: { dosyp: 896, okno: [2, 2, 5, 6], stroj: { celisti: 1, naloz: 2, prach: 1 }, tvrda: [[3, 5, 2], [4, 5, 3], [5, 5, 2]], kroky: [['odpal', [4, 4]]], mapa: ['ymmffyffz', 'zcmyyfmym', 'fzfcymzyf', 'mccfzccmc', 'cffcbmymc', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'zzfymczfy'] },
+  kanarek4: { dosyp: 133, okno: [1, 1, 7, 6], stroj: { kanarek: 4, kridla: 0 }, tvrda: [[2, 5, 3], [6, 5, 3]], kroky: [['odpal', [2, 4], {cil: 47, cil2: 51}]], mapa: ['ymmccfcfm', 'cymfzyffy', 'zyycqcycf', 'ycyzzfycy', 'zyffcfcfc', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'mfzfcyyzy'] },
+  obtisk: { dosyp: 512, okno: [1, 1, 7, 7], rychle: true, vyrobek: 'obtisk', stroj: { prach: 1 }, kroky: [['vyrobek', {i: [4, 3], kam: 40}], ['tah', [4, 3], [4, 4]]], mapa: ['yyffcyfyf', 'zyzmzccyf', 'fzzcmzmzc', 'mcfyfmyzy', 'zymbczmfz', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'mffmyzfmf'] },
+  buchar: { dosyp: 369, okno: [1, 1, 7, 7], rychle: true, nastavec: 'buchar', kotel: 6, stroj: { kotel: 1, dvojice: 3, kridla: 0 }, kroky: [['kotel', [3, 3]], ['tah', [3, 3], [3, 4]], ['odpal', [2, 7]], ['odpal', [2, 1]]], mapa: ['cyzmymccf', 'zfcfmczmf', 'fqcyffmqy', 'ycymbfzcm', 'yzczfzmym', 'hhhhhhhhh', 'kkkkkkkkk', 'kkkkkkkkk', 'zffmffzcz'] },
+  komora: { dosyp: 182, okno: [0, 1, 9, 7], stroj: { komora: 1, vrtak: 2, tyc: 1, prach: 1, naloz: 1 }, tvrda: [[6, 5, 2], [7, 5, 2], [8, 5, 2]], kroky: [['odpal', [2, 1]]], mapa: ['zzmmcmfzc', 'yzfcmcmyf', 'zuzzqmcby', 'fczymyyfc', 'cfcyycmff', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'ymycfczyc'] },
+  krumpac6: { dosyp: 513, okno: [2, 2, 5, 6], stroj: { krumpac: 6 }, kroky: [['nastroj', 'krumpac', [5, 4], {barva: 2}]], mapa: ['zfcczffcm', 'yczfzzmcc', 'ymfzcmymm', 'mycyyzmfz', 'myfmfmfmf', 'cfyykyzcf', 'kkkkkkkkk', 'kkkkkkkkk', 'cmzcycfym'] },
+  bara2: { dosyp: 211, okno: [0, 1, 9, 8], rychle: true, partak: 'bara', stroj: { bara: 2, prach: 1 }, kroky: [['partak', [4, 2], {kriz: true}], ['odpal', [4, 2]]], mapa: ['zmfymcymc', 'fzzfcyyzf', 'zcfyzffyy', 'fyfcczycy', 'mmcymhhhh', 'hhhhhhhhh', 'kkkkkkkkk', 'kkkkkkkkk', 'cmzccfymy'] },
+  brasna4: { dosyp: 827, okno: [2, 2, 5, 6], stroj: { brasna: 4, krumpac: 1 }, par: ['krumpac', 'brus'], kroky: [['par', [5, 4]]], mapa: ['fmzyfmzyy', 'zfmmcmczc', 'fymzyccmf', 'zfymzyzfy', 'mzfcycmmy', 'zfyckcyfm', 'kkkkkkkkk', 'kkkkkkkkk', 'zyyccfffc'] },
+  jadroSloz: { dosyp: 383, okno: [1, 2, 7, 5], stroj: { sonar: 1, jadro: 1 }, kroky: [['tah', [3, 4], [4, 4]]], mapa: ['cymmfzzfm', 'czmccfcfm', 'ycyyfyzmf', 'czzfmyymc', 'mzmmzmmfm', 'cfmfmzmcf', 'yyfymzfym', 'kkkkkkkkk', 'zzfyfczmz'] },
+};

@@ -154,9 +154,11 @@ const DALSI = [
   { id: 'B14', oblast: 14, po: '448', jmeno: 'Magnetový král', namape: 'Strážní stroj Magnetový král hlídá bránu. Drží pohromadě jen na magnety a má hlad.', hloubka: 4480, tahy: 30, barev: 5, nabijeni: 3, bezVyrobku: true, uci: 'Proti magnetu si šetři power-upy. Nářadí se ti tu vrací dvakrát rychleji.', nahore: 'Magnetový král se přecpal. Magnety mu usnuly dřív než on. Brána je volná.',
     mapa: Array(9).fill('.........'), veci: [],
     boss: { klic: 'kral', druh: 'nakrm', nakrm: { schopnosti: [['utrhne', 0], ['pritazlivost', 3], ['silne', 6]], prvni: 1, odpocinek: [0], pomoc: 26, sila: { utrhne: 22 } } } },
-
+  { id: 'B15', oblast: 15, po: '480', jmeno: 'Kovaný strážce', namape: 'Strážní stroj Kovaný strážce hlídá bránu. Místo rukou má kladiva a má hlad.', hloubka: 4800, tahy: 30, barev: 5, nabijeni: 4, bezVyrobku: true, uci: 'Ve svítícím čtverci smeť kameny. Když strážce zavře sloupec plátem, spojuj jinde.', nahore: 'Kovaný strážce se přecpal a kladiva mu ztěžkla. Brána je volná.',
+    mapa: Array(9).fill('.........'), veci: [],
+    boss: { klic: 'kovar', druh: 'nakrm', nakrm: { schopnosti: [['kladivo', 0], ['plat', 3], ['lis', 6]], prvni: 1, odpocinek: [0], pomoc: 41, sila: { kladivo: 6 } } } },
 ];
-export const NEHOTOVI = []; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá; čekají na kresbu schopností
+export const NEHOTOVI = []; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá, třeba strážce, který čeká na schválení (['B16'])
 export const zonaCela = (b, oblasti = OBLASTI) => { const o = oblasti.find((x) => x.cislo === b.oblast); return !!o && posledniMise(o) === b.po; };
 const smi = (b) => !NEHOTOVI.includes(b.id) && zonaCela(b); BOSSOVE.push(...DALSI.filter(smi));
 export const CHYSTANI = DALSI.filter((b) => !smi(b));

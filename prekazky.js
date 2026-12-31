@@ -3,7 +3,7 @@
 //   klíč: karta má jméno novinka-<klíč>, karta cíle novinka-cil-<typ> · jm: celé jméno · kratce: na dlaždici v návodu, nejvýš 9 znaků · rodina: klíč do RODINY · veta: jedna věta do seznamu, neradí řešení
 //   jen: karta se před misí ukáže jen v oblasti s tímhle číslem (kdo je dál, překážku dávno zná)
 //   mise(m, z): je v misi m? z = mapa mise v jednom řetězci · lezi(m, z): totéž pro seznam, když se karta váže na něco jiného · pole(x, v): je na poli x? v = věc, která na něm leží. Obojí se nepíše u překážek z pole prekazky, ty se poznají samy.
-//   deska: jaká skála z překážky na desce bude, { t: kolik ran, … } · vrstva: obrázek, který se kreslí přes skálu, nebo funkce (skála) => [obrázky odspodu] · podklad: 'hlina' | 'kamen', která skála je pod ní (jinak podle tvrdosti) · obrazky: co má být v paměti
+//   deska: jaká skála z překážky na desce bude, { t: kolik ran, … } · vrstva: obrázek, který se kreslí přes skálu, nebo funkce (skála) => [obrázky odspodu] · podklad: 'hlina' | 'kamen' | 'zadny' (celou se kreslí sama, pod ní je prázdno), která skála je pod ní (jinak podle tvrdosti) · obrazky: co má být v paměti
 //   sloup: true = stojí od zapsaného pole až na dno, každé pole ví, kolik jich stojí (t) a kolikáté je ode dna (patro)
 //   jenNavod: true = karta se před misí sama neukáže, jen v návodu a po podržení prstu
 //   naKameni: true = neleží ve skále, ale na barevném kameni
@@ -74,7 +74,7 @@ function upravPisek(o, m, kde) { jen(o, 't', kde); const t = o.t ?? 1; if (!(Num
 // ---------- žulový kvádr a znělec (zóna 11) ----------
 // prekazky: { kvadr: [[x, y, { w: 4, h: 5, titan: [[0, 1]] }]] }, x a y = levý horní roh, titan = žilky [sloupec, řádek] uvnitř kvádru. Půlení je v jadro.mjs (stipni), obdélníky drží g.kvadry.
 const DILY_VLACKU = ['v', 's'].flatMap((s) => ['kolej', 'vozik', 'sprahlo'].map((n) => `vlacek-${n}-${s}`)), OBRAZKY_VLACKU = ['ikona-vlacek', 'vlacek-krizovatka', ...DILY_VLACKU, ...['konec', 'prerus', 'tunel', 'sipka'].flatMap((n) => ['vlevo', 'vpravo', 'nahore', 'dole'].map((s) => `vlacek-${n}-${s}`))];
-export const IKONA_VLACKU = 'ikona-vlacek', IKONA_KVADRU = 'ikona-kvadr', ZULA = 'zula', ZNELEC = 'znelec', IKONA_DREZINY = 'ikona-drezina', BALVAN = 'visuty-balvan', JEZEK = 'jezek-hrebiky', PEC = 'pec', IKONA_PECE = 'ikona-pec', IKONA_KOVADLINY = 'ikona-kovadlina', IKONA_DVOJCETE = 'ikona-dvojce', IKONA_SKLA = 'ikona-sklo', PATRO = 'patro', SKEBLE = 'skeble', KRAB = 'krab', IKONA_BOJE = 'ikona-boje', KAPKA_KOVU = 'zhava-kapka', KELIMEK = 'kelimek' /* za ním počet ok, pomlčka a kolik jich je plných */, FORMA = 'forma-kolecko', CISLO_FORMY = 'forma-cislo-' /* číslo přes formu kreslí hra */;
+export const IKONA_VLACKU = 'ikona-vlacek', IKONA_KVADRU = 'ikona-kvadr', ZULA = 'zula', ZNELEC = 'znelec', IKONA_DREZINY = 'ikona-drezina', BALVAN = 'visuty-balvan', JEZEK = 'jezek-hrebiky', PEC = 'pec', IKONA_PECE = 'ikona-pec', IKONA_KOVADLINY = 'ikona-kovadlina', IKONA_DVOJCETE = 'ikona-dvojce', IKONA_SKLA = 'ikona-sklo', PATRO = 'patro', SKEBLE = 'skeble', KRAB = 'krab', IKONA_BOJE = 'ikona-boje', IKONA_KOMETY = 'kometa', IKONA_KRATERU = 'krater-dopadu', IKONA_SOUHVEZDI = 'hvezda8-sviti', KAPKA_KOVU = 'zhava-kapka', KELIMEK = 'kelimek' /* za ním počet ok, pomlčka a kolik jich je plných */, FORMA = 'forma-kolecko', CISLO_FORMY = 'forma-cislo-' /* číslo přes formu kreslí hra */;
 // zóna 13: zhavy: [[x, y, číslo]] a zlab: sloupec v misi · prekazky: { kelimek: [[x, y, { oka: 3, plna: 1 }]], forma: [[x, y, { chce: 2 }]] }. Pravidla v jadro.mjs (tec, hod, obeh).
 function upravKelimek(o, m, kde) { const cizi = Object.keys(o).find((k) => !['oka', 'plna'].includes(k)); if (cizi) throw new Error(`${kde}: neznámé pole ${cizi}`); const oka = o.oka ?? 3, plna = o.plna ?? 0; if (![2, 3].includes(oka) || !(plna >= 0 && plna < oka)) throw new Error(`${kde}: kelímek má dvě nebo tři oka a aspoň jedno prázdné`); return { oka, plna }; }
 function upravPec(o, m, kde) { const cizi = Object.keys(o).find((k) => k !== 'barva'); if (cizi) throw new Error(`${kde}: neznámé pole ${cizi}`); if (o.barva !== undefined && !(Number.isInteger(o.barva) && o.barva >= 0 && o.barva < (m.barev ?? 5))) throw new Error(`${kde}: pec nezná barvu ${o.barva}`); return {}; }
@@ -82,6 +82,12 @@ const BARVA_KAMENU = [['modrý', 'modré', 'modrých'], ['zelený', 'zelené', '
 function upravFormu(o, m, kde) { const cizi = Object.keys(o).find((k) => k !== 'chce'); if (cizi) throw new Error(`${kde}: neznámé pole ${cizi}`); if (!(o.chce >= 1 && o.chce <= 9)) throw new Error(`${kde}: forma potřebuje chce 1 až 9`); return { chybi: o.chce, chce: o.chce }; } // znělec: prekazky: { znelec: [[x, y], …] } a v misi osa: 's' (svislá, přes pátý sloupec) nebo 'v' (vodorovná, přes pátou řadu)
 function upravSkeble(o, m, kde) { const cizi = Object.keys(o).find((k) => !['n', 'zbyva', 'ruda'].includes(k)); if (cizi) throw new Error(`${kde}: neznámé pole ${cizi}`); if (!(o.n >= 3 && o.n <= 12)) throw new Error(`${kde}: číslo škeble je tři až dvanáct`); if (o.zbyva !== undefined && !(o.zbyva >= 3 && o.zbyva <= o.n)) throw new Error(`${kde}: načatá škeble smí mít tři až ${o.n}`); return { n: o.n, zbyva: o.zbyva ?? o.n, ...naklad(o, m, kde) }; }
 function upravKraba(o, m, kde) { const cizi = Object.keys(o).find((k) => k !== 'ruda'); if (cizi) throw new Error(`${kde}: neznámé pole ${cizi}`); return naklad(o, m, kde); }
+// ---------- odrážeč, kamenná růže a šálivé světlo (zóna 19) ----------
+// Odrážeč: paprsek: sloupec, kterým světlo padá shora, a odrazece: [[x, y, sklon 1 doprava | -1 doleva], …] na volných polích, nejvýš dva (vicOdrazecu: true pustí víc odrážečů i růží). Růže: prekazky: { ruze: [[x, y, { listky: 1 až 3 }]] }, bez údaje dva lístky.
+// Šálivé světlo: svity: [[x, y, { w, h, barvy: [a, b], dilky: 3 až 6 }], …], levý horní roh, 2 × 3 až 3 × 3 (výjimečně 4 × 4), nejvýš dvě. Pravidla v pravidla19.mjs, kresba ve svetlo.mjs.
+export const OBRAZKY_DZBANU = ['dzban0', 'dzban1', 'dzban2'], OBRAZKY_POKLOPU = ['poklop2x2', 'poklop3x2', 'poklop3x3'], IKONA_POKLOPU = 'poklop2x2'; // zóna 20
+export const ODRAZEC = 'odrazec', RUZE = 'kamenna-ruze-rozkvet', IKONA_SVETLA = 'ikona-svetlo', obrRuze = (x) => { const max = Math.min(3, x.max ?? 3); return x.t > 0 || max === 2 ? `kamenna-ruze${max}-${max - x.t}` : 'kamenna-ruze-rozkvet'; }; // růže a kolik lístků už je otevřených
+function upravRuzi(o, m, kde) { const cizi = Object.keys(o).find((k) => k !== 'listky'); if (cizi) throw new Error(`${kde}: neznámé pole ${cizi}`); const t = o.listky ?? 2; if (![1, 2, 3].includes(t)) throw new Error(`${kde}: růže má jeden až tři lístky`); return { t }; }
 const naklad = (o, m, kde) => { if (!o.ruda) return {}; if (!m.rudy?.[0]) throw new Error(`${kde}: s rudou uvnitř musí mít mise pole rudy`); return { ruda: o.ruda, kov: m.rudy[0] }; }; // kolik hlavní suroviny mise schovává
 function upravPatro(o, m, kde) { const cizi = Object.keys(o).find((k) => !['w', 'cislo'].includes(k)); if (cizi) throw new Error(`${kde}: neznámé pole ${cizi}`); if (!(o.w >= 1 && o.w <= 5)) throw new Error(`${kde}: patro má šířku jedno až pět polí`); if (![2, 3, 4, 5].includes(o.cislo)) throw new Error(`${kde}: číslo patra je dva až pět`); return { t: o.cislo }; }
 function upravKvadr(o, m, kde) { const cizi = Object.keys(o).find((k) => !['w', 'h', 'titan'].includes(k)); if (cizi) throw new Error(`${kde}: neznámé pole ${cizi}`); if (!(o.w >= 1 && o.h >= 1 && o.w * o.h >= 2)) throw new Error(`${kde}: kvádr potřebuje rozměry w a h, aspoň dvě pole`); if ((o.titan ?? []).some(([a, b]) => !(a >= 0 && a < o.w && b >= 0 && b < o.h))) throw new Error(`${kde}: žilka titanu leží mimo kvádr`); return {}; }
@@ -106,6 +112,15 @@ function upravKapsu(o, m, kde) { jen(o, 'tlak', kde); const t = o.tlak ?? 3; if 
 export const BUBLINA = 'bublina', IKONA_BUBLINY = 'ikona-bublina';
 export const obrKapsy = (tlak) => `kapsa${tlak}`, PRUDUCH = 'pruduch';
 const kolikDruz = (n, b) => { const j = n === 1 ? 1 : n < 5 ? 2 : 3; return `${n} ${b === undefined ? '' : `${BARVY_DRUZ[b][j]} `}${[, 'drúzu', 'drúzy', 'drúz'][j]}`; };
+
+// ---------- závěj a cihly (zóna 21) ----------
+// zaveje: [[[x, y], …], …], nejvýš tři, každá pět až osm polí, která spolu sousedí stranou. Na začátku na nich smí ležet jen kameny (i na řetězu) a sudy. Cihla vzniká ve hře, do mise se nepíše. Pravidla v zavej.mjs, kresba v zavejobraz.mjs.
+export const CIHLA = 'zavej-cihla', ZAVEJ = 'zavej';
+
+// ---------- skalní skřítek (zóna 21) ----------
+// Nory: prekazky: { nora: [[x, y], …] }, dvě až čtyři, a skritci: [[x, y], …] = ve kterých norách sedí. Nejvýš dva, vicSkritku: true pustí tři. Aspoň jedna nora je prázdná a dvě nory nesousedí. Pravidla v skritek.mjs, kresba ve skritekobraz.mjs.
+// Skřítci mají různé kapuce podle pořadí v zápisu, číslo obrázku je pořadí plus jedna.
+export const SKRITEK = (n) => `skritek${n % 3 + 1}-kouka`, SKRITEK_CHYCENY = (n) => `skritek${n % 3 + 1}-chyceny`;
 
 // ---------- tabulka ----------
 const P = 'mzfcyzfyc', PAD = [P, P], CIL = ['CO MÁŠ UDĚLAT', 'JAK NA TO'];
@@ -396,7 +411,7 @@ export const PREKAZKY = {
       drezinaObe: { dosyp: 711, okno: [1, 2, 8, 5], rychle: true, dreziny: [[2, 5, 1, 0]], kroky: [['tah', [4, 4], [4, 5]]], mapa: ['mffzyzffm', 'ycmzcmyym', 'fcmccfcmy', 'myczffzfy', 'cmyycyffz', 'ff__cffzm', 'zffyfcycy', 'kkkkkkkkk', 'mcyczfyym'] },
     },
     cil: { typ: 'dreziny', obr: IKONA_DREZINY, jm: 'DREZÍNY', delej: 'vyprav', kolik: (n) => `${n} ${n === 1 ? 'drezínu' : n > 1 && n < 5 ? 'drezíny' : 'drezín'}` } },
-  zhavyKov: { jm: 'Žhavý kov', kratce: 'KOV', rodina: 'poradi', veta: 'Propálí se skálou, která nevydrží víc ran, než má číslo.', mise: (m) => !!m.zhavy?.length || !!m.prekazky?.kelimek?.length, pole: (x) => x.k === 'zhavy',
+  zhavyKov: { jm: 'Žhavý kov', obrazky: [KAPKA_KOVU, 'zhava-stopa', 'zlab-kovu', 'zlab-kovu-tece'], kratce: 'KOV', rodina: 'poradi', veta: 'Propálí se skálou, která nevydrží víc ran, než má číslo.', mise: (m) => !!m.zhavy?.length || !!m.prekazky?.kelimek?.length, pole: (x) => x.k === 'zhavy',
     karta: { ikona: KAPKA_KOVU, pomer: .95, titul: 'ŽHAVÝ KOV', nadpisy: ['KTEROU SKÁLOU PROJDE', 'JAK S NÍM HNEŠ'], jak: 'Číslo na kapce je její síla. Dvojka propálí skálu na jednu i dvě rány. Tvrdší ji zastaví. Skálou se číslo nemění.', co: 'Postrč kapku o jedno nebo dvě pole na kteroukoli stranu. Stojí to tah, i když se nic nespojí. Kameny nepropálí, na těch jen leží. Dole odteče a znovu kápne ze žlabu nahoře.', ukazky: ['kovPropal', 'kovObeh'], popisky: ['PROPÁLÍ SE SKÁLOU', 'ODTEČE A KÁPNE SHORA'] },
     ukazky: {
       kovPropal: { dosyp: 293, okno: [2, 2, 5, 6], rychle: true, zlab: 8, zhavy: [[3, 4, 2]], kroky: [['tah', [4, 3], [4, 4]]], mapa: ['ffyzmzymz', 'fyfcfmzyc', 'mcmzyczmm', 'mzcfyymfy', 'yzy_mzmff', 'kkk%hkkkk', 'kkkkkkkkk', 'kkk%%%kkk', 'czfyfzmmm'] },
@@ -408,13 +423,13 @@ export const PREKAZKY = {
       kovSlije: { dosyp: 566, okno: [2, 2, 5, 5], rychle: true, zlab: 8, zhavy: [[2, 5, 1], [5, 5, 2]], kroky: [['tah', [5, 2], [5, 3], {dal: 2}]], mapa: ['ymcfymzmf', 'fyczcmycc', 'cyfyczyym', 'zcczmmzyc', 'myccyfmzz', 'yf_fm_zcf', 'fycmmfmcz', 'kkkkkkkkk', 'yffyfcfcm'] },
       kovSilna: { dosyp: 33, okno: [2, 2, 5, 6], rychle: true, zlab: 8, zhavy: [[2, 5, 1], [5, 5, 1]], kroky: [['tah', [5, 2], [5, 3], {dal: 2}]], mapa: ['cyyzfcmfc', 'zyzzyffzz', 'cmycfyccz', 'ffcmczmzy', 'cmmcyczcy', 'mc_cy_mzc', 'kkkkkkkkk', '%%%%%%%%%', 'cfzmzfccz'] },
     } },
-  kelimek: { jm: 'Kelímek', info: (x, sklonuj) => `Kelímek: přetáhni do něj sousední kámen. Ještě chce ${sklonuj(x.oka - x.plna, 'kámen', 'kameny', 'kamenů')}.`, roztekl: ['kelímek se roztekl', 'Ke kelímku už nemohl přijít žádný kámen, proto se roztekl sám.'], kratce: 'KELÍMEK', rodina: 'poradi', veta: 'Přetáhni do něj sousední kámen a roztaví se.', deska: { t: 1 }, uprav: upravKelimek, bezRudy: true, podklad: 'kamen', vrstva: (x) => [`${KELIMEK}${x.oka}-${x.plna}`],
+  kelimek: { jm: 'Kelímek', obrazky: [`${KELIMEK}2-0`, `${KELIMEK}2-1`, `${KELIMEK}3-0`, `${KELIMEK}3-1`, `${KELIMEK}3-2`], info: (x, sklonuj) => `Kelímek: přetáhni do něj sousední kámen. Ještě chce ${sklonuj(x.oka - x.plna, 'kámen', 'kameny', 'kamenů')}.`, roztekl: ['kelímek se roztekl', 'Ke kelímku už nemohl přijít žádný kámen, proto se roztekl sám.'], kratce: 'KELÍMEK', rodina: 'poradi', veta: 'Přetáhni do něj sousední kámen a roztaví se.', deska: { t: 1 }, uprav: upravKelimek, bezRudy: true, podklad: 'kamen', vrstva: (x) => [`${KELIMEK}${x.oka}-${x.plna}`],
     karta: { ikona: `${KELIMEK}3-1`, pomer: .95, titul: 'KELÍMEK', nadpisy: ['JAK HO NAPLNÍŠ', 'CO Z NĚJ BUDE'], jak: 'Přetáhni do něj kámen z pole vedle, nad ním nebo pod ním. Kámen zmizí a stojí to jeden tah.', co: 'Oko je díra na jeden kámen. Na barvě nezáleží a nic se spojit nemusí. Až budou všechna oka plná, kelímek se rozteče a zbude kapka. Kolik měl ok, takové má číslo. Power-up, duhový ani zmrzlý kámen nebere, a na řetězu taky ne.', ukazky: ['kelimekHod', 'kelimekPlny'], popisky: ['KÁMEN HOĎ DOVNITŘ', 'PLNÝ SE ROZTEČE'] },
     ukazky: {
       kelimekHod: { dosyp: 673, okno: [2, 2, 5, 5], rychle: true, zlab: 8, prekazky: { kelimek: [[4, 6, { oka: 3, plna: 0 }]] }, kroky: [['tah', [5, 4], [6, 4]]], mapa: ['zcyfmczfy', 'zmyfcczcf', 'fczccffyf', 'cmczmfymy', 'ymmfymffz', 'yzffmycmz', 'cmyymfcmc', 'kkkkkkkkk', 'cfcmymycz'] },
       kelimekPlny: { dosyp: 757, okno: [2, 2, 5, 6], rychle: true, zlab: 8, prekazky: { kelimek: [[4, 6, { oka: 2, plna: 1 }]] }, kroky: [['tah', [6, 3], [6, 4]]], mapa: ['fmcfmcmyz', 'yfzzmffym', 'yymfcymcm', 'zyzmcfzfy', 'mmcfmfyfz', 'cfcfmzycm', 'mcyyyccyf', 'kkkkkkkkk', 'yffycyyyf'] },
     } },
-  forma: { jm: 'Forma', info: (x) => `Forma: dotkni se jí žhavým kovem. Ještě chce ${x.chybi}.`, kratce: 'FORMA', rodina: 'poradi', veta: 'Otevře ji jen žhavý kov a ten se v ní spotřebuje.', deska: { t: 1 }, uprav: upravFormu, bezRudy: true, podklad: 'kamen', vrstva: (x) => x.chybi ? [FORMA, `${CISLO_FORMY}${Math.min(9, x.chybi)}`] : [`${FORMA}-plna`],
+  forma: { jm: 'Forma', obrazky: [FORMA, `${FORMA}-plna`, 'odlite-kolecko'], info: (x) => `Forma: dotkni se jí žhavým kovem. Ještě chce ${x.chybi}.`, kratce: 'FORMA', rodina: 'poradi', veta: 'Otevře ji jen žhavý kov a ten se v ní spotřebuje.', deska: { t: 1 }, uprav: upravFormu, bezRudy: true, podklad: 'kamen', vrstva: (x) => x.chybi ? [FORMA, `${CISLO_FORMY}${Math.min(9, x.chybi)}`] : [`${FORMA}-plna`],
     karta: { ikona: FORMA, pomer: .95, titul: 'FORMA', nadpisy: ['CO UDĚLÁŠ', 'KOLIK SI VEZME'], jak: 'Naplň kovem tolik forem, kolik chce cíl. Kapka se musí zastavit vedle formy, nad ní nebo pod ní.', co: 'Číslo říká, kolik kovu ještě chybí. Forma si vezme jen tolik. Zbytek zůstane jako menší kapka. Plnit můžeš i nadvakrát. Plná forma zmizí. Pomůže jen žhavý kov, ani bomba nestačí.', ukazky: ['formaVezme', 'formaCil'], popisky: ['VEZME SI, KOLIK CHCE', 'PLNÁ FORMA ZMIZÍ'] },
     ukazky: {
       formaVezme: { dosyp: 242, okno: [2, 2, 5, 5], rychle: true, zlab: 8, zhavy: [[3, 5, 3]], prekazky: { forma: [[5, 5, { chce: 2 }]] }, kroky: [['tah', [5, 3], [5, 4]]], mapa: ['ymfcmccfc', 'mymyczffz', 'fycmyycyf', 'fzffcffzm', 'zffyfcycy', 'mcy_czfyy', 'mffzmfczz', 'kkkkkkkkk', 'fyzmzyyzc'] },
@@ -422,7 +437,7 @@ export const PREKAZKY = {
     },
     cil: { typ: 'formy', obr: FORMA, jm: 'FORMY', delej: 'naplň', kolik: (n) => `${n} ${n === 1 ? 'formu' : n > 1 && n < 5 ? 'formy' : 'forem'}` } },
   // Zóna 14. Balvany: balvany: [[x, y], …], ježci: jezci: [[x, y], …]. Obojí leží na volných polích, pravidla jsou v jadro.mjs (strc, kutalej).
-  balvan: { jm: 'Visutý balvan', info: (kam) => kam.length ? 'Ťukni, kterým směrem má balvan letět, nebo ho tam potáhni prstem.' : 'Balvan je ze všech stran zavřený. Odkopej mu nejdřív rozlet.', nejde: 'Tady nemá balvan rozlet. Pošli ho nejdřív na druhou stranu.', kratce: 'BALVAN', rodina: 'poradi', veta: 'Strč do něj a poletí rovně, dokud do něčeho nenarazí.', mise: (m) => !!m.balvany?.length, pole: (x) => x.k === 'balvan',
+  balvan: { jm: 'Visutý balvan', obrazky: [BALVAN, 'visuty-balvan-stin'], info: (kam) => kam.length ? 'Ťukni, kterým směrem má balvan letět, nebo ho tam potáhni prstem.' : 'Balvan je ze všech stran zavřený. Odkopej mu nejdřív rozlet.', nejde: 'Tady nemá balvan rozlet. Pošli ho nejdřív na druhou stranu.', kratce: 'BALVAN', rodina: 'poradi', veta: 'Strč do něj a poletí rovně, dokud do něčeho nenarazí.', mise: (m) => !!m.balvany?.length, pole: (x) => x.k === 'balvan',
     karta: { ikona: BALVAN, pomer: .95, titul: 'VISUTÝ BALVAN', nadpisy: ['KAM POLETÍ', 'KOLIK DÁ RAN'], jak: 'Táhni ho prstem nahoru, dolů, doleva nebo doprava. Kameny mu uhnou o pole zpátky, zastaví ho až překážka.', co: 'Skála na konci dostane tolik ran, kolik polí uletěl, nejvýš čtyři. Stojí to jeden tah, i když se nic nespojí. Když ho táhneš do skály hned vedle, jen cvakne a tah ti zůstane.', ukazky: ['balvanLet'], popisky: ['DLOUHÝ LET, VÍC RAN'] },
     ukazky: {
       balvanLet: { dosyp: 387, okno: [1, 2, 7, 5], balvany: [[1, 4]], tvrda: [[6, 4, 5]], kroky: [['tah', [4, 1], [4, 2]]], mapa: ['yczczcmff', 'fmyycymzm', 'mzyccmzmy', 'fcfcmffcc', 'm_zymzkmz', 'czzfyzyff', 'kkkkkkkkk', 'kkkkkkkkk', 'mmymmyzfz'] },
@@ -432,7 +447,7 @@ export const PREKAZKY = {
     ukazky: {
       balvanSkup: { dosyp: 816, okno: [1, 2, 7, 5], balvany: [[1, 4], [5, 4]], tvrda: [[6, 4, 3]], kroky: [['tah', [4, 1], [4, 2]]], mapa: ['fmczfyzmy', 'fcczcffcz', 'ccffyfcmc', 'zmfymyymm', 'f_ymf_kfz', 'yzffmycmz', 'kkkkkkkkk', 'kkkkkkkkk', 'cmyymfcmc'] },
     } },
-  jezek: { jm: 'Ježek z hřebíků', info: 'Ježek: po každém tahu se překulí o pole k místu, kam kámen dotáhneš. Do skály v cestě píchne.', kratce: 'JEŽEK', rodina: 'poradi', veta: 'Po každém tahu se překulí o pole k místu tvého tahu.', mise: (m) => !!m.jezci?.length, pole: (x) => x.k === 'jezek',
+  jezek: { jm: 'Ježek z hřebíků', obrazky: [JEZEK, 'hreben-zuby'], info: 'Ježek: po každém tahu se překulí o pole k místu, kam kámen dotáhneš. Do skály v cestě píchne.', kratce: 'JEŽEK', rodina: 'poradi', veta: 'Po každém tahu se překulí o pole k místu tvého tahu.', mise: (m) => !!m.jezci?.length, pole: (x) => x.k === 'jezek',
     karta: { ikona: JEZEK, pomer: .95, titul: 'JEŽEK Z HŘEBÍKŮ', nadpisy: ['KAM SE PŘEKULÍ', 'CO UDĚLÁ SKÁLE'], jak: 'Po tahu popojde ježek o pole k místu, kam prstem dotáhneš kámen. S ježkem prstem nehneš, píchá.', co: 'Spočítej, kolik polí mu chybí do strany a kolik nahoru nebo dolů. Jde tím směrem, kde mu chybí víc, při shodě do strany. S kamenem si vymění místo. Skále dá jednu ránu a zůstane stát.', ukazky: ['jezekJde', 'jezekPich'], popisky: ['TÁHNEŠ SEM, JDE SEM', 'SKÁLU V CESTĚ PÍCHNE'] },
     ukazky: {
       jezekJde: { dosyp: 108, okno: [2, 2, 5, 5], rychle: true, jezci: [[3, 5]], kroky: [['tah', [3, 6], [4, 6]]], mapa: ['czzyfcyzc', 'zfcffcfyf', 'ccfzmyycz', 'czfzmffmf', 'ffcmzmyff', 'ymy_yzczc', 'kkkkkkkkk', 'kkkkkkkkk', 'mcffzymyz'] },
@@ -442,9 +457,24 @@ export const PREKAZKY = {
     cil: { typ: 'jezci', obr: JEZEK, jm: 'JEŽCI', delej: 'přiveď k hřebenu', kolik: (n) => `${n} ${n === 1 ? 'ježka' : n > 1 && n < 5 ? 'ježky' : 'ježků'}`,
       karta: { ikona: JEZEK, pomer: .95, titul: 'NOVÝ CÍL: JEŽCI K HŘEBENU', nadpisy: ['CO UDĚLAT', 'CO SE POČÍTÁ'], jak: 'Přiveď tolik ježků, kolik chce cíl, k hřebenu. To jsou stříbrné zuby z magnetu na levém okraji desky.', co: 'Jakmile ježek vstoupí do jednoho ze dvou sloupců úplně vlevo, hřeben ho vtáhne a počítá se. Ježka voláš pořád stejně: tím, kam dotáhneš kámen. Ze skály musíš dostat i všechny věci.', ukazky: ['jezekHreben'], popisky: ['HŘEBEN HO VTÁHNE'] } } },
   // Zóna 15. Pec: prekazky: { pec: [[x, y, { barva: 0 až 4 }]] }, x a y = levý horní roh ze čtyř polí, barva jen když začíná nakrmená. Pravidla v jadro.mjs (nakrm, polykej).
-
+  pec: { jm: 'Hladová pec', obrazky: ['pec-zavrena', 'pec-otevrena', 'popel-na-kameni', 'popel-chomac'], info: (p) => p.barva === null ? 'Pec: spoj kameny hned u ní a začne polykat jejich barvu.' : 'Pec polyká tuhle barvu a ta shora nepadá. Jiným spojením u ní barvu změníš.', kratce: 'PEC', rodina: 'poradi', veta: 'Polyká barvu, kterou u ní spojíš. Ta pak shora nepadá.', deska: { t: 1 }, tvar: [2, 2], uprav: upravPec, bezRudy: true, podklad: 'zadny', vrstva: () => [PEC],
+    karta: { ikona: IKONA_PECE, pomer: .95, titul: 'HLADOVÁ PEC', nadpisy: ['ČÍM JI NAKRMÍŠ', 'CO PAK DĚLÁ'], jak: 'Spoj kameny hned vedle pece. Tím ji nakrmíš jejich barvou a ta barva od té chvíle shora nepadá.', co: 'Nakrmením jí jen vybereš barvu. Každý další tah pak spolkne nejbližší kámen té barvy, předem zešedne. Nakrm ji jinou a první zase padá. Power-up ani spojení po pádu nebo po Tavicím jádru ji nenakrmí.', ukazky: ['pecKrmi', 'pecPolyka'], popisky: ['SPOJÍŠ U NÍ, MÁ BARVU', 'KAŽDÝ TAH JEDEN KÁMEN'] },
+    ukazky: {
+      pecKrmi: { dosyp: 235, okno: [2, 2, 6, 5], rychle: true, prekazky: { pec: [[4, 4]] }, kroky: [['tah', [3, 6], [4, 6]]], mapa: ['mcycycymz', 'zcmycyzff', 'yzcmzymmz', 'mzzmffmyf', 'yccz__fyc', 'ycmm__ycz', 'kkkkkkkkk', 'kkkkkkkkk', 'zzmcfzcyf'] },
+      pecPolyka: { dosyp: 567, okno: [2, 2, 6, 5], rychle: true, prekazky: { pec: [[4, 4, { barva: 2 }]] }, kroky: [['tah', [3, 6], [3, 7]]], mapa: ['czyzzfymf', 'zmyfczfcy', 'fcmczffcy', 'cmffmcczf', 'cymz__yfy', 'mfyy__zzc', 'kkkkkkkkk', 'kkkkkkkkk', 'zyccmmcmm'] },
+      pecCil: { dosyp: 848, okno: [2, 2, 6, 5], rychle: true, pruh: 'cil', cile: [{ typ: 'sousta', barva: 4, n: 1 }], prekazky: { pec: [[4, 4, { barva: 4 }]] }, kroky: [['tah', [3, 2], [4, 2]]], mapa: ['zcczyfccz', 'ffmffccyz', 'yfmczfzzm', 'fcyycmymz', 'mzmz__czm', 'fzfz__mcf', 'kkkkkkkkk', 'kkkkkkkkk', 'mzffcmcyy'] },
+    },
+    cil: { typ: 'sousta', obr: IKONA_PECE, jm: 'DO PECE', delej: 'ať pec spolkne', kolik: (n, b) => { const k = n === 1 ? 0 : n > 1 && n < 5 ? 1 : 2; return `${n} ${b === undefined ? '' : `${BARVA_KAMENU[b][k]} `}${['kámen', 'kameny', 'kamenů'][k]}`; }, barevny: (b) => ({ obr: OBR_KAMENU[b], jm: 'DO PECE' }),
+      karta: { ikona: IKONA_PECE, pomer: .95, titul: 'NOVÝ CÍL: NAKRM PEC', nadpisy: ['CO UDĚLÁŠ', 'CO SE POČÍTÁ'], jak: 'Pec musí spolknout tolik kamenů od každé barvy, kolik chce cíl mise. V cíli jsou vždycky dvě barvy.', co: 'Nakrm ji jednou barvou a potom druhou, na pořadí nezáleží. Počítají se jen kameny, které pec spolkne sama. Ty, které u ní spojíš, ne. Ze skály musíš dostat i všechny věci.', ukazky: ['pecCil'], popisky: ['SPOLKNUTÝ SE POČÍTÁ'] } } },
   // Kovadlina: kovadliny: [[x, y], …], levý horní roh z devíti polí. Je to podklad, na polích smí ležet kameny i skála. Pravidla v jadro.mjs (hromadka, kovej).
-
+  kovadlina: { jm: 'Kovadlina', obrazky: ['kovadlina-deska', 'kovadlina-cislo', 'vykovany-plat', IKONA_KOVADLINY], hotovo: 'PLÁT!', kratce: 'KOVADLINA', rodina: 'poradi', veta: 'Nech na ní ležet pět kamenů stejné barvy.', mise: (m) => !!m.kovadliny?.length, pole: () => false,
+    karta: { ikona: IKONA_KOVADLINY, pomer: .95, titul: 'KOVADLINA', nadpisy: ['CO NA NI NASTŘÁDÁŠ', 'KDY UDEŘÍ KLADIVO'], jak: 'Nastřádej na kovadlině aspoň pět kamenů jedné barvy. Nemusí být u sebe. Když je spojíš, zmizí, tak spojuj kolem nich.', co: 'Kameny počítej, až se po tahu zastaví. Na rámu sleduj počet kamenů. Je jich pět stejné barvy? Kladivo smete všechny kameny z kovadliny, vykove plát a skále na ní i hned vedle dá tři rány.', ukazky: ['kovadlinaUder'], popisky: ['PĚT STEJNÝCH A RÁNA'] },
+    ukazky: {
+      kovadlinaUder: { dosyp: 192, okno: [2, 2, 5, 6], rychle: true, kovadliny: [[3, 3]], kroky: [['tah', [4, 2], [5, 2]]], mapa: ['ycmymfccf', 'czmyczmfz', 'mczzyzzyc', 'zmczyyfmm', 'fcmfzmmzy', 'ymymzzcmz', 'kkkkkkkkk', 'kkkkkkkkk', 'mfzcfmczy'] },
+      platCil: { dosyp: 677, okno: [2, 2, 5, 6], rychle: true, pruh: 'cil', cile: [{ typ: 'platy', n: 1 }], kovadliny: [[3, 3]], kroky: [['tah', [5, 5], [5, 6]]], mapa: ['ffzzmmzcz', 'ycmmyfzmm', 'zzmzfyymf', 'cczyyfmcm', 'zmzzmymyc', 'ccfyymzzm', 'kkkkkkkkk', 'kkkkkkkkk', 'zmfyyzmzf'] },
+    },
+    cil: { typ: 'platy', obr: 'vykovany-plat' /* nahoře se počítají pláty; kovadlina s kameny by se pletla s číslem na desce */, jm: 'PLÁTY', delej: 'vykovej', kolik: (n) => `${n} ${n === 1 ? 'plát' : n > 1 && n < 5 ? 'pláty' : 'plátů'}`,
+      karta: { ikona: IKONA_KOVADLINY, pomer: .95, titul: 'NOVÝ CÍL: VYKOVEJ PLÁTY', nadpisy: ['CO UDĚLÁŠ', 'CO SE POČÍTÁ'], jak: 'Vykovej tolik plátů, kolik chce cíl mise. Za každý úder kladiva máš jeden.', co: 'Na barvě nezáleží, jen těch pět kamenů musí být stejných. Šest nebo sedm dá pořád jen jeden plát a jedna kovadlina udeří nejvýš jednou za tah. Ze skály musíš dostat i všechny věci.', ukazky: ['platCil'], popisky: ['JEDEN ÚDER, JEDEN PLÁT'] } } },
   // Zóna 17. Škeble: prekazky: { skeble: [[x, y, { n: 7, zbyva: 4, ruda: 3 }]] }, zbyva jen když začíná načatá, ruda = kolik hlavní suroviny je uvnitř. Pravidla v jadro.mjs (odecti).
 
   // Krab poustevník: prekazky: { krab: [[x, y, { ruda: 2 }]] }. Bóje je v g.boje, síť v jadro.mjs (sit).
@@ -471,9 +501,28 @@ export const PREKAZKY = {
     ukazky: {
       vlacekKriz: { dosyp: 706, okno: [2, 1, 5, 6], rychle: true, koleje: [[2, 3, 5, 'v'], [4, 1, 6, 's']], kroky: [['tah', [3, 3], [3, 4]], ['tah', [3, 4], [4, 4]]], mapa: ['fzfyzymzm', 'mcmccfzzc', 'czfzmcycf', 'mfzccmmzm', 'fyccfcmcm', 'yymfyzzmy', 'fzzfmyzzc', 'kkkkkkkkk', 'cmzycfmzm'] },
     } },
+  // Zóna 18. Kometa: komety: [{ draha: [[x, y], …], kde: 0 }], tři až šest stanovišť v pořadí letu, dohromady nejvýš šest. Stanoviště je značka na poli, místo nezabírá. Pravidla v pravidla18.mjs.
+
+  // Souhvězdí: souhvezdi: [{ hvezdy: [[x, y], …], cary: [[0, 1], …] }], tři až pět hvězd, cary = které hvězdy spojuje čára (jinak dokola). Nejvýš dvě v misi.
+
+  // Zóna 20. Kamenný poklop: poklopy: [{ x, y, w, h, ram: [x, y, šířka, výška], vyklenek: [x, y]? }], levé horní rohy, 2 × 2, 3 × 2 nebo 3 × 3, nejvýš dva. Leží nad deskou, co je pod ním, píše mapa jako vždycky. Pravidla v poklop.mjs, kresba v poklopobraz.mjs.
+
+  // Křehký džbán: dzbany: [[x, y, { druh: 0 až 2 }?], …], nejvýš tři (vicDzbanu: true pustí víc), a police: [[x, y, šířka], …], řádek, na který mají dojet. Cíl dzbany je povinný. Pravidla v dzban.mjs, kresba v dzbanobraz.mjs.
+
   // Dvojče za sklem: dvojce: { okno: [x, y], sirka, vyska, skla: [[x, y, { znacek: 1 až 3 }]] }, x a y = levý horní roh, velikost 3 × 4, 4 × 3 nebo 4 × 4. Je to podklad jako kovadlina. Pravidla v jadro.mjs (dvojnici, dvojiTah).
 
   // druhá karta k témuž: přijde s první misí, která chce sklo rozbít
+
+  // Zóna 19. Odrážeč: paprsek a odrazece v misi, růže v prekazky. Pravidla v pravidla19.mjs (paprsek, posvit).
+
+
+  // Šálivé světlo: svity v misi. Je to podklad jako kovadlina, na polích smí ležet kameny i skála. Pravidla v pravidla19.mjs (seSvetlem, zhasniDilky).
+
+
+
+  // Karta o plné noře se ukáže, až jsou v misi tři skřítci. V seznamu Co je v misi stačí dva.
+
+  // Cihla je skála, která vzniká až ve hře (řádek kreslí její obrázek). Karta se ukáže, když je v misi poprvé závěj i skřítek.
 
   brouk: { jm: 'Brouk v jantaru', kratce: 'BROUK', rodina: 'poradi', veta: 'První spojení ho obarví, druhé stejné barvy ho pustí.', obrazky: [BROUK, 'brouk-leti', ...[0, 1, 2, 3, 4].map(BROUK_BARVA)], deska: { t: 1 }, uprav: upravBrouka, bezRudy: true, podklad: 'kamen', vrstva: (x) => [x.barva === undefined ? BROUK : BROUK_BARVA(x.barva)],
     karta: { ikona: BROUK_BARVA(0), pomer: .95, titul: 'BROUK V JANTARU', nadpisy: ['JAK BROUKA PUSTÍŠ', 'KDYŽ PŘIJDE JINÁ BARVA'], jak: 'U brouka v jantaru spoj kameny. Brouk dostane jejich barvu. Spoj vedle něj stejnou barvu znovu a odletí.', co: 'Jiná barva ho přebarví, jen když ji spojíš ty. Na velikosti spojení nezáleží. Power-up, sud i pád věci pustí brouka hned, i bez barvy. Nářadí ani rány parťáků na něj neplatí.', ukazky: ['broukObarvi', 'broukPusti'], popisky: ['PRVNÍ SPOJENÍ HO OBARVÍ', 'STEJNÁ BARVA HO PUSTÍ'] },
@@ -543,7 +592,7 @@ export const PRVEK = Object.fromEntries(SEZNAM.flatMap(([k, p]) => [[karta(k), {
 // Druhy cílů: obr a jm do panelu, ukol(5) = „proraz 5 vrat“, co(5) = „5 vrat“, ruda = surovina. Cíl může být každá surovina a co přinesla překážka.
 // Cíl jen na jednu barvu (dnes drúzy, { typ: 'druzy', n: 3, barva: 0 }) má vlastní obrázek i jméno, proto se obrazovky ptají na popisCile(cíl), ne přímo na CILE[typ].
 // věta po prohře: „Ještě musíš rozbít 1 drúzu.“ z rozkazu „rozbij 1 drúzu“. Nový cíl sem přidá svůj infinitiv, hlídá to vety-cilu.test.mjs.
-const INFINITIVY = { vytluč: 'vytlouct', proraz: 'prorazit', odpal: 'odpálit', rozbij: 'rozbít', rozsviť: 'rozsvítit', otevři: 'otevřít', zavři: 'zavřít', spal: 'spálit', spusť: 'spustit', vyplav: 'vyplavit', rozlom: 'rozlomit', rozezni: 'rozeznít', vyprav: 'vypravit', naplň: 'naplnit', přiveď: 'přivést', vykovej: 'vykovat', chyť: 'chytit', pusť: 'pustit', odkryj: 'odkrýt' };
+const INFINITIVY = { vytluč: 'vytlouct', proraz: 'prorazit', odpal: 'odpálit', rozbij: 'rozbít', rozsviť: 'rozsvítit', otevři: 'otevřít', zavři: 'zavřít', spal: 'spálit', spusť: 'spustit', vyplav: 'vyplavit', rozlom: 'rozlomit', rozezni: 'rozeznít', vyprav: 'vypravit', naplň: 'naplnit', přiveď: 'přivést', vykovej: 'vykovat', chyť: 'chytit', pusť: 'pustit', odkryj: 'odkrýt', dones: 'donést', dostav: 'dostavět', nech: 'nechat', vyhlub: 'vyhloubit', vyčerpej: 'vyčerpat', zaklapni: 'zaklapnout' };
 export const chybiDoCile = (c, n) => { const [prvni, ...dal] = popisCile(c).ukol(n).split(' '); return prvni === 'ať' ? `Ještě musí ${dal.join(' ').replace('spolkne', 'spolknout')}` : `Ještě musíš ${INFINITIVY[prvni]} ${dal.join(' ')}`; };
 export const popisCile = (c) => { const p = CILE[c.typ], b = c.barva; if (c.tlak) return { ...p, obr: obrKapsy(c.tlak) }; /* kapsa v cíli má tolik dílků jako na desce */ return b === undefined ? p : { ...p, ...p.barevny?.(b), ukol: (n) => p.ukol(n, b), co: (n) => p.co(n, b) }; };
 export const CILE = { ...Object.fromEntries(KOVY.map((k) => { const s = SUROVINY[k], co = (n) => `${n} ${s.koho}`; return [k, { obr: s.obr, jm: s.jm.toUpperCase(), ruda: true, ukol: (n) => `vytluč ${co(n)}`, co }]; })), ...Object.fromEntries(SEZNAM.filter(([, p]) => p.cil?.kolik).map(([, { cil: c }]) => [c.typ, { obr: c.obr, jm: c.jm, ukol: (n, b) => `${c.delej} ${c.kolik(n, b)}`, co: c.kolik, ...(c.barevny ? { barevny: c.barevny } : {}) }])) };

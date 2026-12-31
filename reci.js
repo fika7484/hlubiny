@@ -24,6 +24,8 @@ export const VETY = {
     cela: 'Všech třináct oblastí máš hotových na sto procent' },
   14: { uBrany: 'Všechno tu táhne k sobě. Jen od brány tě bude někdo posílat pryč.', potom: 'Magnetová dutina je tvoje. Za bránou jsou pece vyšší než moje věž. A všechny studené.',
     cela: 'Všech čtrnáct oblastí máš hotových na sto procent' },
+  15: { uBrany: 'Dole je všechno vyhaslé a opuštěné. Až na jednoho. Ten je u brány.', potom: 'Pece obrů jsou tvoje. Skála za bránou je černá a leskne se jako zrcadlo. Učesej se.',
+    cela: 'Všech patnáct oblastí máš hotových na sto procent' },
 };
 // Prohraná odveta se strážcem, kterého už hráč jednou porazil: místo „dál hlídá bránu“.
 export const vetaOdvety = (jmeno) => `Tentokrát má navrch ${jmeno}. Brána zůstává otevřená.`;
@@ -43,6 +45,7 @@ export const BRANA_OTEVRENA = {
   384: 'Kolejová brána je otevřená. Kolejník už ji nehlídá.',
   416: 'Rubínová brána je otevřená. Hořák už ji nehlídá.',
   448: 'Magnetová brána je otevřená. Magnetový král už ji nehlídá.',
+  480: 'Brána pecí je otevřená. Kovaný strážce už ji nehlídá.',
 };
 export const RECI = [
   // 4. oblast
@@ -270,6 +273,28 @@ export const RECI = [
   { po: 'B14', kdo: 'ucitelka', rec: '„Kdo otevře, už ji…“ Ji, to je brána. Teď mi ještě dlužíte sloveso!' },
   { po: 'B14', kdo: 'strazny', rec: 'Krumpáč nikdo nezahodí jen tak. Já bych utíkal taky.' },
   { po: 'B14', kdo: 'hornik', rec: 'Třicet čísel. Tolik nás chodilo na jednu směnu.' },
+  // 15. oblast (docs/navrh/texty-oblast-15.md)
+  { po: '449', kdo: 'vez', rec: 'V pecích nic není. Jen popel. A popel je nuda, o popelu už nemluvme.' },
+  { po: '449', kdo: 'strazny', rec: 'Když je v peci zhasnuto, oběd nebude. Pojď nahoru.' },
+  { po: '449', kdo: 'tavirna', rec: 'Wolfram se taví ze všech kovů nejhůř. Dal jsem ho do pece a on se tam jen ohřál.' },
+  { po: '452', kdo: 'hostinec', rec: 'Ta pec polyká jeden kámen za druhým a nikdy si nestěžuje. Takového hosta bych chtěl.' },
+  { po: '454', kdo: 'ucitelka', rec: 'Zvoník o popelu mluvit nechce. Tak o něm děti píšou sloh.' },
+  { po: '456', kdo: 'sklenik', rec: 'Popel je na záhon výborný. Rajčata po něm rostou jako divá, jen trochu kašlou.' },
+  { po: '459', kdo: 'kovarna', rec: 'Kovadlina je stůl, na kterém kladivo tluče do železa. Svačinu na ní nenechávej.' },
+  { po: '466', kdo: 'vez', rec: 'Znak brány? Ten je přece na všem. Třeba na… Počkej, ono mě něco napadne.' },
+  { po: '466', kdo: 'hornik', rec: 'To pečetidlo poznávám. A teď si radši ukousnu rohlíku.' },
+  { po: '467', kdo: 'strazny', rec: 'Co leželo v popelu, to mělo v popelu zůstat.' },
+  { po: '468', kdo: 'ucitelka', rec: 'Na čem všem ten znak je? Obešla jsem městečko dvakrát a je tu jen na bráně.' },
+  { po: '470', kdo: 'kutil', rec: 'Mám kladivo, které se zvedne samo. Teď ho ještě naučit, kdy nespadnout.' },
+  { po: '473', kdo: 'kovarna', nakup: 'nocni-smena', rec: 'V noci kladivo tluče tišeji. Aspoň ho o to prosím.' },
+  { po: '478', kdo: 'matous', nakup: 'silomer', rec: 'Na siloměru jsem zazvonil malíčkem. Teď hledáme, kam odletěl zvonek.' },
+  { po: '479', kdo: 'vez', rec: 'Obroušené rydlo? Nejspíš bylo moc dlouhé, tak ho zkrátili. Dál bych to neřešil.' },
+  { po: '479', kdo: 'strazny', rec: 'Je to poslední pec. Lepší místo na otočení bagru už nenajdeš.' },
+  { po: '480', kdo: 'ucitelka', rec: 'Zvoník rydlo neřeší. Já zase neřeším, že má svetr naruby.' },
+  { po: 'B15', kdo: 'vez', rec: 'Deset. Na podpis jsem býval pyšný. Na tenhle už ne.' },
+  { po: 'B15', kdo: 'ucitelka', rec: 'Na rozkazu je podepsaný Zvoník. I Horník. Všichni, kterých jsem se jako malá ptala!' },
+  { po: 'B15', kdo: 'strazny', rec: 'Ano, podepsal jsem. Měli jsme důvod a nebyl malý.' },
+  { po: 'B15', kdo: 'hornik', rec: 'Jo. Podepsal jsem taky.' },
 ];
 // Věta na začátek nové oblasti: platí od její první mise, dokud dotyčný neřekne něco z ní. Nikdo tak nemluví o tom, co bylo o oblast výš. Smí platit kdekoli, proto v ní nesmí být nic z příběhu ani z jedné oblasti.
 export const NEUTRALNI = {
@@ -284,6 +309,8 @@ export const NEUTRALNI = {
   lamparna: 'Knoty mám zastřižené. U mě se na rozdíl od Prachárny smějí zapálit.',
   lampar: 'Lampy zhasínám po jedné a každé popřeju dobrou noc. Je to slušnost.', // na ulici, dokud nemá Lampárnu
   vodarna: 'Dneska nikde nic nekape. Stejně chodím a poslouchám.',
+  matous: 'Dneska jsem zvedl jen lžíci. Zato pětkrát a s polévkou.',
+  sklenik: 'Zalito mám, vypleto mám. Teď už jen koukám, jak to roste.',
   ledovna: 'Zavírej za sebou. Teplo je drahé a zima taky.',
   hostinec: 'Polévka je horká a židle volná. Víc ke štěstí nevařím.',
   ucitelka: 'Nové patro, nový sešit. Ten starý je už popsaný i na deskách.',

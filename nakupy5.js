@@ -29,7 +29,7 @@ export const NAKUPY5 = {
   hadice2: { dum: 'vodarna', plan: '138A', po: 'vodarna1', cena: { cin: 8, med: 4 }, da: { stroj: { hadice: 2 } },
     jmeno: ['Hadice 2', 'Hadici 2'], popis: 'Hadice spojí pět skal a uhasí zapálený sud, přes který teče.', dar: ['Hadice 2', 'spojí pět skal a hasí'], vNavodu: 'vodarna1',
     karta: { naradi: 'hadice', ikona: 'hadice', titul: 'HADICE 2', jak: 'Hadici používáš pořád stejně, dvěma ťuknutími na suchou skálu.', co: 'Proud spojí pět skal vedle sebe. Když teče přes zapálený sud, uhasí mu knot.', ukazky: ['hadice2'], popisky: ['PĚT SKAL NAJEDNOU'] } },
-  'nepromokavy-prach': { dum: 'strojovna', rada: 'naloz', plan: '147A', po: 'naloz2', zdarma: true, cena: { cin: 0, med: 0 }, da: { stroj: { nepromokavy: 1 } },
+  'nepromokavy-prach': { iTema: 'mokryPrach', dum: 'strojovna', rada: 'naloz', plan: '147A', po: 'naloz2', zdarma: true, cena: { cin: 0, med: 0 }, da: { stroj: { nepromokavy: 1 } },
     jmeno: ['Nepromokavý prach', 'Nepromokavý prach'], popis: 'Nálož vybuchne i ve vodě a pod hladinou dosáhne o pole dál.', dar: ['Nepromokavý prach', 'nálož funguje i pod vodou'],
     karta: { ikona: 'naloz', titul: 'NEPROMOKAVÝ PRACH', jak: 'Funguje sám. Nálož skládáš pořád stejně: tvar L nebo T.', co: 'Nálož vybuchne i ve vodě a zasáhne tam čtverec 5 × 5 polí kromě čtyř rohů. Bombě, dynamitu ani sudu to nepomůže.', ukazky: ['nepromokavy'], popisky: ['VÝBUCH POD HLADINOU'] } },
   tesarna2: { dum: 'tesarna', plan: '150', po: 'tesarna1', cena: { cin: 8, med: 4 }, da: { stroj: { tesarna: 2 } },

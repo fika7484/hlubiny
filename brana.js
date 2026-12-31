@@ -23,6 +23,9 @@ export function dilek(malba, i) {
   const bod = (u, q) => { const r = (od + krok * (j + u)) * Math.PI / 180; return [x + (rx + q) * Math.cos(r), y + (ry + q) * Math.sin(r)]; };
   return { rohy: [bod(.12, p), bod(.88, p), bod(.88, -p), bod(.12, -p)], stred: bod(.5, 0) };
 }
+// Světlo, které v pozadí mise pomalu sílí a slábne: malba → [vrstva, výřez v podílu obrázku, kde vůbec něco je, střed síly, o kolik se mění]. Vrstva je na černé nebo průhledná a přičítá se.
+export const SVETLA = { 'scena-pece': ['svetlo-pece-sirka', [.08, 0, .3, .55], .3, .22], 'mise-vyska-pece': ['svetlo-pece-vyska', [0, 0, 1, .36], .5, .4] };
+export function kresliSvetlo(cx, malba, obr, t) { const [n, [a, b, c, d], sila, zmena] = SVETLA[malba] ?? [null, []], o = n && obr[n]; if (!o) return; cx.save(); cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = sila + zmena * Math.sin(t * .45); cx.drawImage(o, o.width * a, o.height * b, o.width * c, o.height * d, o.width * a, o.height * b, o.width * c, o.height * d); cx.restore(); }
 export function kresliDilky(cx, malba, kolik, t) {
   const velka = !!ZBLIZKA[malba]; if (!(velka || OBLOUKY[malba]) || !(kolik > 0)) return; const z = velka ? 58 : OBLOUKY[malba][4] * 4; cx.save();
   for (let i = 0; i < Math.min(kolik, DILKU); i++) { const { rohy, stred: [x, y] } = dilek(malba, i), v = Math.sin(t * 1.6 + i); cx.globalCompositeOperation = velka ? 'multiply' : 'source-over'; cx.fillStyle = velka ? '#38dcd4' : `rgba(50,235,225,${.86 + .08 * v})`; cx.beginPath(); rohy.forEach((q, n) => cx[n ? 'lineTo' : 'moveTo'](...q)); cx.closePath(); cx.fill(); if (velka) { cx.globalCompositeOperation = 'lighter'; cx.fillStyle = `rgba(20,130,125,${.4 + .08 * v})`; cx.fill(); } // zblízka zůstane vidět kresba kamene
