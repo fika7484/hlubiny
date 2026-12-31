@@ -1,6 +1,6 @@
 // Obraz souboje se strážním strojem: stroj po dílech, výdrž, odpočty, cíle úderů na desce, střely a pády dílů. Pravidla jsou v boss.mjs.
 // Díly leží na společném plátně 1152 × 768 a místa vypsal nastroje/bossove.py. kloub = bod, kolem kterého se díl pohybuje; poradi = co se kreslí dřív.
-import * as BO from './boss.js'; import { vetaOdvety } from './reci.js'; import { PODOBA as MECH } from './duelmech.js'; import { PODOBA as VYTRUSNIK } from './duelvytrusnik.js'; import { PODOBA as MINCIR } from './duelmincir.js'; import { PODOBA as DREVORUBEC } from './dueldrevorubec.js'; import { UMI, vytvorSchopnosti } from './schopnosti.js';
+import * as BO from './boss.js'; import { vetaOdvety } from './reci.js'; import { PODOBA as MECH } from './duelmech.js'; import { PODOBA as VYTRUSNIK } from './duelvytrusnik.js'; import { PODOBA as MINCIR } from './duelmincir.js'; import { PODOBA as DREVORUBEC } from './dueldrevorubec.js'; import { PODOBY_KRMENI } from './krmeni.js'; import { UMI, vytvorSchopnosti } from './schopnosti.js';
 export const PLATNO = [1152, 768];
 // zvuky každého stroje: máchnutí, dopad úderu podle zvláštnosti a co má jen on; ostatní je společné. Nahrávky jsou ve zvuk.mjs.
 export const ZVUKY_BOJE = { strela: 'bossStrela', zasah: 'bossZasah', padDilu: 'bossPad', porazka: 'bossZhasne' };
@@ -38,6 +38,7 @@ export const PODOBY = {
     stred: 588, nohy: 610, sirka: 1016, mista: { leva: [117, 270], prava: [776, 303], prilba: [470, 103], oci: [522, 202], srdce: [487, 274], telo: [131, 153] }, terc: { leva: [230, 345], prava: [888, 382], prilba: [576, 140], srdce: [582, 400] }, kloub: { leva: [330, 300], prava: [800, 320] }, lista: { leva: [210, 190], prava: [930, 240], prilba: [576, 40], srdce: [582, 560] },
     barvy: { leva: '#4aa3ff', prava: '#ffc93d', prilba: '#45d483', srdce: '#ff5a5f' },
     krystaly: { leva: ['krystalmodry', [148, 267], 'znakmodry', [212, 317], 'krystalmodrypraskly', [149, 269]], prava: ['krystalzluty', [809, 305], 'znakzluty', [864, 351], 'krystalzlutypraskly', [809, 305]], prilba: ['krystalzeleny', [503, 69], 'znakzeleny', [548, 100], 'krystalzelenypraskly', [503, 69]], srdce: ['krystalcerveny', [492, 366], 'znakcerveny', [545, 443], 'krystalcervenypraskly', [493, 370]] } },
+  ...PODOBY_KRMENI, // Nakrm ho k prasknutí, zóny 11 až 15
   mech: MECH, vytrusnik: VYTRUSNIK, mincir: MINCIR, drevorubec: DREVORUBEC, // Kdo dřív: každý má řádek ve vlastním souboru hra/duel….mjs
 };
 export const BARVY_KRYSTALU = { 0: '#4aa3ff', 1: '#45d483', 2: '#ffc93d', 4: '#ff5a5f' }; // podle barvy kamene

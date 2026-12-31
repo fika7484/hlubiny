@@ -1,10 +1,19 @@
 // Strážní stroje na konci oblastí: data a pravidla souboje podle docs/navrh/bossove.md. Bez obrazu. Jádro (jadro.mjs) sem hlásí střely a konce tahů, stav boje leží v g.boss.
 // Stroj stojí nad deskou. Co hráč spojí nebo smete, vystřelí nahoru do dílu nad sebou: sloupce 0–2 levá ruka, 3–5 střed (přilba, pod ní srdce), 6–8 pravá ruka. Chybějící ruka pustí střely na střed.
 import * as D from './kdodriv.js'; // souboje typu Kdo dřív mají vlastní pravidla, tady se jen rozhodne, koho se volání jádra týká
+import * as KRMENI from './nakrm.js'; // Nakrm ho k prasknutí, zóny 11 až 15
 import { OBLASTI, posledniMise } from './oblasti.js'; // jen kvůli tomu, který strážce už smí ke hráči; oblasti.mjs o strážcích nesmí vědět, jinak se moduly zatočí v kruhu
 const N = 9, C = (i) => i % N, skala = (x) => x?.k === 's', kamen = (x) => x?.k === 'g';
+// Další druhy soubojů: klíč = b.druh, hodnota = modul s pravidly. Každý umí novy, klon, porazen, spojil, smetl, zacatekTahu, konecTahu a cena.
+const DRUHY_SOUBOJU = { nakrm: KRMENI }, jiny = (b) => DRUHY_SOUBOJU[b?.druh];
+export const spojil = (g, ...x) => jiny(g.boss).spojil(g, ...x), smetl = (g, ...x) => jiny(g.boss).smetl(g, ...x); 
+export const omezStroj = (def, stroj) => jiny(def)?.omezStroj?.(stroj) ?? stroj; // co stroj v tomhle druhu souboje neumí; platí na startu i po návratu do rozehraného
+export const pouzito = (g) => jiny(g.boss)?.pouzito?.(g), spojiloNaradi = (g, pole) => jiny(g.boss).spojiloNaradi(g, pole); // nářadí a parťák: čekání na další kus · co se díky nim spojilo
+export const naradiZa = (g) => jiny(g.boss)?.naradiZa?.(g); // druh souboje smí mít vlastní čekání na nářadí
+export const tvarDynamitu = (g, i) => jiny(g.boss)?.tvarDynamitu?.(i); // druh souboje smí dynamitu dát jiný tvar
+// co hráč sám spojil (skupiny, bez laviny) · co smetl power-up nebo nářadí. Vrací, co zapsat pro obraz: [[typ, info], …]
 export const STROP = 20, ZASYPU = 12, ZA_SUD = 6, ZA_KANARKA = 3; // nejvíc střel z jednoho tahu · nejvíc polí zasypaných strojem naráz · síla výbuchu sudu a kanárka, který letí na stroj
-export const DILY = ['leva', 'prilba', 'srdce', 'prava'], V_DESCE = ['zavora', 'noha', 'dlan']; // V_DESCE: co smí strážce nechat stát v desce (pole { k: 'b', co, n })
+export const DILY = ['leva', 'prilba', 'srdce', 'prava'], V_DESCE = ['zavora', 'noha', 'dlan', 'dira']; // V_DESCE: co smí strážce nechat stát v desce (pole { k: 'b', co, n })
 
 // Zvláštnosti: každá je samostatná část a boss si je jen vybere v datech. plan vybere cíl předem (svítí celou dobu), uder ho provede a vrátí změněná pole.
 // p = { g, nahoda() → 0–1, drzaky() → pole skal, které drží věci, novaSkala(zvlast) }
@@ -132,8 +141,24 @@ const DALSI = [
   { id: 'B10', oblast: 10, po: '320', jmeno: 'Dřevorubec', namape: 'Strážní stroj Dřevorubec hlídá bránu. Pilou odřezává lávku přes propast.', hloubka: 3200, tahy: 30, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Bráníš tři díly visuté lávky. Je to jediná cesta dál.', nahore: 'Dřevorubec se opřel o pilu a zkameněl. Brána je volná.',
     mapa: Array(9).fill('.........'), veci: [],
     boss: { klic: 'drevorubec', duel: { strazce: [66, 79, 66], brani: [30, 30, 30], sila: { rez: 3, velkyRez: 8 }, kazda: 3, novaHned: true, pozornost: .5, nahrada: .5, schopnosti: ['rez', 'dvojtah', 'velkyRez'] } } },
+  // Nakrm ho k prasknutí: hráč plní strážci břicho. schopnosti = [která, od kolika kamenů v břiše], prvni = po kolikátém tahu poprvé něco ohlásí, odpocinek = kolik tahů potom oddechuje, pokaždé jedno z těch čísel, sila = kolik svítících kamenů útok zastaví, pomoc = v kolika případech ze sta přijde po útoku pomocná schopnost, jinak hned další útok. nabijeni = za kolik tahů se vrátí nářadí (Hořák 4, ostatní 6): u pozdních bran se výbava hráčů liší hlavně nářadím. Pravidla v nakrm.mjs, měří nastroje/strazce-hraci.mjs.
+  { id: 'B11', oblast: 11, po: '352', jmeno: 'Žulový beran', namape: 'Strážní stroj Žulový beran hlídá bránu. Má hlad a prázdné břicho.', hloubka: 3520, tahy: 30, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Barvu i místo v břiše vybíráš spojením. Dva stejné se tam nesmí dotknout.', nahore: 'Beran se přecpal, sedl si a usnul. Brána je volná.',
+    mapa: Array(9).fill('.........'), veci: [],
+    boss: { klic: 'beran', druh: 'nakrm', nakrm: { schopnosti: [['rozbeh', 0]], prvni: 2, odpocinek: [0, 0, 1], sila: { rozbeh: 10 } } } },
+  { id: 'B12', oblast: 12, po: '384', jmeno: 'Kolejník', namape: 'Strážní stroj Kolejník hlídá bránu. Jezdí na vozíku a má hlad.', hloubka: 3840, tahy: 30, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Hlídej svítící řadu. Kámen v břiše umí Kolejník převézt do vedlejšího sloupce.', nahore: 'Kolejník se přecpal a usnul rovnou na vozíku. Brána je volná.',
+    mapa: Array(9).fill('.........'), veci: [],
+    boss: { klic: 'kolejnik', druh: 'nakrm', nakrm: { schopnosti: [['prujezd', 0], ['vyhybka', 3], ['naklon', 6]], prvni: 1, odpocinek: [0], pomoc: 50, sila: { prujezd: 5 } } } },
+  { id: 'B13', oblast: 13, po: '416', jmeno: 'Hořák', namape: 'Strážní stroj Hořák hlídá bránu. V dlaních mu hoří oheň a v břiše má prázdno.', hloubka: 4160, tahy: 30, barev: 5, nabijeni: 4, bezVyrobku: true, uci: 'Hlídej hořící kameny. V břiše umí Hořák rozžhavit sloupec a co tam spadne, shoří.', nahore: 'Hořák se přecpal a ohně v dlaních mu zhasly. Brána je volná.',
+    mapa: Array(9).fill('.........'), veci: [],
+    boss: { klic: 'horak', druh: 'nakrm', nakrm: { schopnosti: [['ohen', 0], ['zhavy', 3], ['pretaveni', 6]], prvni: 1, odpocinek: [0], pomoc: 25, sila: { ohen: 3 } } } },
+  { id: 'B14', oblast: 14, po: '448', jmeno: 'Magnetový král', namape: 'Strážní stroj Magnetový král hlídá bránu. Drží pohromadě jen na magnety a má hlad.', hloubka: 4480, tahy: 30, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Proti magnetu se počítá každý smetený kámen, ať leží kdekoli.', nahore: 'Magnetový král se přecpal. Magnety mu usnuly dřív než on. Brána je volná.',
+    mapa: Array(9).fill('.........'), veci: [],
+    boss: { klic: 'kral', druh: 'nakrm', nakrm: { schopnosti: [['utrhne', 0], ['pritazlivost', 3], ['silne', 6]], prvni: 1, odpocinek: [0], pomoc: 35, sila: { utrhne: 18 } } } },
+  { id: 'B15', oblast: 15, po: '480', jmeno: 'Kovaný strážce', namape: 'Strážní stroj Kovaný strážce hlídá bránu. Místo rukou má kladiva a má hlad.', hloubka: 4800, tahy: 30, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Hlídej svítící čtverec. Když ti strážce zavře sloupec plátem, spojuj jinde.', nahore: 'Kovaný strážce se přecpal a kladiva mu ztěžkla. Brána je volná.',
+    mapa: Array(9).fill('.........'), veci: [],
+    boss: { klic: 'kovar', druh: 'nakrm', nakrm: { schopnosti: [['kladivo', 0], ['plat', 3], ['lis', 6]], prvni: 1, odpocinek: [0], pomoc: 55, sila: { kladivo: 6 } } } },
 ];
-export const NEHOTOVI = []; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá; čekají na kresbu schopností
+export const NEHOTOVI = ['B12', 'B13', 'B14', 'B15']; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá; čekají na kresbu schopností
 export const zonaCela = (b, oblasti = OBLASTI) => { const o = oblasti.find((x) => x.cislo === b.oblast); return !!o && posledniMise(o) === b.po; };
 const smi = (b) => !NEHOTOVI.includes(b.id) && zonaCela(b); BOSSOVE.push(...DALSI.filter(smi));
 export const CHYSTANI = DALSI.filter((b) => !smi(b));
@@ -145,11 +170,11 @@ export const NAVRHY = [
 export const bossOblasti = (n) => BOSSOVE.find((b) => b.oblast === n) ?? null, jeBoss = (m) => !!m?.boss;
 
 // ---------- stav boje ----------
-export function novyBoj(def, p) { if (def.duel) return p.g.boss = D.novy(def, p.g); const b = { klic: def.klic, dily: Object.fromEntries(DILY.map((d) => [d, { hp: def.dily[d], max: def.dily[d] }])), utoky: {}, stit: def.stit ? { drzi: def.stit, krok: 0, kryje: STIT.poradi[0], za: STIT.tahu } : null, strel: 0, padlo: [], zraneni: 0, ...(def.krystaly ? { krystaly: Object.fromEntries(Object.entries(def.krystaly).map(([d, [barva, hp]]) => [d, { barva, hp, max: hp }])), dorusta: def.dorusta ?? 0, strop: def.strop ?? 12, vlnaOd: def.vlnaOd ?? 0, balvan: def.balvan ?? 0 } : {}), ...(def.schopnosti ? { vlnaOd: def.vlnaOd ?? 0, sch: { ...def.schopnosti, tyc: null, zed: null, zamek: null, zuby: [], nohy: [], klid: false, odkryto: false, lezi: null, opora: null, mine: false, hlavaDole: 0, bod: def.schopnosti.nohy ? { za: SCH.bodnuti, pole: [] } : null, clonaTed: 0, clonaNavic: 0 } } : {}) };
+export function novyBoj(def, p) { if (def.druh) return p.g.boss = jiny(def).novy(def, p.g); if (def.duel) return p.g.boss = D.novy(def, p.g); const b = { klic: def.klic, dily: Object.fromEntries(DILY.map((d) => [d, { hp: def.dily[d], max: def.dily[d] }])), utoky: {}, stit: def.stit ? { drzi: def.stit, krok: 0, kryje: STIT.poradi[0], za: STIT.tahu } : null, strel: 0, padlo: [], zraneni: 0, ...(def.krystaly ? { krystaly: Object.fromEntries(Object.entries(def.krystaly).map(([d, [barva, hp]]) => [d, { barva, hp, max: hp }])), dorusta: def.dorusta ?? 0, strop: def.strop ?? 12, vlnaOd: def.vlnaOd ?? 0, balvan: def.balvan ?? 0 } : {}), ...(def.schopnosti ? { vlnaOd: def.vlnaOd ?? 0, sch: { ...def.schopnosti, tyc: null, zed: null, zamek: null, zuby: [], nohy: [], klid: false, odkryto: false, lezi: null, opora: null, mine: false, hlavaDole: 0, bod: def.schopnosti.nohy ? { za: SCH.bodnuti, pole: [] } : null, clonaTed: 0, clonaNavic: 0 } } : {}) };
   p.g.boss = b; for (const [d, [co, takt, prvni]] of Object.entries(def.utoky)) b.utoky[d] = { co, takt, za: prvni ?? takt, pole: null }; for (const d of Object.keys(b.utoky)) if (utoci(b, d)) naplanuj(p, d); if (b.sch) zacatekTahu(p.g); return b; }
-export const klonBoje = (b) => b?.duel ? D.klon(b) : b && { ...b, dily: Object.fromEntries(Object.entries(b.dily).map(([k, v]) => [k, { ...v }])), utoky: Object.fromEntries(Object.entries(b.utoky).map(([k, v]) => [k, { ...v }])), stit: b.stit && { ...b.stit }, padlo: b.padlo.slice(), ...(b.sch ? { sch: klonSch(b.sch) } : {}), ...(b.krystaly ? { krystaly: Object.fromEntries(Object.entries(b.krystaly).map(([k, v]) => [k, { ...v }])) } : {}) };
+export const klonBoje = (b) => b?.druh ? jiny(b).klon(b) : b?.duel ? D.klon(b) : b && { ...b, dily: Object.fromEntries(Object.entries(b.dily).map(([k, v]) => [k, { ...v }])), utoky: Object.fromEntries(Object.entries(b.utoky).map(([k, v]) => [k, { ...v }])), stit: b.stit && { ...b.stit }, padlo: b.padlo.slice(), ...(b.sch ? { sch: klonSch(b.sch) } : {}), ...(b.krystaly ? { krystaly: Object.fromEntries(Object.entries(b.krystaly).map(([k, v]) => [k, { ...v }])) } : {}) };
 export const zije = (b, d) => b.dily[d].hp > 0, utoci = (b, d) => zije(b, d) && (d !== 'srdce' || !zije(b, 'prilba'));
-export const porazen = (b) => b.duel ? D.porazen(b) : !zije(b, 'srdce');
+export const porazen = (b) => b.druh ? jiny(b).porazen(b) : b.duel ? D.porazen(b) : !zije(b, 'srdce');
 // Ruka, která umí víc věcí, je střídá: strida = { díl: [schopnosti] }
 const dalsi = (b, d) => { const u = b.utoky[d], s = b.sch?.strida?.[d]; u.mimo = false; if (s) u.co = s[(s.indexOf(u.co) + 1) % s.length]; };
 const naplanuj = (p, d) => { const u = p.g.boss.utoky[d], z = ZVLASTNOSTI[u.co]; u.pole = z.predem && u.za > z.predem ? [] : z.plan(p, d); };
@@ -176,9 +201,9 @@ export function strela(g, sloupec, n, prubojna = false, barvy = null, vsech = n)
 function padDilu(b, d, g) { b.padlo.push(d); delete b.utoky[d]; const s = b.sch; if (s) { if (s.tyc?.dil === d) { for (let x = 0; x < s.tyc.n; x++) g.b[s.tyc.r * N + x] = null; s.tyc = null; b.vlna = true; } if (s.zed?.dil === d) s.zed = null; if (d === 'leva') { s.opora = null; s.mine = false; } /* obří ruka je dole: malá už nemá co podpírat */ if (s.stridej) { for (const u of Object.values(b.utoky)) if (u.co === 'lepidlo') { u.takt = s.stridej; u.za = Math.min(u.za, u.takt); } return; } } for (const u of Object.values(b.utoky)) { u.takt = Math.max(2, u.takt - 1); u.za = Math.min(u.za, u.takt); } } // zbylé díly zrychlí o tah
 // Krystaly rostou z vody: každá vlna přidá dorusta dílků krystalu na srdci, dokud drží, nejvýš do stropu. Zelený na hlavě neroste, jinak by střed zůstával dlouho bez rány. Rozbitý už nevyroste. Vrací [{ dil, n }].
 function dorust(b) { return ['srdce'].flatMap((d) => { const q = b.krystaly[d], n = q.hp > 0 && zije(b, d) ? Math.min(b.dorusta, b.strop - q.hp) : 0; if (n <= 0) return []; q.hp += n; q.max = Math.max(q.max, q.hp); return [{ dil: d, n }]; }); }
-export const zacatekTahu = (g) => { const b = g.boss; if (b.duel) return D.zacatekTahu(g); b.strel = 0; if (b.sch?.clona) b.sch.clonaTed = zije(b, 'leva') || zije(b, 'prava') ? SCH.clona * (zije(b, 'leva') + zije(b, 'prava')) + b.sch.clonaNavic : 0; };
+export const zacatekTahu = (g) => { const b = g.boss; if (b.druh) return jiny(b).zacatekTahu(g); if (b.duel) return D.zacatekTahu(g); b.strel = 0; if (b.sch?.clona) b.sch.clonaTed = zije(b, 'leva') || zije(b, 'prava') ? SCH.clona * (zije(b, 'leva') + zije(b, 'prava')) + b.sch.clonaNavic : 0; };
 // Konec tahu, až všechno dopadlo: přesun štítu a údery, kterým došel odpočet. zaznam(typ, info) volá jádro po každé změně desky.
-export function konecTahu(p, zaznam) { const b = p.g.boss; if (b.duel) return D.konecTahu(p, zaznam); if (porazen(b)) return;
+export function konecTahu(p, zaznam) { const b = p.g.boss; if (b.druh) return jiny(b).konecTahu(p, zaznam); if (b.duel) return D.konecTahu(p, zaznam); if (porazen(b)) return;
   if (b.balvan) { const pryc = []; p.g.b.forEach((x, i) => { if (!x?.zmizi) return; if (x.zmizi > 1) p.g.b[i] = { ...x, zmizi: x.zmizi - 1 }; else { p.g.b[i] = null; pryc.push(i); } }); if (pryc.length) b.vlna = true; } // balvan z vlny voda po pár tazích odnese, aby neucpal přítok kamenů
   if (b.sch) schopnosti(p, zaznam); const klid = b.sch?.klid; if (b.sch) b.sch.klid = false; // po sražené noze jeden tah neútočí
   if (klid) { for (const u of Object.values(b.utoky)) if (u.zrusen) { u.zrusen = false; u.zasahu = 0; } return; }
@@ -187,6 +212,6 @@ export function konecTahu(p, zaznam) { const b = p.g.boss; if (b.duel) return D.
     const pole = ZVLASTNOSTI[u.co].uder(p, u.pole, d); zaznam('uderStroje', { dil: d, co: u.co, pole, ...(u.mimo ? { mimo: true } : {}), ...(b.dorusta ? { dorostl: dorust(b) } : {}) }); if (b.sch) { u.za = u.takt; dalsi(b, d); naplanuj(p, d); } else { naplanuj(p, d); u.za = u.takt; } } }
 // Cena pro bota a kanárka: kolik boje ještě zbývá. Ruce mají menší váhu než střed, přes který se vyhrává.
 export const VAHY = { bod: 4.5, ruce: .75, krystal: 1, schopnosti: 1 }; // měření zkouší i hráče, který si rukou nevšímá (ruce: 0)
-export const cenaBoje = (b, g = null) => b.duel ? D.cena(b, g) : -VAHY.bod * (b.dily.prilba.hp + 1.1 * b.dily.srdce.hp + VAHY.ruce * (b.dily.leva.hp + b.dily.prava.hp) + (b.krystaly ? VAHY.krystal * (b.krystaly.prilba.hp + 1.1 * b.krystaly.srdce.hp + VAHY.ruce * (b.krystaly.leva.hp + b.krystaly.prava.hp)) : 0)) - (b.sch ? cenaSch(b) : 0);
+export const cenaBoje = (b, g = null) => b.druh ? jiny(b).cena(b, g) : b.duel ? D.cena(b, g) : -VAHY.bod * (b.dily.prilba.hp + 1.1 * b.dily.srdce.hp + VAHY.ruce * (b.dily.leva.hp + b.dily.prava.hp) + (b.krystaly ? VAHY.krystal * (b.krystaly.prilba.hp + 1.1 * b.krystaly.srdce.hp + VAHY.ruce * (b.krystaly.leva.hp + b.krystaly.prava.hp)) : 0)) - (b.sch ? cenaSch(b) : 0);
 // Co schopnosti hráče ještě stojí: závora v desce, přehrada, zamčená třetina, celé zuby klíče a zapíchnuté nohy. Lepidlo cení jádro jako každý kámen, se kterým nejde hnout.
 const cenaSch = (b) => { const s = b.sch; return VAHY.schopnosti * ((s.tyc ? 2 + 2 * s.tyc.n : 0) + (s.zed ? 2 : 0) + (s.zamek ? 6 : 0) - 2.5 * Math.min(SCH.zuby, s.zuby.length) + s.nohy.reduce((a, n) => a + 4 * n.hp, 0) + (s.opora ? 1.5 * s.opora.hp : 0) + Object.values(b.utoky).reduce((a, u) => a + (u.co === 'dlan' && u.pole?.length && !u.zrusen ? 2.5 * u.sila : 0), 0) - (s.mine ? 6 : 0) - (s.hlavaDole ? 4 : 0) - (s.odkryto ? 12 : 0)); };

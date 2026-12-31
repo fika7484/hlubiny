@@ -57,6 +57,7 @@ export const VETY_EKONOMIKY = {
     8: { jmeno: 'Zlatá houba', veta: 'Od Zahradníka. Četl jí pohádku na dobrou noc. Usnul u toho on, houba ne.' },
     9: { jmeno: 'Zlatý košík', veta: 'Od Obchodnice. Horník jí za rohlíky zaplatil zlatem. Těžší nákup si domů nesla ona.' },
     10: { jmeno: 'Zlatá rybí kostra', veta: 'Od Horníka. Konečně chytil rybu! Jen ji cestou domů skoro celou snědl.' },
+    11: { jmeno: 'Zlatá kabinka', veta: 'Od Posla. Chtěl se v ní svézt u okna. Okna našel dvě, dveře žádné.' },
     za: 'Za oblast {Oblast} na 100 %.',
     prazdne: 'Prázdné místo pro sošku za oblast {Oblast}. Zlaté mise: {ma} ze {vsech}.',
     hostinsky: 'První zlatá soška! Ve vitríně byly sušenky, tak jsem je kvůli ní musel sníst.', // jednou, když přijde první

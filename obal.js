@@ -71,7 +71,7 @@ globalThis.hostitel = {};
   } catch { rekni('chybi'); /* pořád bez internetu */ } bezi = false; };
   // nová verze převzala otevřenou stránku: musí se hned otevřít celá znovu, aby v ní nezbylo nic ze staré
   let rizena = !!sw?.controller; sw?.addEventListener?.('controllerchange', () => { if (rizena) location.reload(); rizena = true; });
-  sw?.addEventListener?.('message', (e) => { if (e.data === 'jine-okno') rekni('okno'); if (e.data === 'jina-verze') { jina = globalThis.hraChybiKus = true; /* mise, která na obrázek čeká, to hned napíše (hra.mjs, kresliCekani) */ zkus(); } });
+  sw?.addEventListener?.('message', (e) => { if (e.data === 'jine-okno') rekni('okno'); if (e.data === 'neuplna') rekni('stahuje'); if (e.data === 'jina-verze') { jina = globalThis.hraChybiKus = true; /* mise, která na obrázek čeká, to hned napíše (hra.mjs, kresliCekani) */ zkus(); } });
   addEventListener('pointerdown', () => { dotek = Date.now(); }, true);
   addEventListener('online', zkus); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') zkus(); }); setInterval(zkus, 5000);
   addEventListener('load', () => { setTimeout(() => { if (!globalThis.nenacteno) zapis(0); }, 3000); });

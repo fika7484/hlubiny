@@ -4,6 +4,7 @@ import { dokonceni, miseZony, postupZony, zonaNaSto } from './dokonceni.js'; imp
 export const ZON = 25;
 // Kolik míst má polička, pro zóny od první. Deset: s jedenáctou zónou přijde vlastní budova. Soška z pozdější zóny se hráči započítá, jen se tu zatím neukáže.
 export const MIST = 10;
+// Ve Zlaté lodi (zlatalod.mjs) je místo pro všech ZON, polička to pozná podle mist().
 // Kresba sošky je obrázek 300 × 420 i s podstavcem v grafika/mestecko. Jinou podobu = přepsat jeden řádek. Zóna bez řádku má náhradní pohár.
 export const KRESBY = {
   1: 'ozdoba-1', // 1B kanárek
@@ -16,6 +17,7 @@ export const KRESBY = {
   8: 'ozdoba-8', // houba
   9: 'ozdoba-9', // koš zlata
   10: 'ozdoba-10', // kostra ryby
+  11: 'ozdoba-11', // kabinka lanovky
 };
 const PODSTAVEC = 'ozdoba-podstavec', POMER = 300 / 420;
 // Kresba police: jedna má pět výklenků a dávají se pod sebe. Míry v bodech kresby: středy výklenků, pata a výška sošky, cedulka [střed y, šířka, výška]
@@ -28,13 +30,13 @@ export const ziskane = (hotovo, oblast) => { const v = []; for (let z = 1; z <= 
 export const zlatych = (hotovo, zona) => { const v = miseZony(zona); return { ma: v.filter((m) => jeZlata(hotovo, m) && dokonceni(hotovo[m.id], m).cele).length, vsech: v.length }; };
 
 // K = kreslení hry (text, radky, tlacitka) · cx, cas() · hotovo() vyhrané mise · oblast() kam hráč došel · obr(jméno) · videno(kolik), zapis(kolik) = kolik sošek už hráč ve vitríně viděl
-export function vytvorPolicku({ K, cx, cas, hotovo, oblast, obr, videno, zapis, zvuk }) {
+export function vytvorPolicku({ K, cx, cas, hotovo, oblast, obr, videno, zapis, zvuk, mist = () => MIST }) {
   let stav = { t: -9, h: null }, zvetsena = null, prvni = -99; const tmave = {};
   // pečeti se počítají přes celé zóny, stačí jednou za chvíli
   const ted = () => { const h = hotovo(), o = oblast(); if (stav.h !== h || stav.o !== o || cas() - stav.t > 1 || cas() < stav.t) stav = { t: cas(), h, o, ma: ziskane(h, o), pocty: {} }; return stav; }, pocet = (z) => ted().pocty[z] ??= zlatych(hotovo(), z), jm = (z) => oblastCislo(z).jmeno;
   // procenta zón se počítají po jedné za snímek, ať se otevření Vitríny nezasekne; než jsou, zůstává na cedulce jen číslo zóny
-  const procenta = {}; let kProcentum = null; const procent = (z) => { if (kProcentum !== ted()) { kProcentum = ted(); fronta = []; for (let i = 1; i <= Math.min(MIST, oblast()); i++) fronta.push(i); } return procenta[z]; }; let fronta = []; const dopocti = () => { const z = fronta.shift(); if (z) procenta[z] = postupZony(hotovo(), z).procento; };
-  const ukazane = () => ted().ma.filter((z) => z <= MIST);
+  const procenta = {}; let kProcentum = null; const procent = (z) => { if (kProcentum !== ted()) { kProcentum = ted(); fronta = []; for (let i = 1; i <= Math.min(mist(), oblast()); i++) fronta.push(i); } return procenta[z]; }; let fronta = []; const dopocti = () => { const z = fronta.shift(); if (z) procenta[z] = postupZony(hotovo(), z).procento; };
+  const ukazane = () => ted().ma.filter((z) => z <= mist());
   const druh = (z) => ted().ma.includes(z) ? 'zlata' : z <= oblast() ? 'obrys' : 'podstavec', nova = () => ukazane().length > videno();
   // tmavý obrys sošky, kterou hráč ještě nemá
   function obrys(n) { const o = obr(n); if (!o) return null; return tmave[n] ??= (() => { const c = document.createElement('canvas'); c.width = 300; c.height = 420; const q = c.getContext('2d'); q.drawImage(o, 0, 0, 300, 420); q.globalCompositeOperation = 'source-atop'; const l = q.createLinearGradient(0, 0, 300, 420); l.addColorStop(0, '#666f99'); l.addColorStop(.5, '#3d4569'); l.addColorStop(1, '#282d48'); q.fillStyle = l; q.fillRect(0, 0, 300, 420); return c; })(); }
@@ -60,9 +62,9 @@ export function vytvorPolicku({ K, cx, cas, hotovo, oblast, obr, videno, zapis, 
     Y = radky(d === 'zlata' && S ? S.jmeno : co.Oblast, tw, 30, tx, Y, 36, { tuk: 700, barva: d === 'zlata' ? '#ffdf8e' : '#dfe7ec' }) - 2; if (d === 'zlata') { Y = radky(dopln(VE.sosky.za, co), tw, 19, tx, Y, 25, { barva: '#7fdcd5' }) + 12; if (S) radky(S.veta, tw, 21, tx, Y, 29, { barva: '#dfe7ec' }); } else { if (p !== undefined) { K.text(`${p} %`, tx, Y + 14, 34, { tuk: 700, barva: '#e0ab63' }); K.text('věcí, rudy a úkolů', tx, Y + 38, 17, { max: tw, barva: '#9fb0be' }); Y += 66; } /* procento sčítá věci, rudu i úkoly, proto není stejné jako podíl zlatých misí */ radky(dopln(VE.sosky.prazdne, co).replace(' ze ', ' ze\u00a0'), tw, 21, tx, Y + 8, 29, { barva: '#dfe7ec' }); }
     if (klik) K.tlacitka().push({ x, y, w, h, f: () => { zvetsena = null; } }); }
   return {
-    listu: LISTU, nova, ma: () => ted().ma, ukazane, zvetsena: () => zvetsena, zmensi: () => { const byla = zvetsena !== null; zvetsena = null; return byla; },
+    listu: LISTU, nova, druh, soska, cedulka, dopocti, kresliZvetsenou, zvetsi: (z) => { zvetsena = z; zvuk?.('dvere'); }, ma: () => ted().ma, ukazane, zvetsena: () => zvetsena, zmensi: () => { const byla = zvetsena !== null; zvetsena = null; return byla; },
     // hráč vitrínu otevřel: vrátí list, na kterém má začít, a zapamatuje si, co už viděl
-otevri: () => { const u = ukazane(), n = nova(); zvetsena = null; if (n && !videno()) prvni = cas(); if (n) zapis(u.length); const z = n ? u.at(-1) : Math.min(MIST, oblast()); return Math.floor((z - 1) / NA_LISTU); },
+otevri: () => { const u = ukazane(), n = nova(); zvetsena = null; if (n && !videno()) prvni = cas(); if (n) zapis(u.length); const z = n ? u.at(-1) : Math.min(mist(), oblast()); return Math.floor((z - 1) / NA_LISTU); },
     vetaHostitele: () => cas() - prvni < 30 && cas() >= prvni ? VE.sosky.hostinsky : null, // jednou, při první sošce, a jen chvíli
     kresli: (list, x, y, w, h, klik) => zvetsena === null ? kresliList(list, x, y, w, h, klik) : kresliZvetsenou(x, y, w, h, klik),
   };

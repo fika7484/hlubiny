@@ -2,6 +2,8 @@
 // Nový pohyb = funkce v KRESBY dole a u nákupu buď kus { kresli: 'jméno', … } v poli kusy (kreslí se přes věc), nebo misto.kresli (kreslí celou věc sama), nebo řádek ve VOLNE (nemá vlastní věc na ulici).
 //   vrstva: zem = na malbě pod domy a lidmi, dum = na dostavěných domech, ale pod lidmi, vzduch = přes všechno · s, v: místa na šířku a na výšku
 export const VOLNE = [
+  // lano horolezců ve skobách: [x, kde je nahoře uvázané, kde dole končí]; horolezci po něm lezou, proto visí po celé stěně
+  { klic: 'horolezci', cast: 'ureky', vrstva: 'zem', kresli: 'lezeckeLano', s: [1590, 240, 420], v: [830, 756, 950] },
   { klic: 'barevna-okna', cast: 'uveze', vrstva: 'zem', kresli: 'okna', s: [[470, 800, 1], [585, 838, 1.4], [905, 818, 1.3], [1010, 846, 1.5], [1150, 836, 1.3], [1330, 806, 1.1]], v: [[150, 1318, 1.1], [330, 1330, 1.4], [470, 1380, 1.5], [640, 1330, 1.3], [790, 1330, 1.1], [330, 1476, 1.6], [730, 1484, 1.5]] },
   { klic: 'komin-obru', cast: 'uveze', vrstva: 'vzduch', kresli: 'komin', s: [1588, 285, 1], v: [690, 504, .8] },
   { klic: 'nocni-smena', cast: 'uveze', vrstva: 'zem', kresli: 'kovarna', s: { ohen: [318, 716, 74], komin: [208, 528, 1] }, v: { ohen: [236, 1032, 46], komin: [171, 880, .7] } },
@@ -26,6 +28,8 @@ export function dilyHrebene(cara) { const U = []; for (let n = 0; n + 3 < cara.l
   U.forEach((u, i) => { let k = 0; const dal = (dil, w, presah = 0) => { D.push({ dil, x: u.x + Math.cos(u.uhel) * k, y: u.y + Math.sin(u.uhel) * k, uhel: u.uhel, w, v, presah }); k += w; }, konec = i === U.length - 1, l = i ? 0 : DILY_HREBENE.levy * m, p = konec ? DILY_HREBENE.pravy * m : 0, zbyva = u.d - l - p, n = Math.max(1, Math.round(zbyva / (DILY_HREBENE.stred * m))); if (l) dal('levy', l, .4); for (let j = 0; j < n; j++) dal('stred', zbyva / n, j < n - 1 || konec ? .4 : v * .25); if (p) dal('pravy', p); }); return D; }
 export function kresliHreben(cx, dily, cara) { for (const d of dilyHrebene(cara)) { cx.save(); cx.translate(d.x, d.y); cx.rotate(d.uhel); cx.drawImage(dily[d.dil], 0, d.v * (USAZENI - 1), d.w + d.presah, d.v); cx.restore(); } }
 // všechny zlaté hřebeny v jednom obraze městečka (karta nákupu je kreslí do výřezu)
+export const lanoHorolezcu = (tvar) => VOLNE.find((q) => q.kresli === 'lezeckeLano')[tvar];
+export function kresliLezeckeLano(cx, [x, y0, y1]) { const n = Math.max(1, Math.round((y1 - y0) / 46)), bod = (i) => [x + (i % 2 ? 2.5 : -2.5) * (i > 0 ? 1 : 0), y0 + (y1 - y0) * i / n]; cx.save(); cx.lineCap = cx.lineJoin = 'round'; for (const [b, l] of [['rgba(24,12,30,.8)', 3.6], ['#d8b06c', 1.7]]) { cx.strokeStyle = b; cx.lineWidth = l; cx.beginPath(); cx.moveTo(x, y0 - 6); for (let i = 0; i <= n; i++) { const [a, c] = bod(i), p = i ? bod(i - 1) : [x, y0 - 6]; cx.quadraticCurveTo((a + p[0]) / 2 + (i % 2 ? 2 : -2), (c + p[1]) / 2, a, c); } cx.stroke(); } /* skoby zatlučené do skály, každá s karabinou */ for (let i = 0; i < n; i++) { const [a, b] = bod(i); for (const [c, l] of [['rgba(24,12,30,.85)', 4], ['#8f97a8', 2]]) { cx.strokeStyle = c; cx.lineWidth = l; cx.beginPath(); cx.moveTo(a - 5, b - 2.5); cx.lineTo(a - 1, b - .5); cx.stroke(); cx.beginPath(); cx.arc(a, b + 1.5, 2.6, 0, TAU2); cx.stroke(); } } cx.restore(); }
 export const caryHrebenu = (cast, tvar) => VOLNE.filter((q) => q.kresli === 'hrebeny' && q.cast === cast).flatMap((q) => q[tvar].map((r) => r.filter((a) => typeof a === 'number')));
 // cx, cas() · mesto() stav městečka, do kterého se ukládá (vazy, odpaleno) · oblast() kde hráč je · obr(jméno) · videt(klic) průhlednost koupené věci · uloz(), zvuk(jméno) · kurzor() kde má hráč prst nebo myš · hotovo() vyhrané mise · lampy() rozsvícené lampy téhle části [x, y, pata] · oblasti = tabulka oblastí
 // Tabule ve Škole a letokruhy v řezu kmenem ukazují postup hráče. Kreslí je městečko i karta nákupu, aby obě ukázaly totéž.
@@ -70,6 +74,7 @@ export function vytvorPohyby({ cx, cas, tvar, mesto, oblast, obr, videt, uloz, z
     // tabule ve škole: křídou šachta, patra a místo, kde hráč právě je
     tabule(q, x, y, w, h) { kresliTabuli(cx, q, x, y, w, h, oblast(), cas()); },
     // řez kmenem: kruh za každou dohranou oblast, poslední je nejsvětlejší
+    lezeckeLano(q) { kresliLezeckeLano(cx, q[tvar]); },
     letokruhy(q, x, y, w, h) { kresliLetokruhy(cx, q, x, y, w, h, dohrano()); },
     // vykopávky: hlína přes hotovou dílnu, s každou vyhranou misí od zadané je z ní o kus míň, zleva doprava
     hlina(q, x, y, w, h) { const o = obr(q.obrazky), n = Object.keys(hotovo?.() ?? {}).filter((id) => /^\d/.test(id) && parseInt(id) >= q.od).length, k = clamp(n / q.misi); if (!o || k >= 1) return; const d = Math.floor(o.width * k); cx.drawImage(o, d, 0, o.width - d, o.height, x + w * d / o.width, y, w * (1 - d / o.width), h); },
