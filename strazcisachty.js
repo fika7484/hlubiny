@@ -25,9 +25,9 @@ export const SCHOPNOSTI = {
 
   skok: { sjede: (g) => g.def.skok },
   // Kleště vytáhnou první věc nad bagrem. Když tam nic není, zvednou o g.def.zved řad samotný bagr a do díry pod ním se sesypou kameny z vedlejších sloupců, takže tam zůstane. (Napřed ho hned pouštěly zpátky a cizí hráč 31. 12. řekl, že zvednutí ani jednou neviděl a že je to planá hrozba.)
-
+  kleste: { sjede: (g) => g.def.krok, navic: (g) => !unikl(g) && prvniNad(g) < 0 ? g.def.zved : 0, pred: (g, n) => { if (unikl(g)) return n.zapis(g, 'unikl'); const i = prvniNad(g); n.zapis(g, 'kleste', { pole: i < 0 ? [] : [i], zved: i < 0 ? g.def.zved : 0 }); if (i >= 0) return n.odstran([i]); zvedni(g); n.zapis(g, 'zvednuto'); n.odstran([]); } },
   // Pád: strážce s vlastním rytmem mezi pády jen visí (g.def.rytmus) a potom spadne o g.def.pad řad, ať je bagr kdekoli.
-
+  pad: { sjede: (g) => g.def.pad },
   // Utržený řetěz: spadne o g.def.pad řad a příští tah stojí.
   retez: { sjede: (g) => g.def.pad, po: (g) => { g.stojiDal = 1; } },
 };

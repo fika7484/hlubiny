@@ -1,8 +1,8 @@
 // Jak vypadají zóny, které se teprve vyrábějí: mapa, pozadí, závěr a seznam obrázků. Mise, nákupy a výnos mají v priprava.mjs. Zóna bez řádku si vzhled půjčuje od třetí.
 // Texty závěrů jsou z docs/navrh/pribeh.md. Mapy vyrábí nastroje/mapy-zon.py, seznam obrázků nastroje/obrazky-zon.py.
-import { OBRAZKY_ZON } from './obrazkyzon.js'; import { VETY } from './reci.js'; import { MAPA4 } from './mapa4.js'; import { MAPA5 } from './mapa5.js'; import { MAPA6 } from './mapa6.js'; import { MAPA7 } from './mapa7.js'; import { MAPA8 } from './mapa8.js'; import { MAPA9 } from './mapa9.js'; import { MAPA10 } from './mapa10.js'; import { MAPA11 } from './mapa11.js'; import { MAPA12 } from './mapa12.js'; import { MAPA13 } from './mapa13.js'; import { MAPA14 } from './mapa14.js'; import { MAPA15 } from './mapa15.js'; import { MAPA16 } from './mapa16.js';
+import { OBRAZKY_ZON } from './obrazkyzon.js'; import { VETY } from './reci.js'; import { MAPA4 } from './mapa4.js'; import { MAPA5 } from './mapa5.js'; import { MAPA6 } from './mapa6.js'; import { MAPA7 } from './mapa7.js'; import { MAPA8 } from './mapa8.js'; import { MAPA9 } from './mapa9.js'; import { MAPA10 } from './mapa10.js'; import { MAPA11 } from './mapa11.js'; import { MAPA12 } from './mapa12.js'; import { MAPA13 } from './mapa13.js'; import { MAPA14 } from './mapa14.js'; import { MAPA15 } from './mapa15.js'; import { MAPA16 } from './mapa16.js'; import { MAPA17 } from './mapa17.js';
 // zóny, jejichž závěr má dvě malby přes celou obrazovku (konec-<klíč>-sirka a -vyska) jako první dvě; ostatní mají zatím jeden čtverec
-const MALBY = new Set(['sloj', 'zatopene', 'led', 'plyn', 'houby', 'zlato', 'les', 'zula', 'draha', 'vyhen', 'magnet', 'pece', 'sklo']);
+const MALBY = new Set(['sloj', 'zatopene', 'led', 'plyn', 'houby', 'zlato', 'les', 'zula', 'draha', 'vyhen', 'magnet', 'pece', 'sklo', 'more']);
 const radek = (klic, svetlo, mapa, text, slovo, nadpis) => ({ mapa, vzhled: { sirka: `scena-${klic}`, vyska: `mise-vyska-${klic}`, svetlo }, konec: { ...(MALBY.has(klic) ? { malba: `konec-${klic}` } : { motiv: `konec-${klic}` }), text, slovo, nadpis } });
 export const OBRAZ_ZON = {
   4: radek('sloj', '#ffe9b8', MAPA4, 'Někdo tu počítal zámky. Všechny si odškrtl.', 'je', 'UHELNÁ SLOJ JE TVOJE'),
@@ -18,6 +18,7 @@ export const OBRAZ_ZON = {
   14: radek('magnet', '#cdd6ff', MAPA14, 'Celá směna tu zahodila krumpáče a utekla.', 'ji', 'MAGNETOVÁ DUTINA JE TVOJE'),
   15: radek('pece', '#ffdcb8', MAPA15, 'Rozkaz zní: nikoho nepustit. Podepsalo se pod něj celé městečko.', 'nezavře.', 'PECE OBRŮ JSOU TVOJE'),
   16: radek('sklo', '#f3e2c6', MAPA16, 'Na dalším zámku je jiné písmo. A v černém skle se mihla cizí lucerna.', 'Až', 'SOPEČNÉ SKLO JE TVOJE'),
+  17: radek('more', '#d8ecf6', MAPA17, 'Voda opadla. Podle čar na skále teprve nedávno.', 'voda', 'PODZEMNÍ MOŘE JE TVOJE'),
 };
 // co z toho patří do řádku zóny v oblasti.mjs; věty Zvoníka a mapy jsou v reci.mjs
 export const obrazZony = (z) => { const o = OBRAZ_ZON[z.cislo], v = VETY[z.cislo]; return { obrazky: OBRAZKY_ZON[z.cislo], ...(o && { ...o, mapa: o.mapa(z.mise), konec: { ...o.konec, ...(v && { cela: v.cela }) } }), ...(v && { zvonik: { uBrany: v.uBrany, potom: v.potom } }) }; };

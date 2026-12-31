@@ -1,7 +1,7 @@
 // Výbava šestnácté oblasti: ukázky ke kartám nákupů (nakupy16.mjs) a karta jejího výrobku.
 // Co věci dělají, je v pravidla16.mjs a jadro.mjs, náhradní kresba v nahrady16.mjs.
 export const KARTY_VYBAVY16 = {
-  'vyrobek-kapesni-zrcadlo': { ikona: 'kapesni-zrcadlo', titul: 'KAPESNÍ ZRCADLO', jak: 'Vezmi si ho na kartě mise před začátkem. Pracuje samo.', co: 'První výbuch v misi se zopakuje ještě jednou na druhé straně desky. Co je vlevo, opakuje se stejně daleko vpravo. Co je uprostřed, se neopakuje. Výbuch jen v prostředním sloupci zrcadlo nespotřebuje.', ukazky: ['zrcadlo'], popisky: ['STEJNÝ VÝBUCH NAPROTI'] },
+  'vyrobek-kapesni-zrcadlo': { ikona: 'kapesni-zrcadlo', titul: 'KAPESNÍ ZRCADLO', jak: 'Vezmi si ho na kartě mise před začátkem. Pracuje samo.', co: 'První výbuch v misi se zopakuje i na druhé straně desky, stejně daleko od kraje. Uprostřed a za sklem se neopakuje. Když se nemá co zopakovat, zrcadlo počká na další výbuch.', ukazky: ['zrcadlo'], popisky: ['STEJNÝ VÝBUCH NAPROTI'] },
 };
 export const OBRAZKY_VYBAVY16 = ['kapesni-zrcadlo']; // zatím je kreslí nahrady16.mjs
 export const UKAZKY_VYBAVY16 = {

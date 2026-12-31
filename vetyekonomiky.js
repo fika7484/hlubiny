@@ -26,6 +26,7 @@ export const VETY_EKONOMIKY = {
   znovu: {
     predem: 'Už vyhráno. Dostaneš jen rudu navíc nebo novou pečeť.',
     nic: 'Výhra, ale bez rudy navíc a bez nové pečeti.',
+    vic: 'Výhra, a tentokrát s něčím navíc.', // místo věty o plánku, který přišel už napoprvé
     navic: 'Rekord o {kolik}! To navíc je tvoje.',            // kolik = „3 kusy mědi“, proti nejlepší výhře
     pecet: 'Nová pečeť: {pecet}.',
     hotova: 'Mise je na 100 %. Hraješ už jen pro radost.',

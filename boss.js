@@ -118,7 +118,7 @@ export const BOSSOVE = [
 // rytmus = co dělá tah po tahu dokola, null = jen visí · pad = o kolik řad spadne · tempo = od kolikátého tahu sjede o kolik řad víc; záleží jen na počtu tahů, nikdy na tom, jak hluboko hráč spadl · tiha = kolik řad musí hráč v jednom tahu spadnout, aby se zastavil a začal od jedné · pridava = o kolik řad víc sjede každý další tah
 // Jeřáb sjíždí jako Střepník, jen neskáče. Hák z návrhu tu není: brzdil by pád na řadu za tah, a velký propad má být vždycky dobrý.
 export const JERAB = { krok: 1, tempo: [[5, 1], [8, 3], [12, 5]], schopnosti: [['bremeno', 0], ['drapak', .33]] };
-export const SJIZDI = { krok: 1, pad: 5, zved: 3, schopnosti: [['kleste', .2], ['retez', .5]] }, VISI = { krok: 0, pad: 7, tempo: [[6, 2], [9, 5], [12, 8]], zved: 2, rytmus: ['kleste', null, 'pad'], schopnosti: [['pad', 0], ['kleste', .2]] }, SVETLO = { krok: 3, tempo: [[4, 4], [7, 8], [10, 12]], svetla: 2, sviti: 1, schopnosti: [] }, TIHA = { krok: 1, tiha: 4, pridava: 1, kvadr: 6, sloupy: 2, schopnosti: [['kvadr', .2], ['sloupy', .5]] };
+export const SJIZDI = { krok: 1, pad: 5, zved: 3, schopnosti: [['kleste', .2], ['retez', .5]] }, VISI = { krok: 0, pad: 7, tempo: [[6, 1], [9, 4], [12, 7]], zved: 2, rytmus: ['kleste', null, 'pad'], schopnosti: [['pad', 0], ['kleste', .2]] }, SVETLO = { krok: 3, tempo: [[4, 4], [7, 8], [10, 12]], svetla: 2, sviti: 1, schopnosti: [] }, TIHA = { krok: 1, tiha: 4, pridava: 1, kvadr: 6, sloupy: 2, schopnosti: [['kvadr', .2], ['sloupy', .5]] };
 // Strážci dalších oblastí. Řádek se nikam nepřesouvá: ke hráči (do BOSSOVE) se strážce dostane sám, jakmile je jeho oblast v tabulce oblastí a končí misí, po které stojí. Do té doby je v CHYSTANI a najde ho jen zkouška, měření a testy.
 const DALSI = [
   { id: 'B4', oblast: 4, po: '128', jmeno: 'Výdřevník', namape: 'Drží strop celé oblasti a dál nikoho nepustí. Pozor na jeho obří ruku.', hloubka: 1280, tahy: 22, barev: 5, nabijeni: 6, bezVyrobku: true, uci: 'Obří dlaň zastavíš, když pod ní spojíš tolik kamenů, kolik ukazuje číslo. Vrátí se a praští jeho.', nahore: 'Výdřevník složil ruce a strop zůstal stát. Za bránou je slyšet voda.',
@@ -165,12 +165,13 @@ const DALSI = [
   // Propadni se, zóny 16 až 20: šachta 7 sloupců široká, ne deska 9 × 9, proto místo mapy jen propadni. Pravidla v propadni.mjs. rad = hloubka šachty, naskok = řad mezi strážcem a bagrem na začátku, tempo = [[od kolikátého tahu, o kolik řad víc], …], krok = o kolik řad sjede po tahu, skok = o kolik každý kazdy-tý tah, skaly = na kolika místech ze sta stojí tvrdá skála, první strážce žádnou nemá, schopnosti = [která, od kterého dílu šachty] ze strazcisachty.mjs, zved = o kolik řad zvednou bagr kleště, pad = o kolik řad spadne po utržení řetězu, nastroju = kolikrát za souboj jde použít nářadí
   { id: 'B16', oblast: 16, po: '512', jmeno: 'Střepník', namape: 'Strážní stroj Střepník hlídá bránu. Prohrabává se šachtou za tvým bagrem.', hloubka: 5120, barev: 5, bezVyrobku: true, uci: 'Spoj kameny pod bagrem a spadneš níž. Uteč Střepníkovi až do štoly na dně.', nahore: 'Střepník se zasekl nad štolou a břity mu zhasly. Brána je volná.',
     boss: { klic: 'strepnik', propadni: { rad: 55, barev: 5, naskok: 4, krok: 1, skok: 4, tempo: [[5, 1], [9, 3], [13, 4]], kazdy: 3, jeskyni: 2, skaly: 0, schopnosti: [['skok', 0]], nastroju: 1 } } },
-
+  { id: 'B17', oblast: 17, po: '544', jmeno: 'Potápěcí zvon', namape: 'Strážní stroj Potápěcí zvon hlídá bránu. Visí na řetězu nad tvým bagrem.', hloubka: 5440, barev: 5, bezVyrobku: true, uci: 'Tvrdou skálu pod bagrem rozbije jediné spojení hned vedle ní.', nahore: 'Potápěcí zvon dosedl na dno a už se nezvedl. Brána je volná.',
+    boss: { klic: 'zvon', propadni: { rad: 55, barev: 5, naskok: 4, kazdy: 3, jeskyni: 2, skaly: 50, nastroju: 1, ...VISI } } },
 
 
 
 ];
-export const NEHOTOVI = []; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá, třeba strážce, který čeká na schválení; šachty 17 až 20 čekají na Filipa
+export const NEHOTOVI = []; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá, třeba strážce, který čeká na schválení; šachty 18 až 20 čekají na Filipa
 export const zonaCela = (b, oblasti = OBLASTI) => { const o = oblasti.find((x) => x.cislo === b.oblast); return !!o && posledniMise(o) === b.po; };
 const PUST = globalThis.process?.env?.HLUBINY_PUST ?? '', smi = (b) => (!NEHOTOVI.includes(b.id) || PUST.split(',').includes(b.id) /* jen pro test celé cesty na konci zóny */) && zonaCela(b); BOSSOVE.push(...DALSI.filter(smi));
 export const CHYSTANI = DALSI.filter((b) => !smi(b) && !b.boss.propadni);

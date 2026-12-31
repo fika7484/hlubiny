@@ -1,4 +1,15 @@
-// zóna 17 ještě není ve hře
-export const KARTY_VYBAVY17 = {};
-export const OBRAZKY_VYBAVY17 = [];
-export const UKAZKY_VYBAVY17 = {};
+// Výbava sedmnácté oblasti: ukázky ke kartám nákupů (nakupy17.mjs založí Městečko, texty jsou v docs/navrh/texty-nakupy-17.md) a karta výrobku. Co věci dělají, je v pravidla17.mjs a jadro.mjs, náhradní kresba v nahrady17.mjs.
+export const KARTY_VYBAVY17 = {
+  'vyrobek-perla': { ikona: 'perla', titul: 'PERLA', jak: 'V misi ťukni na perlu a pak dvakrát na kámen. Tah to nestojí.', co: 'Kámen s perlou se ve spojení počítá za dva. Ze tří kamenů tak vznikne vrták a ze čtyř v řadě sonar. Škebli ubere o jeden víc.', ukazky: ['perla'], popisky: ['TŘI KAMENY A VRTÁK'] },
+};
+export const OBRAZKY_VYBAVY17 = ['perla', 'podberak']; // zatím je kreslí nahrady17.mjs
+export const UKAZKY_VYBAVY17 = {
+  jadro2: { dosyp: 476, okno: [1,1,7,6], rychle: true, stroj: { jadro: 2, prach: 1, tyc: 1, vrtak: 2}, lezi: [[3,3,'jadro']], kroky: [['tah',[3,3],[3,4]],['odpal',[3,3]]], mapa: ['zzccffcff','cyzyfcmyy','ymzyymmcc','mmyfuzzff','cyfyyzyfm','kkkkkkkkk','kkkkkkkkk','kkkkkkkkk','zccfyzczz']},
+  ema2: { dosyp: 782, okno: [1,1,7,6], partak: 'ema', stroj: { ema: 2}, prekazky: { druza: [[4,4,{ barva: 0}]]}, kroky: [['partak',[3,3],{ barva: 4, vymena: true}]], mapa: ['myfzcmcyc','czyymmcyy','zcmczyzmz','mcymccycz','yyzykczyy','kkkkkkkkk','kkkkkkkkk','kkkkkkkkk','mzfmmfmzy']},
+  perla: { dosyp: 319, okno: [1,1,7,6], rychle: true, vyrobek: 'perla', stroj: { prach: 1}, kroky: [['vyrobek',{ i: [3,3]}],['tah',[2,5],[3,5]]], mapa: ['cczyyzzyc','cyfzymmfz','yfmfmmcyz','yfzmmfymy','mmyfzmfcm','kkkkkkkkk','kkkkkkkkk','kkkkkkkkk','ymfmczcyy']},
+  klidnaHlava: { dosyp: 590, okno: [1,1,7,5], rychle: true, pruh: 'tahy', stroj: { klid: 1}, kroky: [['tah',[3,6],[4,6]],['tah',[2,6],[2,7]],['tah',[2,7],[3,7]]], mapa: ['zcyfcyzyf','myfmzymyy','mmffzfmzz','fcyymyczc','yzyccfmff','kkkkkkkkk','kkkkkkkkk','kkkkkkkkk','zmczmymcz']},
+  plast: { dosyp: 256, okno: [1,1,7,8], rychle: true, voda: 4, stroj: { plast: 1, vrtak: 1, tyc: 1, nepromokavy: 0}, kroky: [['odpal',[6,2]],['odpal',[7,5]]], mapa: ['mmfzymfcm','mfyfmccmf','fmcfymzzy','yyzyyczfc','hhhhhhhhh','mfmczmzff','cmvmzfcyc','ymzyybykk','yzyckkkkf']},
+  hladina: { dosyp: 597, okno: [1,1,7,6], rychle: true, nastavec: 'hladina', kotel: 0, stroj: { kotel: 1, sonar: 2, dvojice: 3}, lezi: [[3,3,'kotel'],[4,3,'sonar']], kroky: [['tah',[3,3],[3,4],{ barva: 1, na: 0}],['tah',[1,7],[2,7]]], mapa: ['mcymyczzf','mcmzmymfm','zfyczmcmm','fymyycfyc','zfmmyffym','kkkkkkkkk','kkkkkkkkk','kkkkkkkkk','fmmfczyff']},
+  podberak1: { dosyp: 515, okno: [1,0,7,5], rychle: true, stroj: { sit: 1}, kroky: [['nastroj','sit',[2,2],{ kam: 24}],['tah',[3,3],[3,2]]], mapa: ['zzyymymzy','ffmzfzzyc','mzmmfzczc','cmzmmccmf','yffyyzfyz','kkkkkkkkk','kkkkkkkkk','kkkkkkkkk','fcyzfyzff']},
+  podberak2: { dosyp: 295, okno: [1,0,7,6], rychle: true, stroj: { sit: 2, prach: 1, naloz: 1}, tvrda: [[6,5,2]], kroky: [['nastroj','sit',[3,2]],['sloupec',[0,6]],['tah',[4,5],[4,6]]], mapa: ['zymycffzf','ycfzfmccz','mmcymzmzz','mybfmymyf','zffyzmcmc','kkkkkkkkk','kkkkkkkkk','kkkkkkkkk','myymzyyff']},
+};

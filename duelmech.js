@@ -11,7 +11,7 @@ export const PODOBA = { casti: { navod: 'navod-kdo-driv' }, zvuky: { rana: 'vetr
 
 // ---------- kde na obrázku trupu co je (v jeho bodech) ----------
 const KUZE = 400, OSA = 280; // kam až dolů sahá kožený měch, pod ním je hlava a ta se nenafukuje · svislá osa trupu
-const NA_TRUPU = { cele: { tryska: [280, 600], zaplaty: [[160, 232], [400, 232]], r: 46, kolik: [280, 322], znak: [280, 172] }, rozbite: { tryska: [270, 612], zaplaty: [[112, 147], [118, 314]], r: 36, kolik: [384, 262], znak: [150, 262] } }; // tryska = huba · zaplaty = kde ho jde propíchnout, na děravém břiše jen tam, kde kůže zbyla
+const NA_TRUPU = { cele: { tryska: [280, 600], zaplaty: [[160, 232], [400, 232]], r: 46, kolik: [280, 322], znak: [280, 172] }, rozbite: { tryska: [270, 612], zaplaty: [[112, 147], [118, 314]], r: 36, kolik: [384, 262], znak: [150, 262] } }; 
 const RUCE = { leva: [170, 700], prava: [966, 700] }; // o co se ventily opírají, když je břicho odtlačí
 const VITR = '255,247,214', PLYN = '255,226,110', CEKA_PORYV = 300, CEKA_VITR = 240; // barvy · jak dlouho letí poryv k větrákům a jak dlouho letí rána, než ji vítr odnese (ms)
 const ZAPLATA = 'schopnost-7-zaplata', DIRA = 'schopnost-7-dira', SIPKA = 'schopnost-7-sipka', ROVNE = 'schopnost-7-sipka-rovne', MEDAILE = 'schopnost-7-medaile'; // malované obrázky; který se nenačte, místo toho se kreslí tady z kódu

@@ -1,4 +1,4 @@
-// Noční nebe z velkého dalekohledu u Hvězdárny: za každou dohranou oblast jedno souhvězdí. Kreslí jen obraz, okno a tlačítka mu dává mestecko.mjs.
+
 // Nová oblast = řádek v tabulce: číslo oblasti: [jméno, hvězdy [x, y] v podílu políčka, čáry mezi nimi podle pořadí od nuly]. Co hráč ještě nedohrál, se nikde neukáže.
 export const SOUHVEZDI = {
   1: ['Krumpáč', [[.06, .4], [.5, .14], [.94, .4], [.5, .55], [.5, .95]], '0-1-2 1-3-4'],

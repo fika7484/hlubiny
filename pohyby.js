@@ -1,6 +1,8 @@
 // Co v městečku samo žije: vázy na polici, hrozny, rakety, světla z oken, siloměr, růžice, jiskry. Co jezdí po dráze, má jizdy.mjs.
+// Nábřeží U řeky (maják, lodě, skokani) má nabrezi.mjs.
 // Nový pohyb = funkce v KRESBY dole a u nákupu buď kus { kresli: 'jméno', … } v poli kusy (kreslí se přes věc), nebo misto.kresli (kreslí celou věc sama), nebo řádek ve VOLNE (nemá vlastní věc na ulici).
 //   vrstva: zem = na malbě pod domy a lidmi, dum = na dostavěných domech, ale pod lidmi, vzduch = přes všechno · s, v: místa na šířku a na výšku
+import { osviceny, vytvorNabrezi } from './nabrezi.js';
 export const VOLNE = [
   // lano horolezců ve skobách: [x, kde je nahoře uvázané, kde dole končí]; horolezci po něm lezou, proto visí po celé stěně
   { klic: 'horolezci', cast: 'ureky', vrstva: 'zem', kresli: 'lezeckeLano', s: [1590, 240, 420], v: [830, 756, 950] },
@@ -19,7 +21,9 @@ export const VOLNE = [
   // černé kameny v dlažbě [střed x, y, šířka, výška], v nich se odráží světlo brány
   { klic: 'skleneny-chodnik', cast: 'uveze', vrstva: 'zem', kresli: 'odlesky', s: [[1064, 903, 111, 23], [781, 891, 85, 14], [910, 913, 52, 18], [804, 915, 46, 13], [587, 848, 45, 10], [793, 840, 45, 11], [867, 848, 37, 10], [648, 860, 37, 8], [849, 819, 49, 10], [683, 906, 34, 10], [1159, 891, 33, 8], [1226, 870, 34, 8], [963, 842, 35, 7], [1056, 881, 33, 8], [626, 890, 24, 9], [1202, 846, 31, 6]], v: [[510, 1416, 132, 32], [338, 1507, 120, 25], [678, 1482, 67, 40], [490, 1504, 110, 21], [228, 1469, 82, 38], [586, 1486, 61, 32], [456, 1367, 78, 24], [402, 1478, 46, 17], [533, 1372, 61, 17], [348, 1466, 58, 15], [678, 1432, 49, 16], [196, 1393, 48, 20], [389, 1388, 53, 13], [402, 1418, 46, 15], [258, 1420, 41, 14], [662, 1364, 36, 11], [746, 1439, 42, 12], [763, 1468, 38, 10]] },
   { klic: 'nocni-louka', cast: 'ureky', vrstva: 'zem', kresli: 'padaji', s: [430, 66, 1130, 110], v: [150, 170, 700, 150] }, // kus oblohy [x, y, šířka, výška], za domy
-  // lampionový průvod: y nohou, v = výška lidí, konec = kam až na výšku dojde, než se otočí (dál je řeka)
+  // maják: lampa [x, y] a elipsa, po které obchází konec kužele [střed x, y, poloměry]
+  { klic: 'majak', cast: 'ureky', vrstva: 'vzduch', kresli: 'majak', s: { lampa: [1507, 685], obchuzka: [900, 560, 790, 440] }, v: { lampa: [832, 1347], obchuzka: [460, 940, 560, 640] } },
+  
   { klic: 'pruvod', cast: 'uveze', vrstva: 'vzduch', kresli: 'pruvod', s: { y: 856, v: 110 }, v: { y: 1478, v: 90 } },
   { klic: 'pruvod', cast: 'zalavkou', vrstva: 'vzduch', kresli: 'pruvod', s: { y: 858, v: 110 }, v: { y: 1478, v: 90 } },
   { klic: 'pruvod', cast: 'ureky', vrstva: 'vzduch', kresli: 'pruvod', s: { y: 860, v: 110 }, v: { y: 1481, v: 90, konec: 545 } },
@@ -68,7 +72,7 @@ export function kresliRucicku(cx, obr, q, x, y, w, h, u) { const r = obr('silome
 export function kresliStrelku(cx, obr, q, x, y, w, h, t, tvar) { const o = obr('ruzice-strelka'), c = obr('ruzice-cepicka'); if (!o) return; const uhel = q.uhel[tvar] * Math.PI / 180 + .07 * Math.sin(t * 1.3) + .03 * Math.sin(t * 4.1), d = w * .66, v = d * o.height / o.width; cx.save(); cx.translate(x + w / 2, y + h * .48); cx.scale(1, h / w); cx.rotate(uhel); cx.drawImage(o, -d / 2, -v / 2, d, v); cx.restore(); if (c) { const k = w * .1; cx.drawImage(c, x + w / 2 - k / 2, y + h * .48 - k * .4, k, k * .75); } }
 // modrá záře pod mostem, který nic nedrží
 export function kresliVznaseni(cx, x, y, w, h, t) { const r = w * .56, g = cx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, `rgba(70,160,255,${.5 + .16 * Math.sin(t * 1.4)})`); g.addColorStop(1, 'rgba(70,160,255,0)'); cx.save(); cx.globalCompositeOperation = 'lighter'; cx.translate(x + w / 2, y + h * .95); cx.scale(1, .42); cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, r, 0, TAU2); cx.fill(); cx.restore(); }
-export function vytvorPohyby({ cx, cas, tvar, mesto, oblast, obr, videt, uloz, zvuk, kurzor, hotovo, zakryto, lampy, oblasti }) {
+export function vytvorPohyby({ cx, cas, tvar, mesto, oblast, obr, videt, uloz, zvuk, kurzor, hotovo, zakryto, lampy, oblasti, ted = () => new Date() }) {
   const vzduch = [], krouzky = [], vuz = { kolo: -1, prazdny: -1, t: -9 }, kokrhal = {}, roj = { x: 0, y: 0, t: -9 }, uhozeno = { t: -9, n: 0 }, pochod = { od: null, t: -9 }, uder = { od: -9, v: 0, trefa: false, kolikaty: 0 }, zare = (x, y, r, b, a) => { const g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${b},${a})`); g.addColorStop(1, `rgba(${b},0)`); cx.fillStyle = g; cx.fillRect(x - r, y - r, 2 * r, 2 * r); };
   const zbyva = () => Math.max(0, RAKET - (mesto().odpaleno ?? 0));
   function jiskry(x, y, m, kolik, seme) { const t = cas(); cx.save(); cx.globalCompositeOperation = 'lighter'; for (let i = 0; i < kolik; i++) { const k = zlom(t * (.16 + .1 * nahoda(i + seme)) + nahoda(i * 3 + seme)), X = x + m * (Math.sin(t * .8 + i * 2.1) * 14 * k + (nahoda(i * 7 + seme) - .35) * 60 * k), Y = y - m * k * (70 + 60 * nahoda(i * 5 + seme)); cx.fillStyle = `rgba(255,${150 + Math.round(70 * nahoda(i))},70,${.95 * (1 - k) * clamp(k * 8)})`; cx.beginPath(); cx.arc(X, Y, m * (2.3 - 1.3 * k), 0, TAU); cx.fill(); } cx.restore(); }
@@ -77,7 +81,8 @@ export function vytvorPohyby({ cx, cas, tvar, mesto, oblast, obr, videt, uloz, z
   const osoba = (n, X, Y, v, o) => kresliOsobu(cx, obr, n, X, Y, v, o);
   // kusy téže věci, které stojí před lidmi, se nakreslí ještě jednou přes ně: [x, y, šířka, výška] v podílu obrázku
   const popredi = (q, x, y, w, h) => kresliPopredi(cx, obr, q, x, y, w, h);
-  const KRESBY = {
+  const nabrezi = vytvorNabrezi({ cx, cas, tvar, obr, zvuk, osoba, zare, skokan: () => host(krok(), 8), ted }); // místa 6 a 8 nikdo z hostů nemá, skokan proto nesedí zároveň v kavárně
+  const KRESBY = { ...nabrezi.KRESBY,
     // kavárna: u každého stolku dvojice, hosté se u nich střídají po jedné dvojici. mista: [x levého, x pravého], sed = výška sedáku, v = výška stojícího člověka, zarovky [x, y]
     stolky(q, x, y, w, h) { const s = krok(), t = cas(); q.mista.forEach((m, j) => { const p = s + 2 - (s + 2 - j) % 3, a = p === s + 2 ? clamp((vKroku() - .8) * 2) : p === s ? clamp((STRIDANI - vKroku()) * 2) : 1; m.forEach((X, i) => { const AZ = .55, v = h * q.v; osoba(host(0, 2 * p + i), x + w * X, y + h * q.sed + v * (1 - AZ), v, { az: AZ, zrcadlo: i ? -1 : 1, a, naklon: .03 * Math.sin(t * 1.3 + j * 2 + i * 3) }); }); }); popredi(q, x, y, w, h); cx.save(); cx.globalCompositeOperation = 'lighter'; q.zarovky.forEach(([a, b], i) => zare(x + w * a, y + h * b, h * .11, '255,190,90', .5 + .12 * Math.sin(t * 2.3 + i * 1.9))); cx.restore(); },
     // vyhlídka: nahoře za zábradlím vždycky někdo stojí a rozhlíží se
@@ -90,7 +95,7 @@ export function vytvorPohyby({ cx, cas, tvar, mesto, oblast, obr, videt, uloz, z
     odlesky(q) { const t = cas(), sila = .22 + .5 * clamp(dohrano() / 25); cx.save(); cx.globalCompositeOperation = 'lighter'; q[tvar].forEach(([x, y, s, v], i) => { cx.save(); cx.translate(x - s * .12 + s * .06 * Math.sin(t * .7 + i), y - v * .08); cx.scale(1, v / s); zare(0, 0, s * .42, '60,235,225', sila * (.8 + .2 * Math.sin(t * 1.6 + i * 1.7))); cx.restore(); }); cx.restore(); },
     // padající hvězdy nad loukou, každých pár vteřin jedna, a pár hvězd, které na obloze mrkají
     padaji(q) { const [x, y, w, h] = q[tvar], t = cas(), DOBA = 4.2, n = Math.floor(t / DOBA), k = (t - n * DOBA) / 1.1; cx.save(); cx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 16; i++) { cx.fillStyle = `rgba(255,248,225,${.25 + .5 * Math.max(0, Math.sin(t * (.7 + nahoda(i)) + i * 2))})`; cx.beginPath(); cx.arc(x + w * nahoda(i + 60), y + h * nahoda(i + 90), 1.3, 0, TAU); cx.fill(); } if (k < 1) { const smer = nahoda(n) < .5 ? -1 : 1, d = 150 + 60 * nahoda(n + 7), X = x + w * (.2 + .6 * nahoda(n + 3)) + smer * d * k, Y = y + h * .5 * nahoda(n + 5) + d * .42 * k, a = Math.sin(Math.PI * clamp(k * 1.05)); for (let i = 0; i < 22; i++) zare(X - smer * i * 4, Y - i * 1.7, 4.6 - i * .17, '235,240,255', a * (1 - i / 22)); zare(X, Y, 13, '255,255,240', a); } cx.restore(); },
-    // Lampionový průvod: projde jednou po koupi a pak po každé dohrané oblasti. Počká, až přes město nic neleží, a když hráč odejde, začne příště znovu.
+    
     pruvod(q) { const n = dohrano(), t = cas(), { y, v, konec } = q[tvar], W = tvar === 'v' ? 941 : 1672; if ((mesto().pruvod ?? -1) >= n) { pochod.od = null; return; } if (pochod.od === null || t - pochod.t > 2 || t < pochod.t || zakryto?.()) pochod.od = t; pochod.t = t; const delka = PRUVOD.reduce((a, p) => a + p[4] * v * p[1], 0), draha = (t - pochod.od) * (tvar === 'v' ? 46 : 62), konci = draha > delka + 120 + (konec === undefined ? W : 2 * konec);
       let usel = draha - 60; /* každý dojde až ke konci sám a tam se otočí */ PRUVOD.forEach(([jm, m, [lx, ly], b, mez], i) => { const o = obr(`npc-${jm}`), V = v * m, w = o ? V * o.width / o.height : V * .7, Y = y - V * .02 * Math.abs(Math.sin(t * 5 + i * 1.3)), zpet = konec !== undefined && usel > konec, X = zpet ? 2 * konec - usel : usel, sm = zpet ? -1 : 1; if (X > -w && X < W + w) { cx.save(); cx.fillStyle = 'rgba(8,5,20,.4)'; cx.beginPath(); cx.ellipse(X, y - 1, w * .42, V * .05, 0, 0, TAU); cx.fill(); cx.restore(); osoba(jm, X, Y, V, { zrcadlo: sm }); cx.save(); cx.globalCompositeOperation = 'lighter'; zare(X + sm * (lx - .5) * w, Y - V * (1 - ly), V * .62, b, .5 + .07 * Math.sin(t * 4 + i * 2)); cx.restore(); } usel -= mez * V; });
       if (konci) { mesto().pruvod = n; pochod.od = null; uloz?.(); } },
@@ -108,7 +113,7 @@ export function vytvorPohyby({ cx, cas, tvar, mesto, oblast, obr, videt, uloz, z
     vznaseni(q, x, y, w, h) { kresliVznaseni(cx, x, y, w, h, cas()); },
     okna(q) { kresliOkna(cx, q[tvar], cas()); },
     komin(q) { const [x, y, m] = q[tvar], t = cas(); for (let i = 0; i < 7; i++) { const k = zlom(t * .09 + i / 7); cx.fillStyle = `rgba(150,136,172,${.3 * (1 - k) * clamp(k * 6)})`; cx.beginPath(); cx.arc(x + m * (52 * k + 5 * Math.sin(i * 2 + t * .6)), y - m * 96 * k, m * (8 + 22 * k), 0, TAU); cx.fill(); } jiskry(x, y, m, 14, 3); },
-    // světlušky: krouží nad Svítící zahradou, a když je hráč poblízku prstem, letí za ním
+    
     svetlusky(q) { const [x0, y0, r] = q[tvar], t = cas(), k = kurzor?.(), blizko = k && Math.hypot(k[0] - x0, k[1] - y0) < r * 4; if (t - roj.t > 1 || t < roj.t) Object.assign(roj, { x: x0, y: y0 }); const d = Math.min(.1, Math.max(0, t - roj.t)) * 2.2; roj.t = t; roj.x += ((blizko ? k[0] : x0) - roj.x) * d; roj.y += ((blizko ? k[1] : y0) - roj.y) * d; const s = r * (blizko ? .45 : 1); cx.save(); cx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 16; i++) { const a = nahoda(i) * 6, X = roj.x + s * Math.sin(t * (.35 + .3 * nahoda(i + 5)) + a), Y = roj.y + s * .62 * Math.sin(t * (.5 + .35 * nahoda(i + 9)) + a * 2.3), z = .35 + .65 * Math.max(0, Math.sin(t * (1.1 + nahoda(i + 2)) + a * 3)); zare(X, Y, 13, '190,255,110', .55 * z); cx.fillStyle = `rgba(245,255,190,${z})`; cx.beginPath(); cx.arc(X, Y, 1.7, 0, TAU); cx.fill(); } cx.restore(); },
     // zeď s dětskými malbami: první je hned, další přibývá s každou oblastí
     malby(q, x, y, w, h) { const n = Math.max(1, Math.min(q.kolik, oblast() - q.od + 1)), sl = Math.ceil(q.kolik / 2), W = w * (q.x1 - q.x0) / sl, H = h * (q.y1 - q.y0) / 2, v = Math.min(W, H) * .94; for (let i = 0; i < n; i++) { const o = obr(`${q.obrazky}${i + 1}`); if (!o) continue; const X = x + w * q.x0 + W * (i % sl + .5), Y = y + h * q.y0 + H * (Math.floor(i / sl) + .5); cx.save(); cx.shadowColor = 'rgba(120,255,200,.9)'; cx.shadowBlur = 5 + 3 * Math.sin(cas() * 1.2 + i); cx.translate(X, Y); cx.rotate((nahoda(i + 3) - .5) * .16); cx.drawImage(o, -v / 2, -v / 2, v, v); cx.restore(); } },
@@ -128,7 +133,7 @@ export function vytvorPohyby({ cx, cas, tvar, mesto, oblast, obr, videt, uloz, z
     // řez kmenem: kruh za každou dohranou oblast, poslední je nejsvětlejší
     lezeckeLano(q) { kresliLezeckeLano(cx, q[tvar]); },
     letokruhy(q, x, y, w, h) { kresliLetokruhy(cx, q, x, y, w, h, dohrano()); },
-    // vykopávky: hlína přes hotovou dílnu, s každou vyhranou misí od zadané je z ní o kus míň, zleva doprava
+    
     hlina(q, x, y, w, h) { const o = obr(q.obrazky), n = Object.keys(hotovo?.() ?? {}).filter((id) => /^\d/.test(id) && parseInt(id) >= q.od).length, k = clamp(n / q.misi); if (!o || k >= 1) return; const d = Math.floor(o.width * k); cx.drawImage(o, d, 0, o.width - d, o.height, x + w * d / o.width, y, w * (1 - d / o.width), h); },
     kovarna(q) { const { ohen: [x, y, r], komin: [a, b, m] } = q[tvar], t = cas(), k = zlom(t / 1.15); cx.save(); cx.globalCompositeOperation = 'lighter'; zare(x, y, r * (1.2 + .5 * (1 - k)), '255,150,60', .2 + .5 * (1 - k) ** 3); for (let i = 0; i < 9; i++) { const u = nahoda(i + Math.floor(t / 1.15) * 13) * Math.PI, d = r * 1.3 * k * (.6 + .6 * nahoda(i * 3)); cx.fillStyle = `rgba(255,220,130,${(1 - k) ** 2})`; cx.beginPath(); cx.arc(x + Math.cos(u) * d, y + r * .3 - Math.sin(u) * d + r * k * k * .9, 1.7, 0, TAU); cx.fill(); } cx.restore(); jiskry(a, b, m, 9, 40); },
   };
@@ -138,9 +143,12 @@ export function vytvorPohyby({ cx, cas, tvar, mesto, oblast, obr, videt, uloz, z
   function polohaVozu(q) { const t = cas() / 15, kolo = Math.floor(t), k = t - kolo, u = k < .3 ? k / .3 : k < .62 ? 1 : k < .92 ? 1 - (k - .62) / .3 : -1; if (u < 0) return null; const C = q[tvar].cesta, i = Math.min(C.length - 2, Math.floor(u * (C.length - 1))), m = u * (C.length - 1) - i; return [...C[i].map((a, n) => a + (C[i + 1][n] - a) * m), kolo, u < 1 ? 1 : 0]; }
   function koukej() { for (let i = krouzky.length - 1; i >= 0; i--) { const p = krouzky[i], s = cas() - p.t; if (s > 3 || s < 0) { krouzky.splice(i, 1); continue; } const r = 7 + 11 * s; cx.save(); cx.strokeStyle = `rgba(226,224,240,${.8 * (1 - s / 3)})`; cx.lineWidth = 5 * (1 - s / 4); cx.beginPath(); cx.ellipse(p.x + 9 * s, p.y - 12 - 34 * s, r, r * .5, 0, 0, TAU); cx.stroke(); cx.restore(); } }
   function ohnostroj() { const t = cas(); for (let i = vzduch.length - 1; i >= 0; i--) { const p = vzduch[i], s = t - p.t; if (s > 2.7 || s < 0) { vzduch.splice(i, 1); continue; } cx.save(); if (s < .9) { const k = 1 - (1 - s / .9) ** 2, X = p.x + (p.kx - p.x) * k, Y = p.y + (p.ky - p.y) * k; for (let n = 0; n < 8; n++) zare(X - (p.kx - p.x) * n * .014, Y + n * 7, 9 - n * .7, '255,226,150', .95 - n * .1); } else { const k = (s - .9) / 1.8, R = p.r * (1 - (1 - k) ** 3); zare(p.kx, p.ky, p.r * 1.7, p.b, .55 * (1 - k) ** 2); for (let n = 0; n < 54; n++) { const a = n / 18 * TAU + (n % 3) * .12 + p.t, d = R * [1, .7, .4][n % 3], X = p.kx + Math.cos(a) * d, Y = p.ky + Math.sin(a) * d + 38 * k * k, z = .84; cx.strokeStyle = cx.fillStyle = `rgba(${n % 3 === 2 ? '255,250,215' : p.b},${(1 - k) * (.8 + .2 * Math.sin(t * 24 + n))})`; cx.lineWidth = 2.2; cx.beginPath(); cx.moveTo(p.kx + (X - p.kx) * z, p.ky + (Y - p.ky) * z); cx.lineTo(X, Y); cx.stroke(); cx.beginPath(); cx.arc(X, Y, 3.1 * (1 - k * .5), 0, TAU); cx.fill(); } } cx.restore(); } }
+  // Jak moc na člověka svítí maják (0 až 1) a znamení, že mává
+  const osvit = (cast, x, y) => VOLNE.reduce((a, q) => q.kresli === 'majak' && q.cast === cast && videt(q.klic) > .5 ? Math.max(a, osviceny(q[tvar], cas(), x, y)) : a, 0);
+  function mava(x, y, vyska, a) { const v = Math.min(vyska, 80) /* horolezci jsou tři pod sebou */, s = Math.sin(cas() * 9); cx.save(); cx.strokeStyle = `rgba(255,240,190,${.95 * clamp(a * 2)})`; cx.lineCap = 'round'; cx.lineWidth = Math.max(1.6, v * .028); for (const m of [-1, 1]) for (const r of [.13, .2]) { cx.beginPath(); cx.arc(x + m * v * .16 + s * v * .03, y - vyska + v * .02, v * r, m > 0 ? -.75 : Math.PI - .35, m > 0 ? .35 : Math.PI + .75); cx.stroke(); } cx.restore(); }
   const volne = (cast, vrstva) => { for (const q of VOLNE) if (q.cast === cast && q.vrstva === vrstva && videt(q.klic) > 0) { cx.save(); cx.globalAlpha *= videt(q.klic); KRESBY[q.kresli](q); cx.restore(); } };
   // Co ťuknutí udělá: vrátí číslo věty, nebo nic, když se věty jen střídají
-  const TUK = {
+  const TUK = { ...nabrezi.TUK,
     // čtyři žáby [x, y] v podílu obrázku, každá má svůj tón a svou větu
     zabky(misto, bod) { const [X, Y, v] = misto[tvar], o = obr(misto.obr), w = o ? v * o.width / o.height : v * 3, d = misto.zaby.map(([a, b]) => Math.hypot(bod[0] - (X - w / 2 + w * a), (bod[1] - (Y - v + v * b)) * 1.6)), n = d.indexOf(Math.min(...d)); zvuk?.(`zaba${n}`); return n; },
     // tři meteority, každý má svůj tón a svou větu
@@ -155,6 +163,7 @@ export function vytvorPohyby({ cx, cas, tvar, mesto, oblast, obr, videt, uloz, z
     kus: (q, ...ram) => KRESBY[q.kresli]?.(q, ...ram), vec: (misto, x, y, w, h, o) => KRESBY[misto.kresli](misto, x, y, w, h, o),
     zem: (cast) => volne(cast, 'zem'), dum: (cast) => volne(cast, 'dum'), vzduch: (cast) => { volne(cast, 'vzduch'); koukej(); ohnostroj(); }, uklid: () => { vzduch.length = krouzky.length = 0; },
     tuk: (klic, misto, bod) => TUK[klic]?.(misto, bod) ?? null, zbyva,
+    osvit, mava, kde: nabrezi.kde, trefa: nabrezi.trefa,
     krouzek: (x, y) => { krouzky.push({ t: cas(), x, y }); },
     // ťuknutí na vozík, který zrovna jede; pravda = trefil ho
     tukVuz: (cast, [x, y]) => { const q = VOLNE.find((a) => a.kresli === 'vozik' && a.cast === cast && videt(a.klic) > 0), p = q && polohaVozu(q); if (!p || Math.abs(x - p[0]) > 52 || y > p[1] + 10 || y < p[1] - q[tvar].v - 12) return false; if (vuz.prazdny !== p[3]) { Object.assign(vuz, { prazdny: p[3], t: cas(), x: p[0], y: p[1] }); zvuk?.('uhli'); } return true; },

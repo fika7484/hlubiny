@@ -45,7 +45,7 @@ export const zvolenyNastavec = (stav) => zvoleneNastavce(stav, 1)[0] ?? null;
 // Kdo jede s hráčem: půjčený má přednost, jinak hráčova volba, do první volby první, kdo se přistěhoval. null = nikdo. Do tvrdé sloje bez dílu nejede.
 export const zvolenyPartak = (stav, mise = null, v = vybavaHrace(stav, mise)) => { if (mise?.prinasi?.partak) return mise.prinasi.partak; if (nejede(mise, v)) return null; const ma = M.partaciMesta(stav.mesto).map(([n]) => n), q = stav.volba?.partak; return q === null ? null : ma.includes(q) ? q : ma[0] ?? null; };
 
-// Nabitý článek: jeden ze dvou power-upů, které mise nabízí. Hráčova volba platí jen pro tuhle misi, bez ní je to ten první. Kdo článek vyndá, začne bez něj.
+
 export const nabidkaClanku = (mise, stroj) => mise ? nabidka19(mise, stroj) ?? [] : [];
 export const zvolenyClanek = (stav, mise, stroj) => { const n = nabidkaClanku(mise, stroj), z = stav.volba?.clanek; return z && z.mise === mise?.id && (z.druh === null || n.includes(z.druh)) ? z.druh : n[0] ?? null; };
 

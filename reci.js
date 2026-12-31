@@ -28,6 +28,8 @@ export const VETY = {
     cela: 'Všech patnáct oblastí máš hotových na sto procent' },
   16: { uBrany: 'K bráně dole žádná šipka nevede. A stejně už u ní zase někdo stojí.', potom: 'Sopečné sklo je tvoje. Za bránou dole to šumí a vzduch tam chutná slaně. Vezmi si ručník.',
     cela: 'Všech šestnáct oblastí máš hotových na sto procent' },
+  17: { uBrany: 'Krabi lezou všude, jen bránu obcházejí. Zase u ní někdo překáží.', potom: 'Podzemní moře je tvoje. Za bránou dole je díra jako celé městečko. Ručník mi vrať.',
+    cela: 'Všech sedmnáct oblastí máš hotových na sto procent' },
 };
 // Prohraná odveta se strážcem, kterého už hráč jednou porazil: místo „dál hlídá bránu“.
 export const vetaOdvety = (jmeno) => `Tentokrát má navrch ${jmeno}. Brána zůstává otevřená.`;
@@ -49,6 +51,7 @@ export const BRANA_OTEVRENA = {
   448: 'Magnetová brána je otevřená. Magnetový král už ji nehlídá.',
   480: 'Brána pecí je otevřená. Kovaný strážce už ji nehlídá.',
   512: 'Skleněná brána je otevřená. Střepník už ji nehlídá.',
+  544: 'Mořská brána je otevřená. Potápěcí zvon už ji nehlídá.',
 };
 export const RECI = [
   // 4. oblast
@@ -321,6 +324,26 @@ export const RECI = [
   { po: 'B16', kdo: 'ucitelka', rec: 'To „ž“ v „Až“ psal někdo jiný než v „už“. Píše pečlivě, tomu bych věřila.' },
   { po: 'B16', kdo: 'strazny', rec: 'Kdo najednou změní písmo, ten něco schovává.' },
   { po: 'B16', kdo: 'lamparna', rec: 'Moje lucerna to nebyla. Tu držím v ruce, koukej.' },
+  { po: '513', kdo: 'rysovna', rec: 'Bílé místo není chyba. Šetřila jsem si na něj modrou pastelku.' },
+  { po: '513', kdo: 'tavirna', rec: 'Safír se musí tavit opatrně. Mluvím na něj potichu a on na mě kouká modře.' },
+  { po: '514', kdo: 'strazny', rec: 'Koupat se smí jen po kotníky. Po kolena už je to výprava.' },
+  { po: '517', kdo: 'vez', rec: 'Večer jsem u brány usnul. Jen na chvilku. Vzbudil mě až kohout.' },
+  { po: '517', kdo: 'lamparna', nakup: 'majak', rec: 'Maják je lampa, která se nudí. Proto se pořád otáčí.' },
+  { po: '519', kdo: 'ucitelka', rec: 'Zvoník u brány spí. Říká, že poslouchá se zavřenýma očima.' },
+  { po: '521', kdo: 'muzikant', rec: 'Škeble umí krásně klapnout. Zahraje to ale, jen když ji naštveš.' },
+  { po: '524', kdo: 'hostinec', rec: 'Krab si u mě objednal pokoj. Pak přišel a přinesl si vlastní.' },
+  { po: '525', kdo: 'hornik', rec: 'Krab chodí bokem a všude dojde. Já chodím rovně a vrážím do dveří.' },
+  { po: '528', kdo: 'kutil', rec: 'Postavil jsem vor. Plave výborně, jen pořád pod vodou.' },
+  { po: '533', kdo: 'dulni-mistr', rec: 'Dal jsem krabům čísla. Vyměnili si domky a můžu začít znovu.' },
+  { po: '534', kdo: 'obchodnice', rec: 'Přilož si mušli k uchu. Uslyšíš, kolik mi dlužíš.' },
+  { po: '537', kdo: 'kutil', nakup: 'skokani', rec: 'Z věže jsem skočil šipku. Voda říká, že to byla placka.' },
+  { po: '542', kdo: 'strazny', rec: 'Úzká cesta a hned vedle voda. To jsou dva důvody jít domů.' },
+  { po: '542', kdo: 'hostinec', nakup: 'akvarium', rec: 'Ryby z akvária koukají hostům do talíře. Rybí polévku teď vařím potají.' },
+  { po: '544', kdo: 'ucitelka', rec: 'Strážný má dva důvody jít domů. Mně stačí jeden důvod jít dál: další slovo.' },
+  { po: 'B17', kdo: 'vez', rec: 'Osm klepnutí. Chodím k bráně každý večer. Pes mi tam zabral místo.' },
+  { po: 'B17', kdo: 'ucitelka', rec: 'Až voda… A dál? Kdo takhle přestane psát, ten mě trápí schválně.' },
+  { po: 'B17', kdo: 'strazny', rec: 'Dokud tam byla voda, spal jsem líp.' },
+  { po: 'B17', kdo: 'pes', rec: 'Zív.' },
 ];
 // Věta na začátek nové oblasti: platí od její první mise, dokud dotyčný neřekne něco z ní. Nikdo tak nemluví o tom, co bylo o oblast výš. Smí platit kdekoli, proto v ní nesmí být nic z příběhu ani z jedné oblasti.
 export const NEUTRALNI = {

@@ -3,7 +3,7 @@
 export const STRECHA = { klic: 'sklenena-strecha', s: { obr: 'strecha-sklenena-sirka', ram: [181, 336, 329, 109], jiskry: [352, 470, 60] }, v: { obr: 'strecha-sklenena-vyska', ram: [143, 599, 152, 91], jiskry: [222, 736, 40] } };
 // KRYSTALOVE: lampy na hlavní cestě [od, do) a podoby, které se ťuknutím střídají [jméno, barva světla, obrázek lucerny]
 export const KRYSTALOVE = { klic: 'krystalove-lampy', lampy: [0, 10], barvy: [['tyrkysová', '40,240,225', 'lampa-krystalova'], ['mátová', '120,255,170', 'lampa-krystalova-matova'], ['růžová', '255,120,190', 'lampa-krystalova-ruzova'], ['medová', '255,196,80', 'lampa-krystalova-medova']] };
-// Svítící ulice: linky z průhledné malby se kreslí jako světlo (sviti). Od šesti večer do šesti ráno naplno, ve dne slabě.
+
 export const silaSvetla = (hodina) => hodina >= 18 || hodina < 6 ? 1 : .6;
 // VRSTVY: průhledná malba přes malbu části města, pod domy i lidmi. klic = nákup, který ji ukáže; nákup, který ve hře není, nekreslí nic. ram [x, y, šířka, výška] jako u střechy. Místa a velikost vypíše python nastroje/obrazky.py vyrob; jsou změřené podle kreseb.
 export const VRSTVY = [

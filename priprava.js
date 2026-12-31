@@ -5,7 +5,7 @@ import { MESTECKO7, OBRAZKY_MESTA7 } from './mestecko7.js'; import { MESTECKO8, 
 import { UHLI1 } from './mise4.js'; import { UHLI2 } from './mise4b.js'; import { UHLI3 } from './mise4c.js'; import { UHLI4 } from './mise4d.js';
 import { VODA1 } from './mise5.js'; import { VODA2 } from './mise5b.js'; import { VODA3 } from './mise5c.js'; import { VODA4 } from './mise5d.js';
 import { LED1 } from './mise6.js'; import { LED2 } from './mise6b.js'; import { LED3 } from './mise6c.js'; import { LED4 } from './mise6d.js';
-import { TAJNE4 } from './tajne4.js'; import { TAJNE5 } from './tajne5.js'; import { TAJNE6 } from './tajne6.js'; import { TAJNE7 } from './tajne7.js'; import { TAJNE8 } from './tajne8.js'; import { TAJNE9 } from './tajne9.js'; import { TAJNE10 } from './tajne10.js'; import { TAJNE11 } from './tajne11.js'; import { TAJNE12 } from './tajne12.js'; import { TAJNE13 } from './tajne13.js'; import { TAJNE14 } from './tajne14.js'; import { TAJNE15 } from './tajne15.js'; import { TAJNE16 } from './tajne16.js'; import { MESTECKO16, OBRAZKY_MESTA16 } from './mestecko16.js';
+import { TAJNE4 } from './tajne4.js'; import { TAJNE5 } from './tajne5.js'; import { TAJNE6 } from './tajne6.js'; import { TAJNE7 } from './tajne7.js'; import { TAJNE8 } from './tajne8.js'; import { TAJNE9 } from './tajne9.js'; import { TAJNE10 } from './tajne10.js'; import { TAJNE11 } from './tajne11.js'; import { TAJNE12 } from './tajne12.js'; import { TAJNE13 } from './tajne13.js'; import { TAJNE14 } from './tajne14.js'; import { TAJNE15 } from './tajne15.js'; import { TAJNE16 } from './tajne16.js'; import { TAJNE17 } from './tajne17.js'; import { MESTECKO16, OBRAZKY_MESTA16 } from './mestecko16.js'; import { MESTECKO17, OBRAZKY_MESTA17 } from './mestecko17.js';
 import { NAKUPY4, ZAKAZKY4 } from './nakupy4.js'; import { NAKUPY5, ZAKAZKY5 } from './nakupy5.js'; import { NAKUPY6, ZAKAZKY6 } from './nakupy6.js';
 import { NAKUPY7, ZAKAZKY7 } from './nakupy7.js'; import { PLYN1 } from './mise7.js'; import { PLYN2 } from './mise7b.js'; import { PLYN3 } from './mise7c.js'; import { PLYN4 } from './mise7d.js';
 import { NAKUPY8, ZAKAZKY8 } from './nakupy8.js'; import { HOUBY1 } from './mise8.js'; import { HOUBY2 } from './mise8b.js'; import { HOUBY3 } from './mise8c.js'; import { HOUBY4 } from './mise8d.js';
@@ -22,7 +22,7 @@ import { NAKUPY16, ZAKAZKY16 } from './nakupy16.js'; import { NAKUPY17, ZAKAZKY1
 import { NAKUPY12, ZAKAZKY12 } from './nakupy12.js'; import { MESTECKO12, OBRAZKY_MESTA12 } from './mestecko12.js'; import { PLATINA1 } from './mise12.js'; import { PLATINA2 } from './mise12b.js'; import { PLATINA3 } from './mise12c.js'; import { PLATINA4 } from './mise12d.js';
 export const SE_ZONAMI = !!globalThis.process?.env?.HLUBINY_ZONY;
 // Poslední zóna zapnutá pro hráče. Zapíná se jen celá zóna a odspodu, bez mezery; vypnout ji jde snížením čísla.
-export const ZAPNUTO_DO = +(globalThis.process?.env?.HLUBINY_DO ?? 16), jeZapnuta = (z) => SE_ZONAMI || z.cislo <= ZAPNUTO_DO;
+export const ZAPNUTO_DO = +(globalThis.process?.env?.HLUBINY_DO ?? 17), jeZapnuta = (z) => SE_ZONAMI || z.cislo <= ZAPNUTO_DO;
 const cislo = (id) => parseInt(id) + (/A$/.test(id) ? .5 : 0), sloz = (...d) => { const vse = d.flat(); return vse.filter((m) => !m.stola || vse.some((x) => `${x.id}A` === m.id)).sort((a, b) => cislo(a.id) - cislo(b.id)); }; // štola čeká na svou hlavní misi
 export const MISE4 = sloz(UHLI1, UHLI2, UHLI3, UHLI4), MISE5 = sloz(VODA1, VODA2, VODA3, VODA4), MISE6 = sloz(LED1, LED2, LED3, LED4), MISE7 = sloz(PLYN1, PLYN2, PLYN3, PLYN4), MISE8 = sloz(HOUBY1, HOUBY2, HOUBY3, HOUBY4), MISE9 = sloz(ZLATO1, ZLATO2, ZLATO3, ZLATO4), MISE10 = sloz(JANTAR1, JANTAR2, JANTAR3, JANTAR4), MISE11 = sloz(TITAN1, TITAN2, TITAN3, TITAN4), MISE12 = sloz(PLATINA1, PLATINA2, PLATINA3, PLATINA4), MISE13 = sloz(RUBIN1, RUBIN2, RUBIN3, RUBIN4), MISE14 = sloz(MAGNET1, MAGNET2, MAGNET3, MAGNET4), MISE15 = sloz(WOLFRAM1, WOLFRAM2, WOLFRAM3, WOLFRAM4), MISE16 = sloz(SKLO1, SKLO2, SKLO3, SKLO4), MISE17 = sloz(SAFIR1, SAFIR2, SAFIR3, SAFIR4); // na pravidla vláčku čeká dvacet misí zóny 12 a 387, 406 a 467
 export const ZONY_NAVIC = [
@@ -39,7 +39,7 @@ export const ZONY_NAVIC = [
   { cislo: 14, jmeno: 'Magnetová dutina', mise: MISE14, mestecko: MESTECKO14, obrazkyMesta: OBRAZKY_MESTA14, nakupy: NAKUPY14, zakazky: ZAKAZKY14, tajne: TAJNE14, vynos: { magnetit: 8, kobalt: 4 }, nabijeni: 6 },
   { cislo: 15, jmeno: 'Pece obrů', mise: MISE15, mestecko: MESTECKO15, obrazkyMesta: OBRAZKY_MESTA15, nakupy: NAKUPY15, zakazky: ZAKAZKY15, tajne: TAJNE15, vynos: { wolfram: 8, uhli: 4 }, nabijeni: 6 },
   { cislo: 16, jmeno: 'Sopečné sklo', mise: MISE16, mestecko: MESTECKO16, obrazkyMesta: OBRAZKY_MESTA16, nakupy: NAKUPY16, zakazky: ZAKAZKY16, tajne: TAJNE16, vynos: { obsidian: 8, sira: 4 }, nabijeni: 6 },
-
+  { cislo: 17, jmeno: 'Podzemní moře', mise: MISE17, mestecko: MESTECKO17, obrazkyMesta: OBRAZKY_MESTA17, nakupy: NAKUPY17, zakazky: ZAKAZKY17, tajne: TAJNE17, vynos: { safir: 8, cin: 4 }, nabijeni: 6 },
 ];
 for (const z of ZONY_NAVIC) Object.assign(z, HUDBA_ZON[z.cislo] ?? {}); // vlastní hudba a zvuky. Při stěhování zóny do oblasti.mjs stačí do jejího řádku napsat ...HUDBA_ZON[číslo]
 // Písmena v mapě jim dává pole rudy v misi: rudy: ['uhli', 'zelezo'] znamená H a K uhlí, e a E železo.
@@ -57,7 +57,7 @@ export const SUROVINY_NAVIC = {
   magnetit: { jm: 'Magnetit', koho: 'magnetitu', co: 'magnetit', rozbita: 'magnetit rozbitý', sklad: 'magnetit', znaky: '', obr: 'magnetit', ruda: { tvaru: 5 } },
   wolfram: { jm: 'Wolfram', koho: 'wolframu', co: 'wolfram', rozbita: 'wolfram rozbitý', sklad: 'wolfram', znaky: '', obr: 'wolfram', ruda: { tvaru: 5 } },
   obsidian: { jm: 'Obsidián', koho: 'obsidiánu', co: 'obsidián', rozbita: 'obsidián rozbitý', sklad: 'obsidian', znaky: '', obr: 'obsidian', ruda: { tvaru: 5 } },
-
+  safir: { jm: 'Safír', koho: 'safíru', co: 'safír', rozbita: 'safír rozbitý', sklad: 'safir', znaky: '', obr: 'safir', ruda: { tvaru: 5 } },
 
 
 
