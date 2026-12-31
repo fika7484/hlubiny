@@ -1,4 +1,19 @@
-// zóna 16 ještě není ve hře
-export const KARTY_VYBAVY16 = {};
-export const OBRAZKY_VYBAVY16 = [];
-export const UKAZKY_VYBAVY16 = {};
+// Výbava šestnácté oblasti: ukázky ke kartám nákupů (nakupy16.mjs) a karta jejího výrobku.
+// Co věci dělají, je v pravidla16.mjs a jadro.mjs, náhradní kresba v nahrady16.mjs.
+export const KARTY_VYBAVY16 = {
+  'vyrobek-kapesni-zrcadlo': { ikona: 'kapesni-zrcadlo', titul: 'KAPESNÍ ZRCADLO', jak: 'Vezmi si ho na kartě mise před začátkem. Pracuje samo.', co: 'První výbuch v misi se zopakuje ještě jednou na druhé straně desky. Co je vlevo, opakuje se stejně daleko vpravo. Co je uprostřed, se neopakuje. Výbuch jen v prostředním sloupci zrcadlo nespotřebuje.', ukazky: ['zrcadlo'], popisky: ['STEJNÝ VÝBUCH NAPROTI'] },
+};
+export const OBRAZKY_VYBAVY16 = ['kapesni-zrcadlo']; // zatím je kreslí nahrady16.mjs
+export const UKAZKY_VYBAVY16 = {
+  kotel4: { dosyp: 716, okno: [1, 1, 7, 7], rychle: true, kotel: 6, stroj: { kotel: 4, dvojice: 3, tyc: 0, kridla: 0, naloz: 1, vrtak: 1, prach: 1 }, kroky: [['kotel', [4, 3]], ['tah', [4, 3], [4, 4]], ['odpal', [1, 7]], ['odpal', [1, 1]], ['odpal', [2, 1]]], mapa: ['fcfzyfzfc', 'muzyymmuc', 'zummcmycf', 'fycczczyc', 'yzfcbmczy', 'hhhhhhhhh', 'kkkkkkkkk', 'kkkkkkkkk', 'cmmzfymmy'] },
+  dlouheOstri: { dosyp: 243, okno: [1, 2, 7, 5], rychle: true, stroj: { ostri: 1, vrtak: 2, tyc: 1 }, tvrda: [[7, 4, 5]], kroky: [['odpal', [4, 2]], ['tah', [3, 5], [3, 6]]], mapa: ['zfmffcycc', 'zcycmmzfc', 'yzcczfccy', 'fmmffzmff', 'kfufmczkk', 'fmfcmfzfc', 'kkkkkkkkk', 'kkkkkkkkk', 'zfyczmymc'] },
+  tezkySesuv: { dosyp: 619, okno: [1, 1, 7, 7], rychle: true, stroj: { sesuv: 1, prach: 1 }, tvrda: [[4, 5, 2]], kroky: [['tah', [4, 3], [4, 4]]], mapa: ['fyzfcyffc', 'mzmzyymyf', 'cmcyccyzc', 'cfymcmzcy', 'fczczmzcm', 'kkkkhkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'zyfyczycy'] },
+  matousRada: { dosyp: 113, okno: [0, 2, 9, 6], rychle: true, partak: 'matous', stroj: { matous: 2, prach: 1}, kroky: [['partak', [5, 4], { radou: true}], ['tah', [3, 4], [4, 4]]], mapa: ['cmyzfymcy', 'fyczycmfc', 'zfzfzfczf', 'yyfmczfyc', 'fmzczcycz', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'ymffyffzc'] },
+  ozvena: { dosyp: 609, okno: [1, 1, 7, 7], nastavec: 'ozvena', stroj: { sonar: 3, dvojice: 3 }, veci: [['lucerna', 4, 6]], tvrda: [[4, 5, 3], [3, 6, 3], [5, 6, 3], [4, 7, 3], [8, 7, 9], [7, 8, 9]], kroky: [['tah', [2, 3], [2, 4]]], mapa: ['cycyzzcmy', 'yfymfzzmc', 'zmyssyzzc', 'yczzfmyff', 'fcfmmzcmm', 'kkkkkkkkk', 'kkkk1kkkk', 'kkkkkkkkk', 'mcfmzmzcy'] },
+  klin3: { dosyp: 101, okno: [1, 1, 7, 7], rychle: true, stroj: { klin: 3, tyc: 1, vrtak: 1}, kroky: [['nastroj', 'klin', [2, 4]], ['odpal', [3, 2]]], mapa: ['yzmfmccmc', 'ffccymzyc', 'cfcfymymf', 'ccumzyyzm', 'yzyyccfym', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', 'cfycffmfc'] },
+  svetlice4: { dosyp: 249, okno: [1, 2, 7, 6], rychle: true, stroj: { svetlice: 4, dvojice: 1, kanarek: 1, naloz: 1, prach: 1, kridla: 0}, tvrda: [[4, 6, 3]], kroky: [['nastroj', 'svetlice', [6, 4]], ['tah', [3, 2], [3, 3]]], mapa: ['mmyczmymy', 'mzmfmmffz', 'ffzymzzfc', 'zmqqyyzcf', 'yzmcyzyym', 'hhhhhhhhh', 'kkkhkhkkk', 'kkkkkkkkk', 'zfyfzmfyy'] },
+  zrcadlo: { dosyp: 122, okno: [0, 2, 9, 6], rychle: true, vyrobek: 'kapesni-zrcadlo', stroj: { prach: 1, naloz: 1 }, kroky: [['odpal', [4, 1]]], mapa: ['yffzfzzyz', 'zfmyfymfy', 'fyzfzcyyf', 'zfcczccff', 'fbfmfzffc', 'hhhkkkhhh', 'kkkkkkkkk', 'kkkkkkkkk', 'fmmzfcmff'] },
+  brus4: { dosyp: 545, okno: [1, 1, 7, 7], rychle: true, stroj: { brus: 4, vrtak: 1, tyc: 1 }, kroky: [['nastroj', 'brus', [3, 4], { smer: 's' }], ['odpal', [4, 4]]], mapa: ['zcmcczzyf', 'ycmzcfccf', 'yycczczmy', 'cmzyymzcm', 'mfzmycffm', 'kkkkhkkkk', 'kkkkhkkkk', 'kkkkkkkkk', 'fzmfcmzfm'] },
+  minovePole: { dosyp: 535, okno: [1, 1, 7, 7], rychle: true, nastavec: 'miny', stroj: { sonar: 1, dvojice: 2, naloz: 1, prach: 1 }, kroky: [['tah', [2, 3], [2, 4], { miny: [38, 40, 42, 24] }], ['odpal', [4, 2]]], mapa: ['ycmyfzmfy', 'mmcczzfcc', 'zmzsbmzff', 'yzczczzcz', 'mfzmfzyfy', 'hhhhhhhhh', 'kkkkkkkkk', 'kkkkkkkkk', 'mmfzccfcm'] },
+  odrazeneBrity: { dosyp: 680, okno: [1, 1, 8, 7], rychle: true, nastavec: 'brity', stroj: { dvojice: 1, vrtak: 1, tyc: 1, naloz: 1, prach: 1 }, kroky: [['tah', [4, 3], [4, 4], { smer4: 0 }]], mapa: ['yfcczcymz', 'cyyzmzcyy', 'mycffyymm', 'ccyzmffcy', 'kffubcfyy', 'kkkhkkzzm', 'kkkkkkkkk', 'kkkkkkkkk', 'fyczfcmzc'] },
+};

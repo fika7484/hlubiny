@@ -43,7 +43,7 @@ export function priletel(g, i, retez) { if (!g.svetlic3?.includes(i)) return; co
 
 // ---------- Kapesní zrcadlo (výrobek) ----------
 // První výbuch v misi, tedy první power-up nebo dvojice, která do něčeho udeří, se hned zopakuje na druhé straně desky: stejná pole převrácená vlevo a vpravo, stejnou silou. Co z něj chytlo řetězem, se už neopakuje.
-// Prostřední sloupec protějšek nemá. Výbuch, který celý leží v něm, zrcadlo nespotřebuje a čeká na další, stejně jako Kotel, Tavicí jádro a položené miny, které samy do ničeho neudeří. Za sklo dvojčete zrcadlo jako každý výrobek nedosáhne.
+// Co je uprostřed, se neopakuje. Výbuch jen v prostředním sloupci zrcadlo nespotřebuje. Výbuch, který celý leží v něm, zrcadlo nespotřebuje a čeká na další, stejně jako Kotel, Tavicí jádro a položené miny, které samy do ničeho neudeří. Za sklo dvojčete zrcadlo jako každý výrobek nedosáhne.
 // g.odraz = { g, pole: Map(pole -> síla), zdroj, prach } žije jen po dobu jednoho účinku. Kopie, na kterých si účinek hledá cíl, ho s ním sdílejí, proto si pamatuje, komu patří.
 export const naproti = (i) => i - i % J.N + J.N - 1 - i % J.N;
 export function zapisOdraz(g, pole, S) { const o = g.odraz; if (o.g !== g) return; o.zdroj ??= g.zdroj; for (const i of pole) { if (g.prach && J.mokre(g, i)) continue; o.pole.set(i, Math.max(o.pole.get(i) ?? 0, S.get ? S.get(i) ?? 1 : S)); } if (g.prach) o.prach = true; }

@@ -1,6 +1,6 @@
 // Obraz souboje se strážním strojem: stroj po dílech, výdrž, odpočty, cíle úderů na desce, střely a pády dílů. Pravidla jsou v boss.mjs.
 // Díly leží na společném plátně 1152 × 768 a místa vypsal nastroje/bossove.py. kloub = bod, kolem kterého se díl pohybuje; poradi = co se kreslí dřív.
-import * as BO from './boss.js'; import { DAVKA } from './davka.js'; import { vetaOdvety } from './reci.js'; import { PODOBA as MECH } from './duelmech.js'; import { PODOBA as VYTRUSNIK } from './duelvytrusnik.js'; import { PODOBA as MINCIR } from './duelmincir.js'; import { PODOBA as DREVORUBEC } from './dueldrevorubec.js'; import { PODOBY_KRMENI } from './krmeni.js'; import { UMI, vytvorSchopnosti } from './schopnosti.js';
+import { STRAZCI as SACHTA } from './sachta.js'; import * as BO from './boss.js'; import { DAVKA } from './davka.js'; import { vetaOdvety } from './reci.js'; import { PODOBA as MECH } from './duelmech.js'; import { PODOBA as VYTRUSNIK } from './duelvytrusnik.js'; import { PODOBA as MINCIR } from './duelmincir.js'; import { PODOBA as DREVORUBEC } from './dueldrevorubec.js'; import { PODOBY_KRMENI } from './krmeni.js'; import { UMI, vytvorSchopnosti } from './schopnosti.js';
 export const PLATNO = [1152, 768];
 // zvuky každého stroje: máchnutí, dopad úderu podle zvláštnosti a co má jen on; ostatní je společné. Nahrávky jsou ve zvuk.mjs.
 // Vlastní zvuky prvních strážců z nahrávací dávky. Dokud nejsou nahrané, hrají ty z PODOBY.
@@ -47,14 +47,15 @@ for (const [klic, q] of Object.entries(VLASTNI)) for (const [co, n] of Object.en
 export const BARVY_KRYSTALU = { 0: '#4aa3ff', 1: '#45d483', 2: '#ffc93d', 4: '#ff5a5f' }; // podle barvy kamene
 // Věta po prohře, stejná pro všechny strážce. Platí první, která sedí: nespadl žádný díl · kryt ještě drží · srdce kryje krystal · kolik zásahů chybělo.
 export function vetaProhry(jmeno, b, odveta = false) { const C = PODOBY[b.klic].casti, n = b.dily.srdce.hp, konec = BO.DILY.every((d) => BO.zije(b, d)) ? 'Nepřišel o žádný díl.' : BO.zije(b, 'prilba') ? C.prilba.drzi : BO.krystal(b, 'srdce') ? C.srdce.krystal : `K výhře ${n === 1 ? 'chyběl 1 zásah' : n < 5 ? `chyběly ${n} zásahy` : `chybělo ${n} zásahů`} do srdce.`; return odveta ? `${vetaOdvety(jmeno)} ${konec}` : `${jmeno} dál hlídá bránu. ${konec}`; }
-export const castiStrazce = (klic) => PODOBY[klic].casti, kartaSouboje = (klic) => castiStrazce(klic).navod ? castiStrazce(klic).navod : castiStrazce(klic) === ZELEZNY_OBR ? 'navod-souboj' : `navod-souboj-${klic}`; // železní obři sdílejí jednu kartu, ostatní mají vlastní ze svých slov (skládá ji ukazky.mjs)
+// strážce šachty (Propadni se) nemá díly ani kresby po kusech: na kartě, na mapě i v nálezech ho zastupuje portrét
+export const castiStrazce = (klic) => klic in SACHTA ? { navod: 'navod-propadni' } : PODOBY[klic].casti, kartaSouboje = (klic) => castiStrazce(klic).navod ? castiStrazce(klic).navod : castiStrazce(klic) === ZELEZNY_OBR ? 'navod-souboj' : `navod-souboj-${klic}`; // železní obři sdílejí jednu kartu, ostatní mají vlastní ze svých slov (skládá ji ukazky.mjs)
 // Popisky, odpočty a proužky nad deskou: kdo má krystaly, má u každé části barvu jejího krystalu, jinak platí obecné barvy částí.
 export const barvaDilu = (P, d) => P.barvy?.[d] ?? BARVY[d];
 export const BARVY = { leva: '#ff9d5c', prilba: '#ffd76a', srdce: '#5ffcf1', prava: '#c79bff' };
 // tmavá podoba dílu: zakryté srdce a zhaslý stroj
 export function zatemni(o) { const c = document.createElement('canvas'); c.width = o.width; c.height = o.height; const q = c.getContext('2d'); q.drawImage(o, 0, 0); q.globalCompositeOperation = 'source-atop'; q.fillStyle = 'rgba(9,14,30,.66)'; q.fillRect(0, 0, c.width, c.height); return c; }
-export const hlavaStrazce = (klic) => `boss-${klic}-${PODOBY[klic]?.hlava ?? (!PODOBY[klic] || PODOBY[klic].mista.prilba ? 'prilba' : 'telo')}`; // jak strážce vypadá mimo boj; kdo nemá zvláštní hlavu, ukáže trup
-export const obrazky = (klic) => [...PODOBY[klic].poradi, ...(PODOBY[klic].hlava ? [PODOBY[klic].hlava] : []), ...Object.values(PODOBY[klic].krystaly ?? {}).flatMap(([n, , , , r]) => [n, r]), ...(PODOBY[klic].voda?.obr ?? []), ...(PODOBY[klic].navic ?? [])].map((d) => `boss-${klic}-${d}`);
+export const hlavaStrazce = (klic) => klic in SACHTA ? SACHTA[klic].portret : `boss-${klic}-${PODOBY[klic]?.hlava ?? (!PODOBY[klic] || PODOBY[klic].mista.prilba ? 'prilba' : 'telo')}`; // jak strážce vypadá mimo boj; kdo nemá zvláštní hlavu, ukáže trup
+export const obrazky = (klic) => klic in SACHTA ? [SACHTA[klic].portret] : [...PODOBY[klic].poradi, ...(PODOBY[klic].hlava ? [PODOBY[klic].hlava] : []), ...Object.values(PODOBY[klic].krystaly ?? {}).flatMap(([n, , , , r]) => [n, r]), ...(PODOBY[klic].voda?.obr ?? []), ...(PODOBY[klic].navic ?? [])].map((d) => `boss-${klic}-${d}`);
 // Strážce se ukáže, až když je načtený celý (nález O09), do té doby je brána prázdná. Kdyby se některý díl nenačetl vůbec, po CEKA_NEJVYS sekundách se ukáže, co je, aby se nebojovalo s ničím.
 export const cely = (OBR, klic) => obrazky(klic).every((n) => OBR[n]), CEKA_NEJVYS = 10, VYNORI = .35;
 

@@ -480,9 +480,17 @@ export const PREKAZKY = {
   // Krab poustevník: prekazky: { krab: [[x, y, { ruda: 2 }]] }. Bóje je v g.boje, síť v jadro.mjs (sit).
 
   // Zóna 16. Skleněné patro: prekazky: { patro: [[x, y, { w: 1 až 5, cislo: 2 až 5 }]] }, x a y = levý kraj tabule. Pod ním bývá dutina, v mapě znak _. Pravidla v jadro.mjs (zmerPatra, propad).
-
+  patro: { jm: 'Skleněné patro', obrazky: ['sklenene-patro', 'sklenene-patro-jedno', 'sklenene-patro-praskliny', IKONA_SKLA], kratce: 'PATRO', rodina: 'poradi', veta: 'Udělej nad ním díru. Když do ní kameny spadnou, praskne.', deska: { t: 1 }, obdelnik: true, uprav: upravPatro, bezRudy: true, podklad: 'kamen', vrstva: () => [],
+    karta: { ikona: 'ikona-patro', pomer: .95, titul: 'SKLENĚNÉ PATRO', nadpisy: ['CO UDĚLÁŠ', 'CO ZNAMENÁ ČÍSLO'], jak: 'Rány po skle sklouznou. Spoj kameny těsně nad ním a vznikne díra. Když je dost hluboká, padající kameny sklo prorazí.', co: 'Tolik prázdných polí hned nad sklem musí díra mít. Stačí jeden dost hluboký sloupec: praskne celé patro a kameny propadnou pod něj. Prorazí ho i věc, když dopadne aspoň s tolika ranami.', ukazky: ['patroPraskne'], popisky: ['DÍRA HLUBOKÁ TŘI POLE'] },
+    ukazky: {
+      patroPraskne: { dosyp: 637, okno: [2, 1, 5, 7], rychle: true, prekazky: { patro: [[3, 5, { w: 3, cislo: 3 }]] }, kroky: [['tah', [3, 5], [3, 6]]], mapa: ['zmyfzzymc', 'yfzyccymy', 'zyffcyfym', 'fzcffzyff', 'yzcmzyymc', 'kkkmzykkk', 'kkk___kkk', 'kkkkkkkkk', 'zzffymcmm'] },
+      patroDve: { dosyp: 242, okno: [2, 0, 5, 9], rychle: true, pruh: 'cil', cile: [{ typ: 'skla', n: 2 }], prekazky: { patro: [[3, 3, { w: 3, cislo: 3 }], [3, 7, { w: 3, cislo: 4 }]] }, kroky: [['tah', [0, 3], [0, 4]]], mapa: ['cycfyzyym', 'zmfymffyf', 'zfcymzzcy', 'kkkffzkkk', 'kkk___kkk', 'kkk___kkk', 'kkk___kkk', 'kkkffckkk', 'kkk___kkk'] /* tři mezery a čtyřka jako v 488 (X08) */ },
+    },
+    cil: { typ: 'skla', obr: IKONA_SKLA, jm: 'SKLA', delej: 'rozbij', kolik: (n) => `${n} ${n === 1 ? 'sklo' : n > 1 && n < 5 ? 'skla' : 'skel'}`,
+      karta: { ikona: IKONA_SKLA, pomer: .95, titul: 'NOVÝ CÍL: ROZBIJ SKLO', nadpisy: ['CO UDĚLÁŠ', 'CO SE POČÍTÁ'], jak: 'Rozbij tolik skel, kolik chce cíl mise. Za každé prasklé patro máš jedno.', co: 'Úzké i široké patro je pořád jen jedno sklo. Nezáleží na tom, jaké má číslo, ale prasknout musí celé. Ze skály musíš dostat i všechny věci.', ukazky: ['patroPraskne'], popisky: ['JEDNO PATRO, JEDNO SKLO'] } } },
   // druhá karta k témuž: přijde s první misí, kde leží dvě patra nad sebou
-
+  patroPod: { jm: 'Patro pod patrem', kratce: 'PATRO', rodina: 'poradi', veta: 'Kameny propadnou dolů a s nimi může prasknout další patro.', mise: (m) => { const p = m.prekazky?.patro ?? []; return p.some(([x, y, a]) => p.some(([u, v, b]) => v > y && u < x + a.w && x < u + b.w)); }, lezi: () => false, pole: () => false,
+    karta: { ikona: 'ikona-patro', pomer: .95, titul: 'PATRO POD PATREM', nadpisy: ['CO SE STANE', 'KDY PRASKNE I DOLNÍ'], jak: 'Rozbij horní patro. Kameny propadnou až na dolní a to může prasknout stejným tahem.', co: 'U dolního patra se díra měří znovu. Počítají se prázdná pole mezi patry a k nim jedno po horním patře. Je jich aspoň tolik, kolik ukazuje dolní číslo? Praskne taky.', ukazky: ['patroDve'], popisky: ['DVĚ PATRA NARÁZ'] } },
   // Zóna 12. Důlní vláček: koleje: [[x, y, délka 3 až 9, 'v' | 's'], …], x a y = levý nebo horní konec, nejvýš čtyři. Podklad pod poli, i pod skálou. Pravidla v jadro.mjs (vlacky, usek, rozjed), obraz ve vlacek.mjs.
   vlacek: { jm: 'Důlní vláček', kratce: 'VLÁČEK', rodina: 'poradi', veta: 'Kameny na koleji drží pohromadě a jedou všechny naráz.', obrazky: OBRAZKY_VLACKU, mise: (m) => !!m.koleje?.length, pole: () => false,
     karta: { ikona: IKONA_VLACKU, pomer: .95, titul: 'DŮLNÍ VLÁČEK', nadpisy: ['JAK S NÍM POJEDEŠ', 'CO SE STANE'], jak: 'Kameny na koleji drží pohromadě. Zatáhni za jeden podél koleje a celý vláček popojede o pole.', co: 'Jízda musí něco spojit. Jinak se vláček vrátí a tah ti zůstane. Kámen, který vyjede na konci, se tunelem vrátí na začátek. Napříč přes kolej prohodíš jen dva kameny, jako jinde.', ukazky: ['vlacekJede', 'vlacekNic'], popisky: ['JEDE CELÝ VLÁČEK', 'NIC SE NESPOJÍ, VRÁTÍ SE'] },
@@ -510,9 +518,16 @@ export const PREKAZKY = {
   // Křehký džbán: dzbany: [[x, y, { druh: 0 až 2 }?], …], nejvýš tři (vicDzbanu: true pustí víc), a police: [[x, y, šířka], …], řádek, na který mají dojet. Cíl dzbany je povinný. Pravidla v dzban.mjs, kresba v dzbanobraz.mjs.
 
   // Dvojče za sklem: dvojce: { okno: [x, y], sirka, vyska, skla: [[x, y, { znacek: 1 až 3 }]] }, x a y = levý horní roh, velikost 3 × 4, 4 × 3 nebo 4 × 4. Je to podklad jako kovadlina. Pravidla v jadro.mjs (dvojnici, dvojiTah).
-
+  dvojce: { jm: 'Dvojče za sklem', obrazky: ['dvojce-okno', 'dvojce-sklo', 'dvojce-odlesk', IKONA_SKLA], info: 'Za sklo nedosáhneš. Pohne se s kamenem, který svítí v okně.', nejde: 'Za sklo nedosáhneš. Táhni v okně, tam se to zopakuje.', naradi: 'Nářadí za sklo nedosáhne.', prasklo: 'SKLO PRASKLO', kratce: 'DVOJČE', rodina: 'poradi', veta: 'Za sklem se opakuje každá výměna, kterou uděláš v okně.', mise: (m) => !!m.dvojce, pole: () => false,
+    karta: { ikona: IKONA_DVOJCETE, pomer: .95, titul: 'DVOJČE ZA SKLEM', nadpisy: ['CO UDĚLÁŠ', 'KDY TAH PLATÍ'], jak: 'Prohoď dva kameny v okně bez skla. Za sklem se stejným směrem prohodí jejich dvojčata. Prstem na ně nedosáhneš.', co: 'Ťukni na kámen a uvidíš jeho dvojče. Táhneš doprava? I dvojče jede doprava. Stačí spojení na jedné straně. Výměna přes okraj okna se za sklem neopakuje.', ukazky: ['dvojceTam'], popisky: ['TÁHNEŠ TADY, SPOJÍ SE TAM'] },
+    ukazky: {
+      dvojceTam: { dosyp: 653, okno: [0, 0, 9, 5] /* i s řádkem nad okny: je v něm značka na rámu a třetí kámen spojení */, rychle: true, dvojce: { okno: [0, 1], sirka: 4, vyska: 4, skla: [[5, 1, { znacek: 1 }]] }, kroky: [['tah', [1, 1], [2, 1]]], mapa: ['ccmmfmcmz', 'mzmymffmc', 'fccmyfzfy', 'yzymcmcyy', 'ffcycfcym', 'yzmyzyycc', 'kkkkkkkkk', 'kkkkkkkkk', 'fyyzfmfzc'] },
+      dvojceObe: { dosyp: 653, okno: [0, 0, 9, 5], rychle: true, pruh: 'cil', cile: [{ typ: 'skla', n: 1 }], dvojce: { okno: [0, 1], sirka: 4, vyska: 4, skla: [[5, 1, { znacek: 1 }]] }, kroky: [['tah', [2, 2], [2, 3]]], mapa: ['ccmmfmcmz', 'mzmymffmc', 'fccmyfzfy', 'yzymcmcyy', 'ffcycfcym', 'yzmyzyycc', 'kkkkkkkkk', 'kkkkkkkkk', 'fyyzfmfzc'] },
+    },
+  },
   // druhá karta k témuž: přijde s první misí, která chce sklo rozbít
-
+  dvojcePraskne: { jm: 'Prasknutí skla', kratce: 'SKLO', rodina: 'poradi', veta: 'Spoj jedním tahem kámen i jeho dvojče a sklo praskne.', mise: (m) => !!m.dvojce && !!m.cile?.some((c) => c.typ === 'skla'), lezi: () => false, pole: () => false,
+    karta: { ikona: IKONA_SKLA, pomer: .95, titul: 'JAK PRASKNE SKLO', nadpisy: ['CO UDĚLÁŠ', 'KOLIKRÁT'], jak: 'Na platný tah stačí spojení na jedné straně. Aby sklo prasklo, musíš spojit kámen i jeho dvojče najednou.', co: 'Spojit se musí kámen, kterým hýbeš, i jeho dvojče, a to jedním tahem. Pak zhasne jedna značka. Uvidíš to už při tažení. S poslední značkou sklo praskne a máš jedno sklo do cíle.', ukazky: ['dvojceObe'], popisky: ['TADY I ZA SKLEM NARÁZ'] } },
   // Zóna 19. Odrážeč: paprsek a odrazece v misi, růže v prekazky. Pravidla v pravidla19.mjs (paprsek, posvit).
 
 

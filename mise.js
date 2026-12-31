@@ -1,10 +1,10 @@
 // Co platí pro mise všech oblastí: pořadí, výbava, nářadí do mise a Mistrovy úkoly. Desky leží po oblastech v mise1.mjs, mise2.mjs…, seznam oblastí v oblasti.mjs.
 import { OBLASTI, cisloOblasti, hlavniOblasti, jePrekreslena, oblastCislo } from './oblasti.js';
-import { BOSSOVE, CHYSTANI } from './boss.js'; import { braniVzit, nakupy } from './stavba.js'; import { MODULY, NARADI as TABULKA_NARADI, NASTROJE, NOVY_STROJ, POWERUPY, pole } from './powerupy.js';
+import { BOSSOVE, CHYSTANI, SACHTY } from './boss.js'; import { braniVzit, nakupy } from './stavba.js'; import { MODULY, NARADI as TABULKA_NARADI, NASTROJE, NOVY_STROJ, POWERUPY, pole } from './powerupy.js';
 export const MISE1 = OBLASTI[0].mise, NABIJENI = OBLASTI[1].nabijeni; // první oblast a tempo výtahu druhé, ptají se na ně měřicí nástroje a testy
 export const MISE = OBLASTI.flatMap((o) => o.nabijeni ? o.mise.map((m) => ({ nabijeni: o.nabijeni, ...m })) : o.mise); // celá hra v pořadí
 export const zPrvni = (id) => cisloOblasti({ id }) === 1; // leží mise v první oblasti?
-export const podleId = (id) => MISE.find((m) => m.id === id) ?? [...BOSSOVE, ...CHYSTANI].find((m) => m.id === id); // souboje se strážními stroji nejsou mezi misemi, mají vlastní seznam
+export const podleId = (id) => MISE.find((m) => m.id === id) ?? [...BOSSOVE, ...CHYSTANI, ...SACHTY].find((m) => m.id === id); // souboje se strážními stroji nejsou mezi misemi, mají vlastní seznam
 export const prekreslena = (m) => jePrekreslena(m?.id), NA_MAPE = MISE.filter((m) => !prekreslena(m)); // R1 až R8 se hrají z Rýsovny, na mapě dolu ani v jejích součtech nejsou
 export const HLAVNI = NA_MAPE.filter((m) => !m.stola).map((m) => m.id); // pořadí hlavní cesty přes všechny oblasti; štoly a překreslené mise R1 až R8 na ní neleží
 export const posledniVOblasti = (id) => hlavniOblasti(oblastCislo(cisloOblasti({ id }))).at(-1).id; // mise, kterou oblast končí (první oblast: 32)

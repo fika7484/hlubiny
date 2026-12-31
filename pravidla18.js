@@ -75,7 +75,7 @@ const chce = (g, typ) => g.cile.some((c) => c.typ === typ && c.ma < c.n);
 // Jde jedinou výměnou složit trojici přes pole p? Kámen na řetězu smí být její částí, jen se nehýbe.
 export function hotoveSpojeni(g, p) { const b = g.b, barva = (i) => b[i]?.k === 'g' && !b[i].zmrzly && b[i].c >= 0 ? b[i].c : -1, hne = (i) => A.volny(b[i]) && !A.nejdeHnout(g, i); return A.trojice(p).some((T) => T.some((q) => { const [x, y] = T.filter((i) => i !== q), c = barva(x); return c >= 0 && barva(y) === c && hne(q) && A.SOUSEDI[q].some((r) => !T.includes(r) && barva(r) === c && hne(r)); })); }
 const svitiSe = (g, i) => A.SOUSEDI[i].some((j) => hotoveSpojeni(g, j));
-// Cena pro bota: spojení, které čeká, až kometa přiletí, a hvězdy, které svítí nebo mají spojení hotové. Začít svítit se vyplatí, až je připraveno všechno; to rozhodne bot18.mjs.
+
 const CEKA_KOMETU = [7, 5, 3.5], VAHA_HVEZDY = 5;
 export function cenaNebe(g) { let s = 0; if (g.komety) { const w = chce(g, 'kratery') ? 1 : .25; for (const k of g.komety) { const uz = k.draha.length; for (let n = 0; n < Math.min(3, uz); n++) if (hotoveSpojeni(g, k.draha[(k.kde + n) % uz])) s += w * CEKA_KOMETU[n]; } }
   if (g.souhvezdi) { const w = chce(g, 'souhvezdi') ? 1 : .3; for (const q of g.souhvezdi) if (!q.hotove) s += w * VAHA_HVEZDY * q.hvezdy.filter((i, k) => q.sviti[k] > 1 || svitiSe(g, i)).length; } return s; }

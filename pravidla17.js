@@ -1,4 +1,4 @@
-// Pravidla nákupů sedmnácté oblasti, Podzemní moře (docs/navrh/oblast-17.md, znění v docs/navrh/nakupy.json). Bez obrazu a bez jadro.mjs: jádro sem posílá hru a funkce, které potřebuje, jinak by se soubory načítaly dokola.
+
 // Nádrž (stroj.nadrz): každá mise má o tah víc. Hlavolam a souboj dvou tahy nepočítají. g.tahuNavic je jen pro obraz, ať ukáže 19 z 19, a ne 19 z 18.
 export function napustNadrz(g, mise) { if (!(g.stroj.nadrz > 0) || g.hlavolam || mise.duel) return; g.tahy++; g.tahuNavic = 1; }
 // Klidná hlava (stroj.klid): g.klid = kolik tahů po sobě hráč neodpálil žádný power-up. Po třetím je čtvrtý zdarma, jednou za misi (g.stat.klid). Volný tah se přičte hned na konci třetího, takže platí, i když to byl poslední.
@@ -28,9 +28,9 @@ export const vaha = (deska, pole) => { let n = pole.size; for (const i of pole) 
 export const sPerlou = (deska, spojeni) => spojeni.map((s) => { const perly = [...s.p].filter((i) => deska[i]?.perla); return perly.length ? { ...s, ...(s.pocty ? { pocty: perly.reduce((o, i) => ({ ...o, [deska[i].c]: (o[deska[i].c] ?? 0) + 1 }), { ...s.pocty }) } : {}) /* směs v šálivém světle počítá každou barvu zvlášť */, perly, n: s.p.size + perly.length, casti: s.casti.map((x) => { const k = x.p.filter((i) => perly.includes(i)).length; return k ? { ...x, n: x.p.length + k } : x; }) } : s; });
 export const poleSpojeni = (s) => s.perly ? [...s.p, ...s.perly] : [...s.p]; // kámen s perlou střílí na strážce dvakrát
 export function sundejPerlu(g, spojene) { for (const i of spojene) if (g.b[i]?.perla) { const { perla, ...x } = g.b[i]; g.b[i] = x; } if (!g.b.some((x) => x?.perla)) g.perla = null; }
-// Podběrák (nářadí sit): g.podberak = { a, b, do, chyceno, ceka }. Do konce příštího tahu nic nespadne shora do sloupce a: nahoře zůstanou díry a co by do nich spadlo, jde hned na začátek zásoby sloupce b, v pořadí, v jakém by to padalo. Když b dolů nic nebere, počkají tam kameny i po konci tahu.
-// diry = kolik polí má sloupec a teď prázdných · chyceno = kolik jich už podběrák vyřídil · ceka = kolik chycených ještě leží na začátku zásoby b. Vrací barvy, které chytil právě teď.
+
+
 export function chytej(g, diry, vezmi) { const barvy = []; for (let n = g.podberak.chyceno; n < diry; n++) { const x = vezmi(), p = g.podberak; g.fronta[p.b].k.splice(p.ceka, 0, x); g.podberak = { ...p, ceka: p.ceka + 1, chyceno: p.chyceno + 1 }; barvy.push(x); } return barvy; }
-// Podběrák 2 (stroj.sit 2): g.drzeny = { x: power-up, kam: sloupec, do }. V příštím tahu spadne do svého sloupce jako první věc shora; když tam žádná díra nevznikne, vrátí ho konec tahu (vysypPodberak v jadro.mjs).
+
 export function pustDrzeny(g, c, novy) { if (!g.tahem || g.drzeny.kam !== c) return null; const { x } = g.drzeny; g.drzeny = null; return { ...x, novy }; }
 // Tlakový plášť (stroj.plast) je celý v jadro.mjs: podPlastem, snizPlastem, suchyPrach, led ve silyDrahy, zastavi a usekni. Popel ve hře zatím není; až bude, patří sem stejná výjimka: power-up o něj neslábne a smete ho.

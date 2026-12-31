@@ -26,6 +26,8 @@ export const VETY = {
     cela: 'Všech čtrnáct oblastí máš hotových na sto procent' },
   15: { uBrany: 'Dole je všechno vyhaslé a opuštěné. Až na jednoho. Ten je u brány.', potom: 'Pece obrů jsou tvoje. Skála za bránou je černá a leskne se jako zrcadlo. Učesej se.',
     cela: 'Všech patnáct oblastí máš hotových na sto procent' },
+  16: { uBrany: 'K bráně dole žádná šipka nevede. A stejně už u ní zase někdo stojí.', potom: 'Sopečné sklo je tvoje. Za bránou dole to šumí a vzduch tam chutná slaně. Vezmi si ručník.',
+    cela: 'Všech šestnáct oblastí máš hotových na sto procent' },
 };
 // Prohraná odveta se strážcem, kterého už hráč jednou porazil: místo „dál hlídá bránu“.
 export const vetaOdvety = (jmeno) => `Tentokrát má navrch ${jmeno}. Brána zůstává otevřená.`;
@@ -46,6 +48,7 @@ export const BRANA_OTEVRENA = {
   416: 'Rubínová brána je otevřená. Hořák už ji nehlídá.',
   448: 'Magnetová brána je otevřená. Magnetový král už ji nehlídá.',
   480: 'Brána pecí je otevřená. Kovaný strážce už ji nehlídá.',
+  512: 'Skleněná brána je otevřená. Střepník už ji nehlídá.',
 };
 export const RECI = [
   // 4. oblast
@@ -295,6 +298,29 @@ export const RECI = [
   { po: 'B15', kdo: 'ucitelka', rec: 'Na rozkazu je podepsaný Zvoník. I Horník. Všichni, kterých jsem se jako malá ptala!' },
   { po: 'B15', kdo: 'strazny', rec: 'Ano, podepsal jsem. Měli jsme důvod a nebyl malý.' },
   { po: 'B15', kdo: 'hornik', rec: 'Jo. Podepsal jsem taky.' },
+  // 16. oblast
+  { po: '481', kdo: 'tavirna', rec: 'Obsidián je sklo ze sopky. Tavit ho nemusím, sopka to udělala za mě. Mám volno.' },
+  { po: '482', kdo: 'strazny', rec: 'Dole prý jezdí dva bagry. Ten druhý nemá povolení.' },
+  { po: '484', kdo: 'vez', rec: 'K bráně teď chodím na procházky. Neposlouchám u ní, jen si o ni opírám ucho.' },
+  { po: '485', kdo: 'kutil', rec: 'Bouchal jsem do skla hodinu. Sklo nic, zato kladivo je placaté.' },
+  { po: '486', kdo: 'ucitelka', rec: 'Zvoník chodí na procházku k bráně a zpátky. Dnes už popáté.' },
+  { po: '488', kdo: 'hostinec', rec: 'Upekl jsem dort o dvou patrech. Horní se propadlo do dolního, takže se povedl.' },
+  { po: '490', kdo: 'muzikant', rec: 'Každé patro praskne jiným tónem. Škoda, že se dá zahrát jen jednou.' },
+  { po: '491', kdo: 'strazny', rec: 'Na kameny za sklem se nesahá. Takové pravidlo mohlo být moje.' },
+  { po: '495', kdo: 'kutil', nakup: 'zrcadla', rec: 'V Zrcadlové uličce jsem potkal Kutila. Moc sympatický člověk.' },
+  { po: '496', kdo: 'vez', rec: 'Šipek si nevšímám. Počítám údery a u toho se člověk nesmí dívat pod nohy.' },
+  { po: '496', kdo: 'hornik', rec: 'Šipka dolů? S tím souhlasím. Nahoru jsem ještě nikdy nic nevykopal.' },
+  { po: '497', kdo: 'strazny', rec: 'Šipka ukazuje dolů. Já ukazuju nahoru. Poslechni mě.' },
+  { po: '499', kdo: 'dulni-mistr', rec: 'Pět šachet a ani jedna křivá. Tvářím se, že jsem to tak naplánoval.' },
+  { po: '504', kdo: 'obchodnice', nakup: 'kavarna', rec: 'Káva je tu výborná. Jen v tom skle vidím, kolik si dávám cukru.' },
+  { po: '509', kdo: 'vez', rec: 'K bráně jsem si donesl stoličku. A deku. A svačinu. Chodím tam jen na chvilku.' },
+  { po: '511', kdo: 'strazny', rec: 'Slepá chodba. Konečně místo, odkud se dá jedině vrátit.' },
+  { po: '511', kdo: 'hornik', rec: 'Písek ve slepé chodbě? Teď už ho mám i ve svačině. Pěkně vrže.' },
+  { po: '512', kdo: 'ucitelka', rec: 'Strážný slepou chodbu chválí. Já bych radši věděla, odkud je v ní písek.' },
+  { po: 'B16', kdo: 'vez', rec: 'Devětkrát to kleplo. Počítal jsem rovnou u brány. Odtud je to přesnější.' },
+  { po: 'B16', kdo: 'ucitelka', rec: 'To „ž“ v „Až“ psal někdo jiný než v „už“. Píše pečlivě, tomu bych věřila.' },
+  { po: 'B16', kdo: 'strazny', rec: 'Kdo najednou změní písmo, ten něco schovává.' },
+  { po: 'B16', kdo: 'lamparna', rec: 'Moje lucerna to nebyla. Tu držím v ruce, koukej.' },
 ];
 // Věta na začátek nové oblasti: platí od její první mise, dokud dotyčný neřekne něco z ní. Nikdo tak nemluví o tom, co bylo o oblast výš. Smí platit kdekoli, proto v ní nesmí být nic z příběhu ani z jedné oblasti.
 export const NEUTRALNI = {

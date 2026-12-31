@@ -179,7 +179,7 @@ export const CENA_VYROBKU = KUSU_NA_DIL, VYROBKY = {
   obtisk: { obr: 'obtisk', nejde: 'Obtisk zkopíruje jen power-up, který má vedle sebe volný kámen. Kotel ani jádro ne.', jmeno: ['Obtisk', 'Obtisk'], kratce: 'Obtisk', popis: 'Zkopíruje power-up na kámen vedle něj.', dum: 'tavirna', stoji: 'obtisk', od: 459, cil: 'obtisk', rada: 'Ťukni na power-up, který má obtisk zkopírovat.' },
 
 
-
+  'kapesni-zrcadlo': { obr: 'kapesni-zrcadlo', jmeno: ['Kapesní zrcadlo', 'Kapesní zrcadlo'], kratce: 'Zrcadlo', popis: 'První výbuch se zopakuje na druhé straně desky.', dum: 'brusirna', stoji: 'kapesni-zrcadlo', od: 491, cil: 'sam', rada: 'Zrcadlo: první výbuch se zopakuje ještě jednou na druhé straně desky.' },
 
 
 

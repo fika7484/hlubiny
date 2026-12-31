@@ -135,7 +135,7 @@ export function vytvorKrmeni(K) { const { OBR, cx } = K, cas = () => K.cas();
   // Věta k tomu, co strážce chystá; když už ohrožený kus praskl, nesmí slibovat, že pár kamenů pomůže.
   const vetaPlanu = () => { const s = SCHOPNOSTI_KRMENI[plan.sch]; if (s.plno && N.plny(b, plan.kam ?? plan.t)) return s.plno; /* pod zavřené víko nic nespadne (Codex, Král S03) */ return s.praskly && b.praskle.includes(N.rohPro(b.pryc, plan.t)) ? s.praskly : s.veta; };
   const nahled = () => { if (vnuceny && K.g().stat.tahu !== vnuceny.tahu) vnuceny = null; /* tah už se odehrál, pravidla jsou o kolo dál a náhled by se počítal z jiné desky */ const co = vnuceny?.co ?? (K.klid() ? K.miri?.() : null); return co ? spocitej(co) : null; };
-  // Hra se ptá před každou výměnou: kolik ms má náhled ještě svítit, než se tah zahraje. 0 = už ho hráč viděl, nebo tah nejde.
+  
   const predem = (co) => { const n = spocitej(co); if (!n || (n.t < 0 && !(n.ztrati >= 0) && !(n.praskne >= 0))) return 0; /* i bez kamene musí být ztráta kusu vidět předem */ const zbyva = UKAZ - (cas() - videny[1]); if (zbyva <= .03) return 0; vnuceny = { co, tahu: K.g().stat.tahu }; return zbyva * 1000; };
 
   // ---------- strážce ----------

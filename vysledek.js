@@ -4,7 +4,7 @@ import * as J from './jadro.js'; import { bezKovu, kusuRudy, sklad } from './sur
 // Starší uložené hry prohry nezapisovaly: za prohranou se bere mise s víc pokusy, než kolik jich je rozehraných, tak jak to hra počítala dřív.
 export const prohryZPokusu = (pokusy, rozehrane) => Object.fromEntries(Object.entries(pokusy).filter(([id, n]) => n > (rozehrane[id] ? 1 : 0)).map(([id]) => [id, 1]));
 export const novyPostup = () => ({ hotovo: {}, mesto: M.noveMesto(), seminko: {}, pokusy: {}, prohry: {}, rozehrane: {}, posledni: null, volba: {} });
-export const otisk = (m) => `p6/${m.mapa.join('')}/${m.tahy}/${m.barev}${m.cile || m.sudy || m.kridla ? `/${JSON.stringify([m.cile, m.sudy, m.kridla])}` : ''}${m.prekazky || m.rudy ? `/${JSON.stringify([m.prekazky, m.rudy])}` : ''}${m.tma || m.voda ? `/${JSON.stringify([m.tma, m.voda])}` : ''}${m.duel ? '/duel' : ''}${m.koleje ? `/${JSON.stringify(m.koleje)}` : ''}${m.boss?.schopnosti ? '/schopnosti' : ''}`;
+export const otisk = (m) => m.boss?.propadni ? `p6/sachta/${JSON.stringify(m.boss.propadni)}` : `p6/${m.mapa.join('')}/${m.tahy}/${m.barev}${m.cile || m.sudy || m.kridla ? `/${JSON.stringify([m.cile, m.sudy, m.kridla])}` : ''}${m.prekazky || m.rudy ? `/${JSON.stringify([m.prekazky, m.rudy])}` : ''}${m.tma || m.voda ? `/${JSON.stringify([m.tma, m.voda])}` : ''}${m.duel ? '/duel' : ''}${m.koleje ? `/${JSON.stringify(m.koleje)}` : ''}${m.boss?.schopnosti ? '/schopnosti' : ''}`;
 export const vybavaHrace = (stav, m = null) => { const v = M.vybava(stav.mesto, stav.hotovo, m); if (v.navic) v.stroj.brasna = Math.max(1, v.stroj.brasna ?? 0); return v; }; // Brašnářství: kus navíc přidá sestava() v mise.mjs
 export const hracMaDil = (stav, m) => maDil(m, vybavaHrace(stav, m));
 
@@ -18,7 +18,12 @@ function zapisZnovu(stav, mise, g) { g.zacato = true; if (g.stav === 'hraje') st
 // Volá se po každé akci hned po změně g.stav. Vyplácí se jen skutečná výhra a jen jednou (g.vysledek); prohra a rozehraná hra nedají nic.
 // Klec 3 (volba.ptej): výhra počká, až hráč ukáže, kde má odstřel začít. Do té doby leží mezi rozehranými, takže ji nevezme ani zavření hry; druhé volání s volba.kam (číslo pole, nebo null = kdekoli) ji vyplatí. Nástroje se neptají.
 export const ptaSeNaOdstrel = (mise, g) => g.stav === 'vyhra' && !g.vysledek && g.stroj.klec >= 3 && g.tahy > 0 && !mise.boss && !prekreslena(mise) && g.b.some((x) => x?.k === 'g') && M.muzePribyt(g, mise) > 0;
-export function zapisPartii(stav, mise, g, volba = {}) { if (opakovany(stav, mise)) return zapisZnovu(stav, mise, g);
+// Propadni se: šachta nemá desku, rudu, věci ani zbylé tahy, zapíše se proto jen to, co má souboj: pokus, rozehraná hra, prohra, výhra a rekord. Městečko a zakázky se po výhře ptají na celou partii, dostanou prázdnou desku s tím, co v šachtě opravdu bylo: vyrobené power-upy, nejdelší lavina a použité nářadí. Zbylé tahy ani rekord v počtu tahů šachta nemá.
+function zapisSachtu(stav, mise, g) { if (g.vysledek) return; if (!g.zacato) { g.zacato = true; stav.pokusy[mise.id] = (stav.pokusy[mise.id] ?? 0) + 1; }
+  if (g.stav === 'hraje') { stav.rozehrane[mise.id] = { otisk: otisk(mise), g: { ...g, zaznam: null } }; stav.posledni = mise.id; } else delete stav.rozehrane[mise.id];
+  if (g.stav === 'prohra') (stav.prohry ??= {})[mise.id] = (stav.prohry[mise.id] ?? 0) + 1;
+  if (g.stav === 'vyhra') { const prazdna = J.zacni({ id: mise.id, mapa: Array(9).fill('.........'), veci: [], tahy: 30, barev: 5 }, { seed: 1 }); Object.assign(prazdna, { stav: 'vyhra', tahy: 0 }); Object.assign(prazdna.stat, { vyrobeno: { ...g.stat.vyrobeno }, vlna: g.stat.vlna, naradi: g.stat.naradi }); g.vysledek = { odstrel: [], zbylo: 0, ...zapisSouboj(stav.mesto, stav.hotovo, mise, prazdna, { ukol: false, pred: { ...prazdna, id: mise.id, stat: structuredClone(prazdna.stat) } }), boj: zapisRekord(stav, mise.id, Math.max(1, g.stat.tahu)) }; } }
+export function zapisPartii(stav, mise, g, volba = {}) { if (opakovany(stav, mise)) return zapisZnovu(stav, mise, g); if (mise.boss?.propadni) return zapisSachtu(stav, mise, g);
   if (!g.zacato) { g.zacato = true; stav.pokusy[mise.id] = (stav.pokusy[mise.id] ?? 0) + 1; delete stav.seminko[mise.id]; }
   if (volba.ptej && volba.kam === undefined && ptaSeNaOdstrel(mise, g)) { g.miri = true; stav.rozehrane[mise.id] = { otisk: otisk(mise), g: { ...g, zaznam: null } }; stav.posledni = mise.id; return; } delete g.miri;
   if (g.stav === 'hraje') { stav.rozehrane[mise.id] = { otisk: otisk(mise), g: { ...g, zaznam: null } }; stav.posledni = mise.id; } else delete stav.rozehrane[mise.id];

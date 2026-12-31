@@ -65,7 +65,7 @@ export function prichystej(g, mise, rozlozeni) { const druhy = ['vrtak', 'naloz'
   const jde = Array.from({ length: SQ }, (_, i) => i).filter((i) => A.kamen(g.b[i]) && g.b[i].c >= 0 && !A.stoji(g.b[i]) && !g.b[i].bublina && !g.b[i].houba && !A.nejdeHnout(g, i)); if (!jde.length) return;
   const pole = ([i, smer]) => t === 'naloz' ? A.dosahNaloze(v, i) : [...A.silyDrahy(v, i, smer, A.sila(v, 'vrtak', { t, smer }), A.dosahVrtaku(v)).keys()], moznosti = jde.flatMap((i) => t === 'naloz' ? [[i]] : [[i, 'v'], [i, 's']]), uzitek = moznosti.filter((q) => pole(q).some((j) => skala(v.b[j]))), z = uzitek.length ? uzitek : moznosti, [i, smer] = z[Math.floor(r() * z.length)]; g.b[i] = A.novyPowerup(g, t, t === 'vrtak' ? { smer } : {}); g.pripraveny = i; }
 
-// ---------- Podběrák 3 ----------
+
 // Kameny chycené do dvou sloupců čekají u rámu: g.chycene = { barvy: [..], sloupce: [b, b2], dano: { sloupec: kolik } }. Hráč je po jednom rozděluje (zdarma), v tom pořadí spadnou. Co nerozdělí do příštího tahu, rozdělí se samo střídavě.
 export function rozdel(g, n, c) { const q = g.chycene; if (!q || !(n >= 0 && n < q.barvy.length) || !q.sloupce.includes(c)) return false; const kde = q.dano[c] ?? 0; g.fronta[c].k.splice(Math.min(kde, g.fronta[c].k.length), 0, q.barvy[n]); const barvy = q.barvy.filter((_, k) => k !== n); g.chycene = barvy.length ? { ...q, barvy, dano: { ...q.dano, [c]: kde + 1 } } : null; g.stat.rozdelenych = (g.stat.rozdelenych ?? 0) + 1; return true; }
 export function dorozdel(g) { for (let n = 0; g.chycene && n < 81; n++) { const { sloupce, dano } = g.chycene, [a, b] = sloupce; rozdel(g, 0, (dano[a] ?? 0) <= (dano[b] ?? 0) ? a : b); } }

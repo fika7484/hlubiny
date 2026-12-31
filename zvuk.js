@@ -11,7 +11,7 @@ const HLAS = { spoj: .5, spoj4: .38, spoj5: .4, skala: .4, kamen: .5, dopad: .22
 // Skladby dalších oblastí mají noty zvlášť, mimo skladatel.py. Jejich délky i náhrady jsou v tabulce oblastí (hudba).
 const SMYCKY_OBLASTI = Object.assign({}, ...OBLASTI.map((o) => o.hudba.smycky ?? {}));
 // Události, které zní stejně jako jiná: vlastní nahrávku nemají, půjčí si ji. Jen když je načtená, jinak hraje náhradní tón. [jméno, výška, síla] ji pustí hlouběji nebo výš a případně tišeji: čelisti skousnou skoro v každém tahu.
-const STEJNE = { syci: 'unik', bublinaChycena: 'bublinaPraskne', puklinaRana: 'ledPraskne', kotelPara: 'unik', kotelPolozen: 'stroj', kanarekNese: 'med', pily: ['brus', .7],
+const STEJNE = { klidnaHlava: 'tahNavic', syci: 'unik', bublinaChycena: 'bublinaPraskne', puklinaRana: 'ledPraskne', kotelPara: 'unik', kotelPolozen: 'stroj', kanarekNese: 'med', pily: ['brus', .7],
   magnet: 'kapesniMagnet', rameno: 'podkova', hromadka: 'blesk', bombaCeka: 'odpocet', komora: 'unik', celisti: ['klinem', 1.15, .5], rozzhaveno: ['zar', 1.25], dekaPryc: ['deka', 1.2], lije: 'obeh', postrceni: ['sliti', .84], drezinaStoji: 'neplatny', vytahHned: 'vytah', jiskraDynama: ['blesk', 1.5, .4], preskupeni: ['zamichani', 1.15, .7],
   zilaVrtaku: ['zila', 1.12, .8], visiSpadly: ['dopad', .8, 1.3], podberakChytil: ['podberak', 1.35, .45], podberakVratil: ['podberak', .85, .8], skritekLekne: ['skritekUtece', 1.5, .5] }; // zóna 21
 // Co se umí stát několikrát hned po sobě (praskne víc řetězů, krápníků nebo drúz najednou): stejný zvuk se smí spustit znovu až po téhle době ve vteřinách. Jinak znělo až čtyřikrát přes sebe a tím i hlasitěji (změřeno 30. 12. 2026 na misích zón 4 až 6 a na misích a strážcích zón 7 až 10).

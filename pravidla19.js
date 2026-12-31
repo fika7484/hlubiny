@@ -34,7 +34,7 @@ function rozkvet(g, i, lomu, sama = false) { V.rozbij(g, i, 'svetlo'); pricti(g,
 export const pohnulOdrazecem = (g) => { g.ruziRada = 0; pricti(g, 'posunOdrazece'); };
 // Nad sklo dvojčete odrážeč postrčit nejde, spadl by za něj.
 export const nadSklem = (g, j) => !!g.dvojce && g.dvojce.skla.some((q) => C(j) >= q.x && C(j) < q.x + g.dvojce.w && R(j) < q.y + g.dvojce.h);
-// Náhled akce: kam bude světlo svítit po prvním spojení a pádu. Další laviny neslibuje.
+
 export function nahledPaprsku(g, akce) { if (g.paprsek === undefined) return null; const k = pohled(g); k.slepy = true; k.bezHlidani = true; k.zaznam = []; if (!akce(k)) return null; let b = null, spojeni = 0; const rukou = ['prohozeni', 'postrceni', 'jizda'].includes(k.zaznam[0]?.typ) ? 1 : 0; for (const e of k.zaznam) { if (e.typ === 'posviceni' || (e.typ === 'spojeni' && ++spojeni > rukou)) break; b = e.b; } if (!b) return null; const p = paprsek(k, b), x = p.kam === null ? null : b[p.kam]; return { ...p, b, ruze: jeRuze(x) ? { zbyva: x.t - 1, max: x.max } : null, skala: obycejna(x) ? (g.maTmu && g.tma.includes(p.kam) ? null : x.t - 1) : undefined }; }
 // Trám s kameny nad sebou neodveze odrážeč (Z6).
 export const tramVezeOdrazec = (g, t, c) => { for (let r = 0; r <= t.y; r++) for (const s of [c, ...Array.from({ length: t.w }, (_, k) => t.x + k)]) if (jeOdrazec(g.b[at(r, s)])) return true; return false; };
