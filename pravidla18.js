@@ -66,7 +66,11 @@ export const stavNebe = (g) => ({ ...(g.komety ? { komety: g.komety } : {}), ...
 // ---------- náhled a dotyk ----------
 
 export function nahledNebe(g, a, b) { if (!g.komety && !g.souhvezdi) return null; const k = A.poPohybu(g, a, b), sk = k ? A.S(k) : []; if (!sk.length) return null; const spojene = new Set(sk.flatMap((s) => [...s.p])), komety = (g.komety ?? []).filter((q) => spojene.has(nadCim(q))).map((q) => ({ n: q.n, z: nadCim(q), ...dosahKomety(nadCim(q)) }));
-  const hvezdy = g.souhvezdi ? [...new Set([...vedle(k, spojene), ...komety.flatMap((q) => q.pole.filter((i) => jeHvezda(g.b[i])))])] : []; return { komety, hvezdy, vzplane: (g.souhvezdi ?? []).filter((q) => !q.hotove && q.hvezdy.some((i) => hvezdy.includes(i)) && q.hvezdy.every((i, j) => q.sviti[j] || hvezdy.includes(i))).map(({ n, pole }) => ({ n, pole })) }; }
+  const hvezdy = g.souhvezdi ? [...new Set([...vedle(k, spojene), ...komety.flatMap((q) => q.pole.filter((i) => jeHvezda(g.b[i])))])] : []; const vzplane = (g.souhvezdi ?? []).filter((q) => !q.hotove && q.hvezdy.some((i) => hvezdy.includes(i)) && q.hvezdy.every((i, j) => q.sviti[j] || hvezdy.includes(i))).map(({ n, pole }) => ({ n, pole })); return { komety, hvezdy, vzplane, zhasne: (g.souhvezdi ?? []).filter((q) => !q.hotove && !vzplane.some((v) => v.n === q.n)).flatMap((q) => q.hvezdy.filter((i, j) => q.sviti[j] && !q.ted[j] && !hvezdy.includes(i))) }; }
+// Totéž pro jakoukoli chystanou akci: odpal, dvojici, hod, jízdu i nářadí (X01 z druhé části hraní). Zahraje se na kopii a platí jen to, co se stane, než začne cokoli padat. Dílek ubude jen tahem, nářadí žádný nestojí.
+export function nahledNebeAkce(g, akce) { if (!g.komety && !g.souhvezdi) return null; const k = A.pohled(g); k.slepy = true; k.bezHlidani = true; k.zaznam = []; if (!akce(k)) return null; const konec = k.zaznam.findIndex((e) => e.typ === 'pad'), ted = konec < 0 ? k.zaznam : k.zaznam.slice(0, konec), jen = (typ) => ted.filter((e) => e.typ === typ);
+  const komety = jen('kometaDopad').map((e) => ({ n: e.kometa, z: e.z, ...dosahKomety(e.z) })), hvezdy = [...new Set(jen('hvezdy').flatMap((e) => e.pole))], vzplane = jen('souhvezdi').map(({ n, pole }) => ({ n, pole })), tah = (k.stat.tahu ?? 0) > (g.stat.tahu ?? 0);
+  return { komety, hvezdy, vzplane, zhasne: tah ? (g.souhvezdi ?? []).filter((q) => !q.hotove && !vzplane.some((v) => v.n === q.n)).flatMap((q) => q.hvezdy.filter((i, j) => q.sviti[j] && !q.ted[j] && !hvezdy.includes(i))) : [] }; }
 // Hvězda na poli i: { n, k: kolikátá, sviti, z: kolik dílků má }.
 export function hvezdaNa(g, i) { const q = g.souhvezdi?.find((s) => !s.hotove && s.hvezdy.includes(i)); if (!q) return null; const k = q.hvezdy.indexOf(i); return { n: q.n, k, sviti: q.sviti[k], z: q.hvezdy.length }; }
 
@@ -93,34 +97,34 @@ export function chybyNebe(g) { const o = [], jm = (i) => `[${C(i)},${R(i)}]`, za
   const n = g.cile.find((c) => c.typ === 'souhvezdi')?.n ?? 0; if (n < (g.souhvezdi?.length ?? 0)) for (const v of g.veci) if (A.drzi(g, v).some((i) => jeHvezda(g.b[i]))) o.push(`věc ${v.typ} drží hvězda souhvězdí, které cíl nechce`); return o; }
 
 // ================ nákupy osmnácté zóny ================
-
+// Vrták 5 a Sonar 5 mají čtyři rány v tabulce power-upů (powerupy.mjs). Průběžný dynamit (stroj.dilna 5) nic navíc nedělá, dynamit věcmi prochází od první Dílny.
 const dalka = (a, b) => Math.abs(R(a) - R(b)) + Math.abs(C(a) - C(b)), nejblizsi = (i, pole) => pole.slice().sort((a, b) => dalka(a, i) - dalka(b, i) || R(a) - R(b) || C(a) - C(b));
-
+// Sonar 5: sebraný kámen, který ležel sonaru nejblíž, zůstane duhový; při shodě výš, potom víc vlevo. Jen samotný sonar, ne dvojice.
 export function duhovyPoSonaru(g, z, sebrane) { const i = nejblizsi(z, sebrane.filter((j) => !g.b[j]))[0]; if (i === undefined) return; g.b[i] = { k: 'g', c: -2, duha: true, id: g.dalsiId++ }; g.stat.duhovych = (g.stat.duhovych ?? 0) + 1; }
 // Tichá ozvěna: skála, která se stranou dotýká některé věci. Prázdné = není u čeho, dva sonary pak udeří jako bez nástavce.
 export const skalaUVeci = (g) => [...new Set(g.veci.filter((v) => !v.venku).flatMap((v) => A.polickaVeci(v)).flatMap((i) => A.SOUSEDI[i]))].filter((i) => skala(g.b[i])).sort((a, b) => a - b);
 export const RAN_OZVENY = 3;
-
+// Protizávaží a Féďův podkop: jakou silou věc udeří. zaklad už má Podvozek, nabitý power-up i strop čtyř ran.
 export const NEJVIC_PADU = 6;
 export function silaVeci(g, v, zaklad) { const s = zaklad + (v.podkop ?? 0); return g.druhaVec !== undefined && g.druhaVec === v.i ? Math.min(NEJVIC_PADU, 2 * s) : s; }
 // Volá se u každé uvolněné věci, i té na trámu. Počítá se jen uvnitř tahu; co uvolní nářadí mezi tahy, je vždycky první.
 export function uvolnena(g, vi) { if (!(g.stroj.protizavazi > 0)) return; const n = (g.tahem?.uvolneno ?? 0) + 1; if (g.tahem) g.tahem = { ...g.tahem, uvolneno: n }; g.druhaVec = n === 2 ? vi : -1; if (n === 2) g.stat.protizavazi = (g.stat.protizavazi ?? 0) + 1; }
 export const PODKOP = 2, cilPodkopu = (g, i) => { const v = g.b[i]?.k === 'v' ? g.veci[g.b[i].i] : null; return v && g.stroj.feda >= 2 && !v.venku && !v.podkop && !A.odkryteVeci(g).has(v.i) ? A.polickaVeci(v) : null; };
-
+// Podkova 3: power-up ze skály vyskočí na místo nejbližšího kamene (při shodě výš, potom víc vlevo). Vedle jiného power-upu jen jednou za misi, stejně jako hák a Jonáš; potom bere nejbližší kámen, který vedle žádného není. Co je pod tmou, neprozradí.
 export function zeSkaly(g, i) { const x = g.b[i]; if (!(g.stroj.podkova >= 3) || g.stav !== 'hraje' || !skala(x) || x.prekazka || !x.uvnitr || x.uvnitr === 'sud' || A.jeTma(g, i)) return null; const kam = nejblizsi(i, [...Array(SQ).keys()].filter((j) => A.jeMisto(g, j) && !(g.stat.pritazeno && A.uPowerupu(g, -1, j))))[0]; return kam === undefined ? null : [i, kam]; }
 export function vytahni(g, [i, kam]) { const x = g.b[i]; if (A.uPowerupu(g, -1, kam)) g.stat.pritazeno = 1; g.b[kam] = A.novyPowerup(g, x.uvnitr, x.smer ? { smer: x.smer } : {}); const { smer, ...y } = x; g.b[i] = { ...y, uvnitr: null }; g.stat.zeSkaly = (g.stat.zeSkaly ?? 0) + 1; A.zapis(g, 'zeSkaly', { z: i, kam, pole: [i, kam] }); }
-
+// Kapesní meteorit: g.meteority = [{ i, za }], dopadne na konci druhého tahu na ukázané pole a dvě pod ním. Bere jen skálu, sud, řetěz a led, kameny nechá. Brouka nepustí a plyn nezapálí, je to výrobek.
 export const TAHU_METEORITU = 2, RAN_METEORITU = 2, drahaMeteoritu = (i) => [i, i + N, i + 2 * N].filter((j) => j < SQ);
 const zasahne = (g, j) => { const x = g.b[j]; return (skala(x) && A.bere(x, 'meteorit')) || x?.k === 'sud' || A.stoji(x); };
 export function cilMeteoritu(g, i) { if (!(i >= 0 && i < SQ) || g.tahy < TAHU_METEORITU) return null; const p = drahaMeteoritu(i); return p.some((j) => zasahne(g, j)) ? p : null; }
 export function hodMeteorit(g, i) { g.meteority = [...(g.meteority ?? []), { i, za: TAHU_METEORITU }]; g.stat.meteoritu = (g.stat.meteoritu ?? 0) + 1; A.zapis(g, 'meteoritCeka', { z: i, pole: drahaMeteoritu(i), za: TAHU_METEORITU }); }
 export function dopadMeteoritu(g) { const ted = g.meteority.filter((m) => m.za <= 1); g.meteority = g.meteority.filter((m) => m.za > 1).map((m) => ({ ...m, za: m.za - 1 })); for (const { i } of ted) { const pole = drahaMeteoritu(i).filter((j) => zasahne(g, j)); for (const j of pole) if (g.b[j]?.k === 'sud') A.zapal(g, j, 'meteorit'); A.zasah(g, new Map(pole.map((j) => [j, RAN_METEORITU])), 'meteorit'); A.zapis(g, 'meteorit', { z: i, pole: drahaMeteoritu(i) }); A.ustal(g); A.seber(g); } if (ted.length) g.predTahem = g.stat.rozbito; }
-
+// Hvězdárna: hráč si před misí vybere ze dvou rozložení kamenů. Skála, věci, cíle i kameny, které teprve spadnou, jsou v obou stejné.
 
 export function chybyRozlozeni(g, nejmenTahu = 8) { const tahy = A.tahyNaDesce(g, true); if (tahy.length < nejmenTahu) return ['málo tahů']; if (!g.komety && !g.souhvezdi) return []; for (const [a, b] of tahy) { const n = nahledNebe(g, a, b); if (n?.komety.length) return ['kometu jde trefit prvním tahem']; if (!n?.hvezdy.length) continue; if (n.vzplane.length) return ['souhvězdí jde dokončit prvním tahem']; const k = A.klon(g); k.slepy = true; if (A.prohod(k, a, b) && k.stav === 'hraje' && A.tahyNaDesce(k, true).some(([c, d]) => nahledNebe(k, c, d)?.vzplane.length)) return ['souhvězdí jde dokončit druhým tahem']; } return []; }
 // Číslo druhého rozložení pro J.zacni(mise, { rozlozeni }), nebo nula, když se žádné dobré nenašlo; hra pak nic nenabídne.
 export function druheRozlozeni(mise, volby = {}) { const stejne = JSON.stringify(A.zacni(mise, volby).b.map((x) => x?.k === 'g' ? x.c : -1)); for (let k = 1; k <= 40; k++) { const g = A.zacni(mise, { ...volby, rozlozeni: k, zaznam: false }); if (!chybyRozlozeni(g, mise.nejmenTahu ?? 8).length && JSON.stringify(g.b.map((x) => x?.k === 'g' ? x.c : -1)) !== stejne) return k; } return 0; }
-
+// Hvězdárna 2: jednou před prvním tahem si dva kameny vymění místo, když se tím nic nespojí a na desce zůstane tah.
 const jdeSHnout = (g, i) => A.jeMisto(g, i) && g.b[i].c >= 0 && !g.b[i].houba;
 export const jdeProhazovat = (g) => g.stav === 'hraje' && g.stroj.hvezdarna >= 2 && !g.stat.tahu && !g.stat.naradi && !g.stat.prohozenoPred && !g.hlavolam;
 export function jdeProhoditPred(g, i, j) { if (!jdeProhazovat(g) || i === j || !jdeSHnout(g, i) || !jdeSHnout(g, j) || g.b[i].c === g.b[j].c) return false; const k = { ...g, b: g.b.slice() }; [k.b[i], k.b[j]] = [k.b[j], k.b[i]]; return !A.S(k).length && A.maTah(k); }

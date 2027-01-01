@@ -30,6 +30,8 @@ export const VETY = {
     cela: 'Všech šestnáct oblastí máš hotových na sto procent' },
   17: { uBrany: 'Krabi lezou všude, jen bránu obcházejí. Zase u ní někdo překáží.', potom: 'Podzemní moře je tvoje. Za bránou dole je díra jako celé městečko. Ručník mi vrať.',
     cela: 'Všech sedmnáct oblastí máš hotových na sto procent' },
+  18: { uBrany: 'Brána dole má zámek až na dně mísy. Jenže to dno už má někdo zabrané.', potom: 'Kráter je tvůj. Za bránou dole je úzká chodba a svítí zeleně. Lampu si klidně zhasni.',
+    cela: 'Všech osmnáct oblastí máš hotových na sto procent' },
 };
 // Prohraná odveta se strážcem, kterého už hráč jednou porazil: místo „dál hlídá bránu“.
 export const vetaOdvety = (jmeno) => `Tentokrát má navrch ${jmeno}. Brána zůstává otevřená.`;
@@ -52,6 +54,7 @@ export const BRANA_OTEVRENA = {
   480: 'Brána pecí je otevřená. Kovaný strážce už ji nehlídá.',
   512: 'Skleněná brána je otevřená. Střepník už ji nehlídá.',
   544: 'Mořská brána je otevřená. Potápěcí zvon už ji nehlídá.',
+  576: 'Brána na dně kráteru je otevřená. Kráterový jeřáb už ji nehlídá.',
 };
 export const RECI = [
   // 4. oblast
@@ -344,6 +347,24 @@ export const RECI = [
   { po: 'B17', kdo: 'ucitelka', rec: 'Až voda… A dál? Kdo takhle přestane psát, ten mě trápí schválně.' },
   { po: 'B17', kdo: 'strazny', rec: 'Dokud tam byla voda, spal jsem líp.' },
   { po: 'B17', kdo: 'pes', rec: 'Zív.' },
+  { po: '545', kdo: 'vez', rec: 'Zkusil jsem do kráteru zazvonit. Odpověděl až po obědě a ještě falešně.' },
+  { po: '545', kdo: 'strazny', rec: 'Co ti odpovídá ze tmy, s tím se nebav. Ani když to troubí hezky.' },
+  { po: '545', kdo: 'tavirna', rec: 'Iridium nezčerná ani v peci. To já v ní zčernám pokaždé.' },
+  { po: '547', kdo: 'ucitelka', rec: 'Zvoník zvoní do díry a čeká, co ona na to. Děti si vsadily na díru.' },
+  { po: '548', kdo: 'rysovna', rec: 'Kráter jsem nakreslila kružítkem. Kružítku se z těch kruhů zamotala hlava.' },
+  { po: '553', kdo: 'hostinec', rec: 'Taková velká mísa a nikdo v ní nic neuvařil! Stačilo by ji umýt a sehnat vařečku.' },
+  { po: '559', kdo: 'muzikant', nakup: 'meteority', rec: 'Hraju na kameny z kráteru. Publikum je taky jako z kamene.' },
+  { po: '562', kdo: 'vez', rec: 'Ten kruh je z jedné strany hladký? To spal na boku. Já takhle po ránu vypadám taky.' },
+  { po: '563', kdo: 'strazny', rec: 'Kruh měl zůstat ve skále. Kulaté věci se ze svahu jen kutálejí.' },
+  { po: '564', kdo: 'ucitelka', rec: 'Železo prý spí na boku. Zvoníka jsem zapsala do čítanky, mezi pohádky.' },
+  { po: '569', kdo: 'hornik', nakup: 'nocni-louka', rec: 'Na louce počítám hvězdy. U dvanácté vždycky usnu, takže jich je dvanáct.' },
+  { po: '572', kdo: 'kovarna', rec: 'Když dole dopadne kometa, kladivo mi tady samo nadskočí. Já ho jen chytám.' },
+  { po: '575', kdo: 'vez', rec: 'Že neskřípe? Nevadí. Moje záda skřípou za sebe i za to kolečko.' },
+  { po: '575', kdo: 'strazny', rec: 'Od okraje dál! Dolů je to chvilka, nahoru celé odpoledne.' },
+  { po: '576', kdo: 'ucitelka', rec: 'Záda mu skřípou, ale k bráně dojde Zvoník každý večer. A rád.' },
+  { po: 'B18', kdo: 'vez', rec: 'Sedm klepnutí. K bráně si nosím židličku. Kvůli zádům, proč jinak?' },
+  { po: 'B18', kdo: 'ucitelka', rec: 'Když mě někdo zatahá za rukáv, chce mi něco říct.' },
+  { po: 'B18', kdo: 'strazny', rec: 'Zatahal? Já tahám za udici úplně stejně.' },
 ];
 // Věta na začátek nové oblasti: platí od její první mise, dokud dotyčný neřekne něco z ní. Nikdo tak nemluví o tom, co bylo o oblast výš. Smí platit kdekoli, proto v ní nesmí být nic z příběhu ani z jedné oblasti.
 export const NEUTRALNI = {

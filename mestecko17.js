@@ -6,7 +6,7 @@ export const MESTECKO17 = { cast: 'ureky',
     { id: 'pristav', klic: 'pristav1', siroky: true, svetla: [], hlava: 150, jmeno: 'PŘÍSTAV', detail: 'detail-pristav', postava: { obr: 'remeslnik-pristavni', ram: [148, 156, 471, 785] }, kusy: [{ obr: 'dum-pristav-podberak', stred: [.952, .4], v: .288, houpe: 5, okolo: [.5, 0] }], kdo: 'Přístavní', rec: ['Přístav je otevřený. Lodí tu první den bylo nula. Pro jistotu jsem je spočítal třikrát.', { po: '552', rec: 'Kometa proletěla devětkrát. Nebo jich bylo devět? Pro jistotu jsem zapsal obojí.' }] },
   ],
   lide: [
-    ['kupec', [1550, 814, 70], [862, 1304, 60], 'nakup:kupec', ['Vyber si zdarma. Jen prosím tě ne to, na co zrovna koukám.']],
+    ['kupec', [1550, 814, 70], [630, 1296, 78], 'nakup:kupec', ['Vyber si zdarma. Jen prosím tě ne to, na co zrovna koukám.']],
   ],
 };
 // Obrázky zóny pro městečko a nákupy, význam jako v mestecko4.mjs. podberak: nářadí na lištu, perla: výrobek, akvarium: za pult v Hostinci.

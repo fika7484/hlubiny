@@ -167,11 +167,12 @@ const DALSI = [
     boss: { klic: 'strepnik', propadni: { rad: 55, barev: 5, naskok: 4, krok: 1, skok: 4, tempo: [[5, 1], [9, 3], [13, 4]], kazdy: 3, jeskyni: 2, skaly: 0, schopnosti: [['skok', 0]], nastroju: 1 } } },
   { id: 'B17', oblast: 17, po: '544', jmeno: 'Potápěcí zvon', namape: 'Strážní stroj Potápěcí zvon hlídá bránu. Visí na řetězu nad tvým bagrem.', hloubka: 5440, barev: 5, bezVyrobku: true, uci: 'Tvrdou skálu pod bagrem rozbije jediné spojení hned vedle ní.', nahore: 'Potápěcí zvon dosedl na dno a už se nezvedl. Brána je volná.',
     boss: { klic: 'zvon', propadni: { rad: 55, barev: 5, naskok: 4, kazdy: 3, jeskyni: 2, skaly: 50, nastroju: 1, ...VISI } } },
-
+  { id: 'B18', oblast: 18, po: '576', jmeno: 'Kráterový jeřáb', namape: 'Strážní stroj Kráterový jeřáb hlídá bránu. Na řetězu nosí břemeno a drapák.', hloubka: 5760, barev: 5, bezVyrobku: true, uci: 'Kam jeřáb svítí, tam po tahu spadne tvrdá skála. Spadni pod to místo dřív.', nahore: 'Kráterový jeřáb se zamotal do vlastního řetězu. Brána je volná.',
+    boss: { klic: 'jerab', propadni: { rad: 55, barev: 5, naskok: 4, kazdy: 3, jeskyni: 2, skaly: 50, nastroju: 1, ...JERAB } } },
 
 
 ];
-export const NEHOTOVI = []; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá, třeba strážce, který čeká na schválení; šachty 18 až 20 čekají na Filipa
+export const NEHOTOVI = []; // kdo ke hráči ještě nesmí, ani když je jeho oblast celá, třeba strážce, který čeká na schválení; šachty 19 a 20 čekají na Filipa
 export const zonaCela = (b, oblasti = OBLASTI) => { const o = oblasti.find((x) => x.cislo === b.oblast); return !!o && posledniMise(o) === b.po; };
 const PUST = globalThis.process?.env?.HLUBINY_PUST ?? '', smi = (b) => (!NEHOTOVI.includes(b.id) || PUST.split(',').includes(b.id) /* jen pro test celé cesty na konci zóny */) && zonaCela(b); BOSSOVE.push(...DALSI.filter(smi));
 export const CHYSTANI = DALSI.filter((b) => !smi(b) && !b.boss.propadni);

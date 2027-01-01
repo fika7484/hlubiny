@@ -180,7 +180,7 @@ export const CENA_VYROBKU = KUSU_NA_DIL, VYROBKY = {
 
   perla: { obr: 'perla', jmeno: ['Perla', 'Perlu'], kratce: 'Perla', popis: 'Kámen s perlou se ve spojení počítá za dva.', dum: 'pristav', stoji: 'perla', od: 537, cil: 'kamen', rada: 'Ťukni na kámen, který se má ve spojení počítat za dva.' },
   'kapesni-zrcadlo': { obr: 'kapesni-zrcadlo', jmeno: ['Kapesní zrcadlo', 'Kapesní zrcadlo'], kratce: 'Zrcadlo', popis: 'První výbuch se zopakuje na druhé straně desky.', dum: 'brusirna', stoji: 'kapesni-zrcadlo', od: 491, cil: 'sam', rada: 'Zrcadlo: první výbuch se zopakuje ještě jednou na druhé straně desky.' },
-
+  'kapesni-meteorit': { obr: 'kapesni-meteorit', jmeno: ['Kapesní meteorit', 'Kapesní meteorit'], kratce: 'Meteorit', popis: 'Za dva tahy dopadne, kam ukážeš, a prorazí tři pole.', dum: 'hvezdarna', stoji: 'meteorit-vyrobek', od: 555, cil: 'meteorit', rada: 'Ťukni na pole, na které má meteorit dopadnout.' },
 
 
 

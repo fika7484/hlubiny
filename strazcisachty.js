@@ -17,8 +17,8 @@ export const poleSchopnosti = (g, b = g.bagr) => g.plan === 'bremeno' ? (Math.fl
 // kterou barvu dostane pole i, když bude bagr v řadě r
 export const novaBarva = (g, i, r = g.bagr.r) => g.nove[Math.floor(i / S) - r - 1];
 export const SCHOPNOSTI = {
-
-
+  bremeno: { sjede: zaklad, pred: (g, n, pole) => { for (const i of pole) g.b[i] = { k: 's', id: g.dalsiId++ }; n.zapis(g, 'bremeno', { pole }); n.odstran([]); } },
+  drapak: { sjede: zaklad, pred: (g, n, pole) => { for (const i of pole) g.b[i] = { k: 'g', c: novaBarva(g, i), id: g.dalsiId++ }; n.zapis(g, 'drapak', { pole }); n.odstran([]); } },
   // Kvádr prorazí vedle bagru díru o g.def.kvadr řad, na které straně, to je vidět předem (g.strana).
 
   // Sloupy: kameny po obou stranách pod bagrem ztuhnou v tvrdou skálu.

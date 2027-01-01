@@ -14,7 +14,7 @@
 import * as B from './boss.js'; import { NARADI, NASTAVCE, DRUHY, POWERUPY, SKLADANE, pary, pole } from './powerupy.js'; import { KOVY, bezKovu } from './suroviny.js'; import { PARTACI, PLNY_PARTAK, POMOCI_ZA_MISI } from './partaci.js'; import { CILE, KOSTRY, PREKAZKY, polePrekazek, rudyMise, upravVodu } from './prekazky.js';
 import * as P16 from './pravidla16.js';
 import * as Z18 from './pravidla18.js'; 
-export const { jeHvezda, nadCim, zaKolik, dosahKomety, nahledNebe, hvezdaNa, chybyNebe, hotoveSpojeni, skalaUVeci, zeSkaly, drahaMeteoritu, chybyRozlozeni, druheRozlozeni, jdeProhazovat, jdeProhoditPred, prohodPred } = Z18;
+export const { jeHvezda, nadCim, zaKolik, dosahKomety, nahledNebe, nahledNebeAkce, hvezdaNa, chybyNebe, hotoveSpojeni, skalaUVeci, zeSkaly, drahaMeteoritu, chybyRozlozeni, druheRozlozeni, jdeProhazovat, jdeProhoditPred, prohodPred } = Z18;
 import * as POK from './poklop.js'; import { jePoklop, podPoklopem } from './poklop.js'; // kamenný poklop dvacáté zóny
 import * as P20 from './pravidla20.js'; import * as DZ from './dzban.js'; import { jeDzban } from './dzban.js'; // křehký džbán dvacáté zóny
 import * as P21 from './pravidla21.js'; import * as ZAV from './zavej.js'; import { jeCihla } from './zavej.js'; // závěj a cihly jednadvacáté zóny
@@ -54,7 +54,7 @@ const seVraty = (mise) => /[#=%~]/.test(mise.mapa.join(''));
 export function pujcka(stroj, mise) { const s = seVraty(mise) ? { ...stroj, vrtak: Math.max(1, stroj.vrtak ?? 1), kanarek: Math.max(1, stroj.kanarek ?? 1) } : { ...stroj }; return { stroj: s, umi: mise.umi ?? SKLADANE.filter((t) => POWERUPY[t].vzdy || (s[t] ?? 1) > 0) }; } // co stroj ještě neumí, to ze spojení nevznikne; power-upy nalezené ve skále fungují vždy
 // nejmenTahu: kolik prvních tahů má deska mít (jinak 8). Nula je jen pro ukázky a testy: taková deska smí začít i bez tahu a pojistka se na ní při startu nepočítá.
 // hlavolam: tajný level s pevnou deskou. Nic nepřibývá, ze spojení nevznikají power-upy, deska se nemíchá a vyhraje se, až zmizí poslední kámen.
-export function zacni(mise, { seed = 1, stroj = {}, naradi = {}, osazene = null, vyrobek = null, nastavec = null, partak = null, kapka = null, clanek = null, doma = null, par = null, bezDilu = false, zaznam = false, rozlozeni = 0 } = {}) { 
+export function zacni(mise, { seed = 1, stroj = {}, naradi = {}, osazene = null, vyrobek = null, nastavec = null, partak = null, kapka = null, clanek = null, doma = null, par = null, bezDilu = false, zaznam = false, rozlozeni = 0 } = {}) { // rozlozeni = které rozložení kamenů (Hvězdárna), nula je to z mise
   // doma = nářadí, které hráč má, ale do mise si ho nevzal (Vozovna) · par = dvě svázaná nářadí (Brašnářství 3) // osazene null = pracují všechny moduly, které hráč má (druhá oblast); seznam jen kvůli starým voláním
   const maVrata = seVraty(mise), sudy = mise.sudy ?? [], p = pujcka(stroj, mise), pujceny = mise.prinasi?.vyrobek ?? null; stroj = p.stroj; if (pujceny) { if (!VYROBKY.includes(pujceny)) throw new Error(`mise ${mise.id} půjčuje neznámý výrobek ${pujceny}`); vyrobek = pujceny; } // půjčený výrobek má přednost, hráčův zůstane doma
   const g = { verze: 2, hlavolam: !!mise.hlavolam, nabijeni: mise.nabijeni ?? 0, tramHned: !!mise.prinasi?.naradi?.tram && !!mise.nabijeni, ...(mise.hned ? { hned: mise.hned.slice() } : {}) /* půjčené nářadí, které je po ruce od prvního tahu */, b: Array(SQ).fill(null), veci: mise.veci.map((v, i) => ({ ...v, i, venku: false })), tahy: mise.tahy, barev: mise.barev ?? 5, stroj: { vrtak: 1, kanarek: 1, naloz: 1, sonar: 0, blesk: 0, dvojice: 2, prach: 1, tyc: 1, kridla: 1, ...stroj }, osazene, naradi: { ...naradi }, tramy: [], sloj: !!mise.sloj, umi: p.umi, kolmo: mise.kolmo ?? true, tazeni: mise.tazeni ?? true, ruda: 0, vyrubano: 0, rudaKovu: bezKovu(), vyrubanoKovu: bezKovu(), cile: (mise.cile ?? []).map((c) => ({ ...c, ma: 0 })), vyrobek: vyrobek ? { druh: vyrobek, zbyva: P21.KOLIKRAT[vyrobek] ?? 1, ...(pujceny ? { pujceny: true } : {}) } : null, maVrata, maSudy: !!sudy.length || mise.veci.some((v) => v.sklad), takt: 0, vTahu: false, ceka: false, zpet: null, zdroj: null, hlasky: [], zdarma: 0, stav: 'hraje', zaznam: zaznam ? [] : null, dalsiId: 1, nahled: stroj.vez >= 5 ? 3 : Math.min(2, stroj.vez ?? 1) /* Těžní věž 3 už kameny nepřidává, jeden z nich smí zahodit, Věž 5 ukáže tři */, stat: { tahu: 0, dvojic: {}, vyrobeno: {}, nabito: 0, rozbito: 0, nejTah: 0, nejPad: 0, vlna: 0, naradi: 0, poradi: [] } };
@@ -293,7 +293,8 @@ function kovej(g) { const bije = g.kovadliny.map((k) => ({ k, h: hromadka(g, k) 
   for (const { k, h } of bije) { const kus = g.stat.rozbito, pole = [...k.pole, ...k.okolo.filter((i) => skala(g.b[i]) || g.b[i]?.k === 'drez')]; vse.push(...pole); g.stat.platu = (g.stat.platu ?? 0) + 1; if (h.barva !== null) { g.stat.platuBarev = { ...g.stat.platuBarev, [h.barva]: 1 }; g.stat.ruznychPlatu = Object.keys(g.stat.platuBarev).length; } if (g.maNastrahy) chytne(g, pole); uklid(g, pole, RAN_KLADIVA, retez); nejvic(g, 'nejKladivem', g.stat.rozbito - kus); zapis(g, 'kladivo', { z: k.pole[4], pole, kovadlina: k.n, barva: h.barva }); pokrok(g, 'platy', 1, k.pole[4]); }
   retezec(g, [...(g.maPlyn ? mraky(g, vse) : []), ...retez]); g.zdroj = pred; ustal(g); g.stat.nejTah = Math.max(g.stat.nejTah, g.stat.rozbito - rozbito); g.predTahem = g.stat.rozbito; }
 // Náhled výměny: kolik na které kovadlině zbude hned po prvním spojení. Co potom spadne, nikdo neví, úder proto neslibuje.
-export function nahledHromadek(g, a, b) { if (!g.kovadliny) return null; const k = poPohybu(g, a, b); if (!k) return null; const sk = S(k); if (!sk.length) return null; for (const s of sk) for (const i of s.p) if (!stoji(k.b[i])) k.b[i] = null; return g.kovadliny.map((q) => hromadka(g, q, k.b)); }
+export function nahledHromadek(g, a, b) { if (!g.kovadliny) return null; const k = poPohybu(g, a, b); if (!k) return null; const sk = S(k); if (!sk.length) return null; const puste = new Set(), pust = (i) => { puste.add(i); const n = k.b[i].skupina; if (n !== undefined) k.b.forEach((x, j) => { if (x?.skupina === n) puste.add(j); }); }; for (const s of sk) for (const i of s.p) if (stoji(k.b[i])) pust(i); else k.b[i] = null;
+  for (const { pole } of g.komety ? Z18.nahledNebe(g, a, b)?.komety ?? [] : []) { const ted = pole.filter((i) => stoji(k.b[i]) && !puste.has(i)); for (const i of pole) if (kamen(k.b[i]) && !ted.includes(i)) k.b[i] = null; ted.forEach(pust); }  return g.kovadliny.map((q) => hromadka(g, q, k.b)); }
 // Cena pro bota: hromádka roste s druhou mocninou, hotový plát je v ceně cíle dražší než plná hromádka. Skála na kovadlině jí ubírá místo.
 function cenaKovadlin(g) { const c = g.cile.find((q) => q.typ === 'platy' && q.ma < q.n); let s = 0; for (const k of g.kovadliny) { const h = hromadka(g, k); s += (c ? .75 : .15) * Math.min(NA_PLAT, h.n) ** 2 - (c ? 1.2 : 0) * k.pole.reduce((a, i) => a + (skala(g.b[i]) ? g.b[i].t : 0), 0); } return s; }
 // ---------- hladová pec (zóna 15) ----------
@@ -466,7 +467,7 @@ const CILE_PARTAKU = {
   feda: (g, i, o) => { if (o?.podkop) return Z18.cilPodkopu(g, i); const c = cestaKrtka(g, i); return c?.length ? c.slice(0, 3) : null; },
 };
 const UCINKY_PARTAKU = {
-  bara: (g, i, pole, o) => { g.b[i] = novyPowerup(g, 'naloz', o.kriz && g.stroj.bara >= 2 ? { kriz: true } : {}); }, matous: (g, i, pole) => zasah(g, new Map(pole.map((j) => [j, 1])), 'partak'), feda: (g, i, pole, o) => { if (!o.podkop) return zasah(g, new Map(pole.map((j) => [j, 1])), 'partak'); g.veci[g.b[i].i].podkop = Z18.PODKOP; g.stat.podkopu = (g.stat.podkopu ?? 0) + 1; }, 
+  bara: (g, i, pole, o) => { g.b[i] = novyPowerup(g, 'naloz', o.kriz && g.stroj.bara >= 2 ? { kriz: true } : {}); }, matous: (g, i, pole) => zasah(g, new Map(pole.map((j) => [j, 1])), 'partak'), feda: (g, i, pole, o) => { if (!o.podkop) return zasah(g, new Map(pole.map((j) => [j, 1])), 'partak'); g.veci[g.b[i].i].podkop = Z18.PODKOP; g.stat.podkopu = (g.stat.podkopu ?? 0) + 1; }, // Féďův podkop: sloupec nad věcí udeří o dvě rány víc
   hedvika: (g, i, pole, o) => { if (o.rozdel) return P20.rozdel(g, pole); const { smer, t, ...x } = g.b[i]; g.b[i] = { ...x, t: o.t, ...(o.t === 'vrtak' ? { smer: smer ?? nejlepsi(g, ['v', 's'].map((s) => [s, (k) => jizda(k, i, s, sila(k, 'vrtak', x), [], dosahVrtaku(k))])) } : {}) }; },
   ota: (g, i) => zasah(g, new Map([[i, silaOty(g, i)]]), 'partak'),
   jonas: (g, i, pole, o) => { prenes(g, i, mistoU(g, i, o.k)); g.stat.pritazeno = 1; },
@@ -1253,7 +1254,7 @@ const TROJICE = Array.from({ length: SQ }, (_, i) => [[0, 1], [1, 0]].flatMap(([
 const trojice = (i) => TROJICE[i];
 // Krumpáč 4: celá žíla, všechna ruda, která na sebe v rovné skále navazuje, i pod tmou. V misi, která chce surovinu vytlouct, bere jen jedno pole, jinak by ji zničil naprázdno.
 export function celaZila(g, i) { const je = (j) => skala(g.b[j]) && g.b[j].ruda > 0 && !g.b[j].vrata && !g.b[j].prekazka; if (!je(i)) return null; if (g.cile.some((c) => CILE[c.typ].ruda)) return [i]; const o = [i]; for (const q of o) for (const j of SOUSEDI[q]) if (je(j) && !o.includes(j)) o.push(j); return o; }
-
+// Dynamit dá dvě rány, Průběžný dynamit (Dílna 5) tři, i ten zavěšený na věci.
 const ranDynamitu = (g) => g.stroj.dilna >= 5 ? 3 : 2;
 // Kudy dynamit jde: sloupec, od Dílny 2 i řada, Dvojitý dynamit (Dílna 4) obojí naráz.
 const drahaDynamitu = (g, i, smer) => { const r = Array.from({ length: N }, (_, k) => at(R(i), k)), s = Array.from({ length: N }, (_, k) => at(k, C(i))); return g.stroj.dilna >= 4 ? [...new Set([...s, ...r])] : smer === 'v' && g.stroj.dilna >= 2 ? r : s; };
@@ -1323,7 +1324,9 @@ export const dalsiVytah = (g) => { const za = B.naradiZa(g); if (za !== undefine
 export const naradiZa = (g) => !g.nabijeni || prijeloNaradi(g) > 0 ? 0 : dalsiVytah(g); // za kolik tahů přijede další kus
 // Trám, který mistři v misi půjčili, je po ruce hned a příjezd nářadí nezabírá (tramHned); jinak by v misi 48A přijel pozdě.
 // Jízdní řád: jednou za misi přijede další kus hned. Odpočet výtahu běží dál, jako by se nic nestalo.
-export const jdeZavolat = (g) => g.stav === 'hraje' && g.tahy > 0 && !!g.nabijeni && g.stroj.jizdniRad > 0 && !g.volano && Object.entries(g.naradi).reduce((a, [n, k]) => a + (n === 'korunka' || jeHned(g, n) ? 0 : k), 0) > Math.max(0, prijeloNaradi(g));
+// Kolik kusů má výtah co vozit; nula = jezdil by prázdný (564: nářadí mise nemá, jen díl ze štoly).
+export const vezeVytah = (g) => !g.nabijeni ? 0 : Object.entries(g.naradi).reduce((a, [n, k]) => a + (n === 'korunka' || jeHned(g, n) ? 0 : k), 0);
+export const jdeZavolat = (g) => g.stav === 'hraje' && g.tahy > 0 && !!g.nabijeni && g.stroj.jizdniRad > 0 && !g.volano && vezeVytah(g) > Math.max(0, prijeloNaradi(g));
 export function zavolejVytah(g) { if (!jdeZavolat(g)) return false; g.volano = 1; zapis(g, 'vytahHned'); return poPolozeni(g); }
 const jeHned = (g, druh) => !!g.nabijeni && ((druh === 'tram' && g.tramHned) || !!g.hned?.includes(druh)); // mise.hned: ['brus'], čte se jen tam, kde nářadí jezdí výtahem
 // Vozovna: jednou za misi hráč vymění jeden druh nářadí za jiný, který nechal doma. Kusů zůstane stejně, tah to nestojí. Korunka a svázaný pár vyměnit nejdou.
@@ -1663,7 +1666,7 @@ function jdeSilou(g, stoji, smi) { const b = g.b; if (b.some(jeSud) || g.veci.so
 export function retezyBezCesty(g) { if (!g.maRetezy) return []; const { stoji } = cestyDruz(g, true); return [...stoji].filter((i) => naRetezu(g.b[i])); }
 P16.napoj({ N, SQ, C, zastavi, pouzilNastavec, stoji, videt, drzaky, sila, blizkoVeci, poleNaloze, SOUSEDI, jeMisto, novyPowerup, pevne, mokre, uklid, prachem, spotrebuj, mimoSklem: (g, i) => !(g.dvojce && zaSklem(g, i)), hlas, zapis, zasah, skala, bere, diraNad });
 // Vnitřek jádra pro pravidla osmnácté zóny.
-Z18.pripoj({ S, SOUSEDI, bere, chytne, drzi, jeMisto, jeTma, klon, maTah, prohod, tahyNaDesce, zacni, moc, mistoSudu, mraky, nejdeHnout, nejvic, novyPowerup, odkryteVeci, poPohybu, pokrok, polickaVeci, retezec, seber, sklouzne, spojnice, stoji, trojice, uPowerupu, uklid, ustal, volny, zapal, zapis, zasah, zaSklem });
+Z18.pripoj({ S, SOUSEDI, bere, chytne, drzi, jeMisto, jeTma, klon, maTah, prohod, tahyNaDesce, zacni, moc, mistoSudu, mraky, nejdeHnout, nejvic, novyPowerup, odkryteVeci, pohled, poPohybu, pokrok, polickaVeci, retezec, seber, sklouzne, spojnice, stoji, trojice, uPowerupu, uklid, ustal, volny, zapal, zapis, zasah, zaSklem });
 // Vnitřní pomocníky pro pravidla19.mjs. Nic jiného z nich nečte.
 export const Z19 = { S, pad, bere, odpal, jdePartak, cileBlesku, volny, stoji, skala, kamen, moc, vec, pevne, jePatro, drzi, zasah, rozbij, odhal, uklid, retezec, mraky, chytne, dotkni, ocisti, novaAkce, zapis, hlas, pokrok, ustal, seber, poAkci, novyPowerup, prenes, jdeUnest, jeMisto, nejdeHnout, naTrati, primrzly, trojice, usek, dvojnici, hledacCest, vodaJesteKlesne, spojeneHadici, tiche, stupen, sila, videt, zaSklem };
 P19.pripojJadro({ N, SQ, R, C, at, ok, SOUSEDI, mokre, drzaky, polickaVeci, shluky, tahyNaDesce, prohod, pohled, poPohybu, klon, V: Z19 });

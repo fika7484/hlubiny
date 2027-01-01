@@ -163,7 +163,7 @@ export function vytvorPohyby({ cx, cas, tvar, mesto, oblast, obr, videt, uloz, z
     kus: (q, ...ram) => KRESBY[q.kresli]?.(q, ...ram), vec: (misto, x, y, w, h, o) => KRESBY[misto.kresli](misto, x, y, w, h, o),
     zem: (cast) => volne(cast, 'zem'), dum: (cast) => volne(cast, 'dum'), vzduch: (cast) => { volne(cast, 'vzduch'); koukej(); ohnostroj(); }, uklid: () => { vzduch.length = krouzky.length = 0; },
     tuk: (klic, misto, bod) => TUK[klic]?.(misto, bod) ?? null, zbyva,
-    osvit, mava, kde: nabrezi.kde, trefa: nabrezi.trefa,
+    osvit, mava, kde: nabrezi.kde, trefa: nabrezi.trefa, stitek: nabrezi.stitek,
     krouzek: (x, y) => { krouzky.push({ t: cas(), x, y }); },
     // ťuknutí na vozík, který zrovna jede; pravda = trefil ho
     tukVuz: (cast, [x, y]) => { const q = VOLNE.find((a) => a.kresli === 'vozik' && a.cast === cast && videt(a.klic) > 0), p = q && polohaVozu(q); if (!p || Math.abs(x - p[0]) > 52 || y > p[1] + 10 || y < p[1] - q[tvar].v - 12) return false; if (vuz.prazdny !== p[3]) { Object.assign(vuz, { prazdny: p[3], t: cas(), x: p[0], y: p[1] }); zvuk?.('uhli'); } return true; },

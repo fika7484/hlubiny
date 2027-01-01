@@ -24,12 +24,15 @@ export function hlidejStazeni(verze) { bezici = verze; try { globalThis.document
   const KROK = 15000, NEJDEL = 600000; let casovac = null, bezi = false, jeste = false, pauza = KROK, priste = 0, nejvic = -1, stal = false, stahoval = false, opusteny = null, slysi = null;
   // stojí a síť je: zkusí se to hned, potom po 15 s; když pokus začne a nic nepřibude, čeká se déle, ať se nestahuje dokola totéž
   const zkus = (s) => { if (bezSite() || Date.now() < priste) return; priste = Date.now() + pauza; pokracuj(s.ztraty, s.ceka).then((ano) => { if (ano) pauza = Math.min(pauza * 2, NEJDEL); else opusteny = s.sklad; }, () => { pauza = KROK; }); };
-  const znovu = async () => { if (bezi) { jeste = true; return; } bezi = true; clearTimeout(casovac); const s = await prubehStazeni(verze, opusteny).catch(() => null), jede = s?.stav === 'stahuje', stoji = s?.stav === 'stoji';
+  // Prohlížeč občas na dotaz do skladu vůbec neodpoví. Po limitu se na něj přestane čekat, dosavadní stav zůstane a hra se za chvíli zeptá znovu; pozdní odpověď už nikdo nečte. Limit se po každém překročení zdvojnásobí, ať se dočká i telefon, kterému kontrola trvá vždycky déle; když kontrola projde celá, vrátí se na začátek.
+  const LIMIT = 15000, NEJLIMIT = 240000, NEPRISLO = {}; let limit = LIMIT; const sLimitem = (slib) => { let t; return Promise.race([slib, new Promise((ok) => { t = setTimeout(() => ok(NEPRISLO), limit); t?.unref?.(); })]).finally(() => clearTimeout(t)); };
+  const dalsi = (ms) => { bezi = false; casovac = setTimeout(znovu, jeste ? 50 : ms); jeste = false; casovac?.unref?.(); };
+  const znovu = async () => { if (bezi) { jeste = true; return; } bezi = true; clearTimeout(casovac); const s = await sLimitem(prubehStazeni(verze, opusteny).catch(() => null)); if (s === NEPRISLO) { limit = Math.min(limit * 2, NEJLIMIT); return dalsi(4000); } const jede = s?.stav === 'stahuje', stoji = s?.stav === 'stoji';
     if (s?.kolik > nejvic) { nejvic = s.kolik; pauza = KROK; } if (stoji) zkus(s); else if (!jede) nejvic = -1;
     // zastavené se napíše, až když stojí i při druhém pohledu nebo je telefon bez sítě; při otevření hry se jen čeká, než se pracovník rozjede
     stazeni = s && { ...s, stav: jede && bezSite() && s.celkem ? 'stoji' : stoji && !stal && !bezSite() ? 'stahuje' : s.stav }; stal = stoji; if (jede || stoji) stahoval = true; else if (s) stahoval = false;
-    const r = await n.serviceWorker.getRegistration?.().catch(() => null); if (r && r !== slysi) { slysi = r; r.addEventListener?.('updatefound', hned); }
-    bezi = false; casovac = setTimeout(znovu, jeste ? 50 : stahoval ? 1000 : s ? 60000 : 4000); jeste = false; casovac?.unref?.(); };
+    const r = await sLimitem(n.serviceWorker.getRegistration?.().catch(() => null)); if (r && r !== NEPRISLO && r !== slysi) { slysi = r; r.addEventListener?.('updatefound', hned); }
+    limit = r === NEPRISLO ? Math.min(limit * 2, NEJLIMIT) : LIMIT; dalsi(stahoval ? 1000 : s && r !== NEPRISLO ? 60000 : 4000); };
   // Hra z plochy se na iPhonu často jen probudí a stránka se znovu nenačte, takže by se na novou verzi nikdo nezeptal. Po návratu se proto zeptá sama, nejvýš jednou za pět minut; když se už něco stahuje nebo čeká, neptá se.
   let ptano = Date.now(); const zeptej = async () => { if (bezSite() || Date.now() - ptano < 300000) return; ptano = Date.now(); try { const r = await n.serviceWorker.getRegistration(); if (r?.active && !r.installing && !r.waiting) { await r.update(); znovu(); } } catch { /* zeptá se příště */ } };
   n.serviceWorker.addEventListener?.('message', (e) => { if (e.data === 'jine-okno') { odmitla = Date.now(); spousti = 0; } if (e.data === 'neuplna') { spousti = 0; znovu(); } });

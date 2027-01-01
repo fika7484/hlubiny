@@ -20,6 +20,7 @@ export function kdeLode(misto, tvar, s) { const k = naVode(s), [sx, sy, rx, ry] 
 // ---------- skokani ----------
 // Podoby skoku jdou po sobě stejně jako věty rika u nákupu: šipka (dopadne naplocho), salto a ten, co si to rozmyslí. Časy jsou ve vteřinách od ťuknutí.
 export const SKOKY = [{ jak: 'sipka', let: .85, otoci: .3 }, { jak: 'salto', let: 1, otoci: 1.5 }, { jak: 'rozmysli' }];
+export const STITEK_USTOUPI = { v: ['pristav'], s: [] }; // štítek domu, před kterým se na výšku skáče: po dobu skoku zmizí, jinak skokana zakryje (O04)
 export const LEZE = 1, JDE = .6, VAHA = 1.6, SPLOUCHA = 1.3;
 const dopadne = (s) => LEZE + JDE + s.let, konec = (s) => s.let ? dopadne(s) + SPLOUCHA : 2 * (LEZE + JDE) + VAHA, promluvi = (s) => s.let ? dopadne(s) + .5 : LEZE + JDE + .5;
 
@@ -48,6 +49,8 @@ export function vytvorNabrezi({ cx, cas, tvar, obr, zvuk, osoba, zare, skokan, t
     skokani() { const s = cas() - skok.od, p = SKOKY[skok.n]; if (!p || s < 0 || s > konec(p)) Object.assign(skok, { od: cas(), n: (skok.n + 1) % SKOKY.length, kdo: skokan(), splouchl: false }); return { n: skok.n, za: Math.max(0, promluvi(SKOKY[skok.n]) - (cas() - skok.od)) }; },
   };
   return { KRESBY, TUK,
+    // průhlednost štítku domu: 1 = je vidět, 0 = právě kolem něj letí skokan
+    stitek: (dum) => { if (!STITEK_USTOUPI[tvar].includes(dum)) return 1; const s = cas() - skok.od, p = SKOKY[skok.n]; return !p || s < 0 || s > konec(p) ? 1 : Math.max(meze(1 - s * 3), meze(1 - (konec(p) - s) * 3)); },
     // kde je věc, která se hýbe: [x, y paty, výška]; nic = stojí na místě z tabulky
     kde: (klic, misto) => { if (klic !== 'lode') return null; const l = lodeTed(misto)[posledni]; return [l.x, l.y, l.v]; },
     // trefil bod pohyblivou věc? null = nic pohyblivého to není
